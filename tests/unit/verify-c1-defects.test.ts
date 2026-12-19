@@ -7,6 +7,7 @@ import { extract } from "../../src/extract.ts";
 import { initParser } from "../../src/parser.ts";
 import { setParseHandle } from "../../src/extract/run.ts";
 import { buildGraph, resolveImport } from "../../src/graph.ts";
+import { citationSpanValid } from "../../src/citation.ts";
 import type { FileFacts, RepoLabels } from "../../src/types.ts";
 
 beforeAll(async () => {
@@ -64,22 +65,16 @@ describe("verify-c1 defects", () => {
     const path = "backend/app/api/routes/items.py";
     const file = join(process.cwd(), "bundled/fastapi/src", path);
     const lines = readFileSync(file, "utf8").split(/\n/);
-    const span = { path, startLine: 1, endLine: lines.length, token: "/{id}" };
-    const text = lines.slice(span.startLine - 1, span.endLine).join("\n");
-    const currentCheckPasses =
-      span.startLine >= 1 &&
-      span.endLine <= lines.length &&
-      span.startLine <= span.endLine &&
-      span.token !== "" &&
-      text.includes(span.token);
-    expect(currentCheckPasses).toBe(true);
-    expect(span.endLine - span.startLine).toBe(0);
+    const wholeFile = { path, startLine: 1, endLine: lines.length, token: "/{id}" };
+    const tight = { path, startLine: 48, endLine: 48, token: "/{id}" };
+    expect(citationSpanValid(wholeFile, lines, "handles")).toBe(false);
+    expect(citationSpanValid(tight, lines, "handles")).toBe(true);
   });
 
   it("loads frontend tsconfig paths even when the file contains comments", async () => {
     const root = mkdtempSync(join(tmpdir(), "arch-canvas-tsconfig-"));
     try {
-      mkdirSync(join(root, "frontend", "src"), { recursive: true });
+      mkdirSync(join(root, "frontend", "src", "client"), { recursive: true });
       writeFileSync(
         join(root, "frontend", "tsconfig.json"),
         `{
@@ -91,7 +86,7 @@ describe("verify-c1 defects", () => {
 `,
       );
       writeFileSync(join(root, "frontend", "src", "main.ts"), `import { x } from "@/client";\n`);
-      writeFileSync(join(root, "frontend", "src", "client.ts"), `export const x = 1;\n`);
+      writeFileSync(join(root, "frontend", "src", "client", "index.ts"), `export const x = 1;\n`);
       const graph = await bundleDir({
         root,
         owner: "fixture",
@@ -102,11 +97,12 @@ describe("verify-c1 defects", () => {
       expect(graph.edges.some((e) => e.to === "package:@/client")).toBe(false);
       expect(
         graph.edges.some(
-          (e) => e.from === "module:frontend/src" && e.to === "module:frontend/src" && e.kind === "imports",
-        ) || graph.nodes.some((n) => n.id === "module:frontend/src"),
+          (e) =>
+            e.from === "module:frontend/src" &&
+            e.to === "module:frontend/src/client" &&
+            e.kind === "imports",
+        ),
       ).toBe(true);
-      const resolved = graph.edges.filter((e) => e.kind === "imports" && !e.to.startsWith("package:"));
-      expect(resolved.length).toBeGreaterThan(0);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
