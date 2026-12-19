@@ -1,0 +1,3171 @@
+{
+  "edges": [
+    {
+      "evidence": [
+        {
+          "endLine": 69,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 69,
+          "token": "api.github.com"
+        }
+      ],
+      "from": "module:scripts",
+      "id": "edge:calls:module:scripts->external:api.github.com",
+      "kind": "calls",
+      "to": "external:api.github.com",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 29,
+          "path": "examples/asyncawait.js",
+          "startLine": 29,
+          "token": "/"
+        },
+        {
+          "endLine": 79,
+          "path": "examples/hooks.js",
+          "startLine": 79,
+          "token": "/"
+        },
+        {
+          "endLine": 30,
+          "path": "examples/http2.js",
+          "startLine": 30,
+          "token": "/"
+        },
+        {
+          "endLine": 29,
+          "path": "examples/https.js",
+          "startLine": 29,
+          "token": "/"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/plugin.js",
+          "startLine": 5,
+          "token": "/"
+        },
+        {
+          "endLine": 30,
+          "path": "examples/shared-schema.js",
+          "startLine": 30,
+          "token": "/"
+        },
+        {
+          "endLine": 10,
+          "path": "examples/simple-stream.js",
+          "startLine": 10,
+          "token": "/"
+        },
+        {
+          "endLine": 23,
+          "path": "examples/simple.js",
+          "startLine": 23,
+          "token": "/"
+        },
+        {
+          "endLine": 23,
+          "path": "examples/simple.mjs",
+          "startLine": 23,
+          "token": "/"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:handles:module:examples->route:GET /",
+      "kind": "handles",
+      "to": "route:GET /",
+      "weight": 9
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 25,
+          "path": "examples/asyncawait.js",
+          "startLine": 25,
+          "token": "/await"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:handles:module:examples->route:GET /await",
+      "kind": "handles",
+      "to": "route:GET /await",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 20,
+          "path": "examples/route-prefix.js",
+          "startLine": 20,
+          "token": "/hello"
+        },
+        {
+          "endLine": 28,
+          "path": "examples/route-prefix.js",
+          "startLine": 28,
+          "token": "/hello"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:handles:module:examples->route:GET /hello",
+      "kind": "handles",
+      "to": "route:GET /hello",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 83,
+          "path": "examples/hooks.js",
+          "startLine": 83,
+          "token": "/"
+        },
+        {
+          "endLine": 45,
+          "path": "examples/parser.js",
+          "startLine": 45,
+          "token": "/"
+        },
+        {
+          "endLine": 8,
+          "path": "examples/plugin.js",
+          "startLine": 8,
+          "token": "/"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:handles:module:examples->route:POST /",
+      "kind": "handles",
+      "to": "route:POST /",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 64,
+          "path": "examples/typescript-server.ts",
+          "startLine": 64,
+          "token": "/ping/:bar"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:handles:module:examples->route:POST /ping/:bar",
+      "kind": "handles",
+      "to": "route:POST /ping/:bar",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 36,
+          "path": "examples/benchmark/hooks-benchmark-async-await.js",
+          "startLine": 36,
+          "token": "/"
+        },
+        {
+          "endLine": 44,
+          "path": "examples/benchmark/hooks-benchmark.js",
+          "startLine": 44,
+          "token": "/"
+        },
+        {
+          "endLine": 23,
+          "path": "examples/benchmark/simple.js",
+          "startLine": 23,
+          "token": "/"
+        },
+        {
+          "endLine": 9,
+          "path": "examples/benchmark/webstream.js",
+          "startLine": 9,
+          "token": "/"
+        }
+      ],
+      "from": "module:examples/benchmark",
+      "id": "edge:handles:module:examples/benchmark->route:GET /",
+      "kind": "handles",
+      "to": "route:GET /",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 41,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 41,
+          "token": "/"
+        }
+      ],
+      "from": "module:examples/benchmark",
+      "id": "edge:handles:module:examples/benchmark->route:POST /",
+      "kind": "handles",
+      "to": "route:POST /",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 26,
+          "path": "integration/server.js",
+          "startLine": 26,
+          "token": "/delete/:id"
+        }
+      ],
+      "from": "module:integration",
+      "id": "edge:handles:module:integration->route:DELETE /delete/:id",
+      "kind": "handles",
+      "to": "route:DELETE /delete/:id",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 12,
+          "path": "integration/server.js",
+          "startLine": 12,
+          "token": "/"
+        }
+      ],
+      "from": "module:integration",
+      "id": "edge:handles:module:integration->route:GET /",
+      "kind": "handles",
+      "to": "route:GET /",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 16,
+          "path": "integration/server.js",
+          "startLine": 16,
+          "token": "/post/:id"
+        }
+      ],
+      "from": "module:integration",
+      "id": "edge:handles:module:integration->route:POST /post/:id",
+      "kind": "handles",
+      "to": "route:POST /post/:id",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 21,
+          "path": "integration/server.js",
+          "startLine": 21,
+          "token": "/put/:id"
+        }
+      ],
+      "from": "module:integration",
+      "id": "edge:handles:module:integration->route:PUT /put/:id",
+      "kind": "handles",
+      "to": "route:PUT /put/:id",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 38,
+          "path": "fastify.js",
+          "startLine": 38,
+          "token": "./lib/symbols.js"
+        },
+        {
+          "endLine": 40,
+          "path": "fastify.js",
+          "startLine": 40,
+          "token": "./lib/server"
+        },
+        {
+          "endLine": 41,
+          "path": "fastify.js",
+          "startLine": 41,
+          "token": "./lib/reply"
+        },
+        {
+          "endLine": 42,
+          "path": "fastify.js",
+          "startLine": 42,
+          "token": "./lib/request"
+        },
+        {
+          "endLine": 43,
+          "path": "fastify.js",
+          "startLine": 43,
+          "token": "./lib/context.js"
+        },
+        {
+          "endLine": 44,
+          "path": "fastify.js",
+          "startLine": 44,
+          "token": "./lib/decorate"
+        },
+        {
+          "endLine": 45,
+          "path": "fastify.js",
+          "startLine": 45,
+          "token": "./lib/content-type-parser.js"
+        },
+        {
+          "endLine": 46,
+          "path": "fastify.js",
+          "startLine": 46,
+          "token": "./lib/schema-controller"
+        },
+        {
+          "endLine": 47,
+          "path": "fastify.js",
+          "startLine": 47,
+          "token": "./lib/hooks"
+        },
+        {
+          "endLine": 48,
+          "path": "fastify.js",
+          "startLine": 48,
+          "token": "./lib/logger-factory"
+        },
+        {
+          "endLine": 49,
+          "path": "fastify.js",
+          "startLine": 49,
+          "token": "./lib/plugin-utils.js"
+        },
+        {
+          "endLine": 50,
+          "path": "fastify.js",
+          "startLine": 50,
+          "token": "./lib/req-id-gen-factory.js"
+        },
+        {
+          "endLine": 51,
+          "path": "fastify.js",
+          "startLine": 51,
+          "token": "./lib/route"
+        },
+        {
+          "endLine": 52,
+          "path": "fastify.js",
+          "startLine": 52,
+          "token": "./lib/four-oh-four"
+        },
+        {
+          "endLine": 53,
+          "path": "fastify.js",
+          "startLine": 53,
+          "token": "./lib/initial-config-validation.js"
+        },
+        {
+          "endLine": 54,
+          "path": "fastify.js",
+          "startLine": 54,
+          "token": "./lib/plugin-override"
+        },
+        {
+          "endLine": 59,
+          "path": "fastify.js",
+          "startLine": 59,
+          "token": "./lib/errors"
+        },
+        {
+          "endLine": 91,
+          "path": "fastify.js",
+          "startLine": 91,
+          "token": "./lib/error-handler.js"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->module:lib",
+      "kind": "imports",
+      "to": "module:lib",
+      "weight": 18
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "fastify.d.ts",
+          "startLine": 6,
+          "token": "@fastify/error"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:@fastify/error",
+      "kind": "imports",
+      "to": "package:@fastify/error",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "fastify.js",
+          "startLine": 5,
+          "token": "avvio"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:avvio",
+      "kind": "imports",
+      "to": "package:avvio",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "fastify.d.ts",
+          "startLine": 7,
+          "token": "find-my-way"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:find-my-way",
+      "kind": "imports",
+      "to": "package:find-my-way",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "fastify.d.ts",
+          "startLine": 8,
+          "token": "light-my-request"
+        },
+        {
+          "endLine": 526,
+          "path": "fastify.js",
+          "startLine": 526,
+          "token": "light-my-request"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:light-my-request",
+      "kind": "imports",
+      "to": "package:light-my-request",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "eslint.config.js",
+          "startLine": 2,
+          "token": "neostandard"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:neostandard",
+      "kind": "imports",
+      "to": "package:neostandard",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "fastify.js",
+          "startLine": 7,
+          "token": "node:diagnostics_channel"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:node:diagnostics_channel",
+      "kind": "imports",
+      "to": "package:node:diagnostics_channel",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "fastify.d.ts",
+          "startLine": 1,
+          "token": "node:http"
+        },
+        {
+          "endLine": 6,
+          "path": "fastify.js",
+          "startLine": 6,
+          "token": "node:http"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:node:http",
+      "kind": "imports",
+      "to": "package:node:http",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "fastify.d.ts",
+          "startLine": 2,
+          "token": "node:http2"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:node:http2",
+      "kind": "imports",
+      "to": "package:node:http2",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "fastify.d.ts",
+          "startLine": 3,
+          "token": "node:https"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:node:https",
+      "kind": "imports",
+      "to": "package:node:https",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "fastify.d.ts",
+          "startLine": 4,
+          "token": "node:net"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:node:net",
+      "kind": "imports",
+      "to": "package:node:net",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "examples/asyncawait.js",
+          "startLine": 3,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/hooks.js",
+          "startLine": 3,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/http2.js",
+          "startLine": 5,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/https.js",
+          "startLine": 5,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/parser.js",
+          "startLine": 3,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/route-prefix.js",
+          "startLine": 3,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/shared-schema.js",
+          "startLine": 3,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/simple-stream.js",
+          "startLine": 3,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/simple.js",
+          "startLine": 3,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 2,
+          "path": "examples/simple.mjs",
+          "startLine": 2,
+          "token": "../fastify.js"
+        },
+        {
+          "endLine": 13,
+          "path": "examples/typescript-server.ts",
+          "startLine": 13,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/use-plugin.js",
+          "startLine": 3,
+          "token": "../fastify"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:imports:module:examples->module:.",
+      "kind": "imports",
+      "to": "module:.",
+      "weight": 12
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "examples/parser.js",
+          "startLine": 4,
+          "token": "fast-json-body"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:imports:module:examples->package:fast-json-body",
+      "kind": "imports",
+      "to": "package:fast-json-body",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "examples/http2.js",
+          "startLine": 3,
+          "token": "node:fs"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/https.js",
+          "startLine": 3,
+          "token": "node:fs"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:imports:module:examples->package:node:fs",
+      "kind": "imports",
+      "to": "package:node:fs",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 14,
+          "path": "examples/typescript-server.ts",
+          "startLine": 14,
+          "token": "node:http"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:imports:module:examples->package:node:http",
+      "kind": "imports",
+      "to": "package:node:http",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "examples/http2.js",
+          "startLine": 4,
+          "token": "node:path"
+        },
+        {
+          "endLine": 4,
+          "path": "examples/https.js",
+          "startLine": 4,
+          "token": "node:path"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:imports:module:examples->package:node:path",
+      "kind": "imports",
+      "to": "package:node:path",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "examples/parser.js",
+          "startLine": 5,
+          "token": "node:querystring"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:imports:module:examples->package:node:querystring",
+      "kind": "imports",
+      "to": "package:node:querystring",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "examples/simple-stream.js",
+          "startLine": 7,
+          "token": "node:stream"
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:imports:module:examples->package:node:stream",
+      "kind": "imports",
+      "to": "package:node:stream",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "examples/benchmark/hooks-benchmark-async-await.js",
+          "startLine": 3,
+          "token": "../../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/benchmark/hooks-benchmark.js",
+          "startLine": 3,
+          "token": "../../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 3,
+          "token": "../../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/benchmark/simple.js",
+          "startLine": 3,
+          "token": "../../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/benchmark/webstream.js",
+          "startLine": 3,
+          "token": "../../fastify"
+        }
+      ],
+      "from": "module:examples/benchmark",
+      "id": "edge:imports:module:examples/benchmark->module:.",
+      "kind": "imports",
+      "to": "module:.",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 7,
+          "token": "fast-json-body"
+        }
+      ],
+      "from": "module:examples/benchmark",
+      "id": "edge:imports:module:examples/benchmark->package:fast-json-body",
+      "kind": "imports",
+      "to": "package:fast-json-body",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 8,
+          "token": "node:querystring"
+        }
+      ],
+      "from": "module:examples/benchmark",
+      "id": "edge:imports:module:examples/benchmark->package:node:querystring",
+      "kind": "imports",
+      "to": "package:node:querystring",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "integration/server.js",
+          "startLine": 3,
+          "token": "../fastify"
+        }
+      ],
+      "from": "module:integration",
+      "id": "edge:imports:module:integration->module:.",
+      "kind": "imports",
+      "to": "module:.",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 29,
+          "path": "lib/schema-controller.js",
+          "startLine": 29,
+          "token": "@fastify/ajv-compiler"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:@fastify/ajv-compiler",
+      "kind": "imports",
+      "to": "package:@fastify/ajv-compiler",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/errors.js",
+          "startLine": 3,
+          "token": "@fastify/error"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:@fastify/error",
+      "kind": "imports",
+      "to": "package:@fastify/error",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 33,
+          "path": "lib/schema-controller.js",
+          "startLine": 33,
+          "token": "@fastify/fast-json-stringify-compiler"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:@fastify/fast-json-stringify-compiler",
+      "kind": "imports",
+      "to": "package:@fastify/fast-json-stringify-compiler",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/request.js",
+          "startLine": 3,
+          "token": "@fastify/proxy-addr"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:@fastify/proxy-addr",
+      "kind": "imports",
+      "to": "package:@fastify/proxy-addr",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 88,
+          "path": "lib/logger-factory.js",
+          "startLine": 88,
+          "token": "abstract-logging"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:abstract-logging",
+      "kind": "imports",
+      "to": "package:abstract-logging",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "lib/error-serializer.js",
+          "startLine": 6,
+          "token": "fast-json-stringify/lib/serializer"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:fast-json-stringify",
+      "kind": "imports",
+      "to": "package:fast-json-stringify",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/four-oh-four.js",
+          "startLine": 3,
+          "token": "find-my-way"
+        },
+        {
+          "endLine": 4,
+          "path": "lib/four-oh-four.js",
+          "startLine": 4,
+          "token": "find-my-way/lib/http-methods"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/route.js",
+          "startLine": 3,
+          "token": "find-my-way"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:find-my-way",
+      "kind": "imports",
+      "to": "package:find-my-way",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "lib/plugin-utils.js",
+          "startLine": 4,
+          "token": "node:assert"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:assert",
+      "kind": "imports",
+      "to": "package:node:assert",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/content-type-parser.js",
+          "startLine": 3,
+          "token": "node:async_hooks"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:async_hooks",
+      "kind": "imports",
+      "to": "package:node:async_hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/handle-request.js",
+          "startLine": 3,
+          "token": "node:diagnostics_channel"
+        },
+        {
+          "endLine": 13,
+          "path": "lib/wrap-thenable.js",
+          "startLine": 13,
+          "token": "node:diagnostics_channel"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:diagnostics_channel",
+      "kind": "imports",
+      "to": "package:node:diagnostics_channel",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "lib/server.js",
+          "startLine": 6,
+          "token": "node:dns"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:dns",
+      "kind": "imports",
+      "to": "package:node:dns",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/error-handler.js",
+          "startLine": 3,
+          "token": "node:http"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/server.js",
+          "startLine": 3,
+          "token": "node:http"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:http",
+      "kind": "imports",
+      "to": "package:node:http",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "lib/server.js",
+          "startLine": 5,
+          "token": "node:http2"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:http2",
+      "kind": "imports",
+      "to": "package:node:http2",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "lib/server.js",
+          "startLine": 4,
+          "token": "node:https"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:https",
+      "kind": "imports",
+      "to": "package:node:https",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "lib/server.js",
+          "startLine": 7,
+          "token": "node:os"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:os",
+      "kind": "imports",
+      "to": "package:node:os",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/logger-factory.js",
+          "startLine": 3,
+          "token": "node:perf_hooks"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:perf_hooks",
+      "kind": "imports",
+      "to": "package:node:perf_hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/reply.js",
+          "startLine": 3,
+          "token": "node:stream"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:node:stream",
+      "kind": "imports",
+      "to": "package:node:stream",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "lib/logger-pino.js",
+          "startLine": 9,
+          "token": "pino"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:pino",
+      "kind": "imports",
+      "to": "package:pino",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/warnings.js",
+          "startLine": 3,
+          "token": "process-warning"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:process-warning",
+      "kind": "imports",
+      "to": "package:process-warning",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "lib/initial-config-validation.js",
+          "startLine": 4,
+          "token": "rfdc"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/schemas.js",
+          "startLine": 3,
+          "token": "rfdc"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:rfdc",
+      "kind": "imports",
+      "to": "package:rfdc",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "lib/content-type-parser.js",
+          "startLine": 5,
+          "token": "secure-json-parse"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:secure-json-parse",
+      "kind": "imports",
+      "to": "package:secure-json-parse",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/plugin-utils.js",
+          "startLine": 3,
+          "token": "semver"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:semver",
+      "kind": "imports",
+      "to": "package:semver",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "lib/content-type-parser.js",
+          "startLine": 4,
+          "token": "toad-cache"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/content-type.js",
+          "startLine": 3,
+          "token": "toad-cache"
+        },
+        {
+          "endLine": 62,
+          "path": "lib/reply.js",
+          "startLine": 62,
+          "token": "toad-cache"
+        }
+      ],
+      "from": "module:lib",
+      "id": "edge:imports:module:lib->package:toad-cache",
+      "kind": "imports",
+      "to": "package:toad-cache",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 15,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 15,
+          "token": "node:fs"
+        }
+      ],
+      "from": "module:scripts",
+      "id": "edge:imports:module:scripts->package:node:fs",
+      "kind": "imports",
+      "to": "package:node:fs",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 16,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 16,
+          "token": "node:path"
+        }
+      ],
+      "from": "module:scripts",
+      "id": "edge:imports:module:scripts->package:node:path",
+      "kind": "imports",
+      "to": "package:node:path",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 17,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 17,
+          "token": "undici"
+        }
+      ],
+      "from": "module:scripts",
+      "id": "edge:imports:module:scripts->package:undici",
+      "kind": "imports",
+      "to": "package:undici",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "types/instance.d.ts",
+          "startLine": 6,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 5,
+          "path": "types/register.d.ts",
+          "startLine": 5,
+          "token": "../fastify"
+        },
+        {
+          "endLine": 3,
+          "path": "types/schema.d.ts",
+          "startLine": 3,
+          "token": "../fastify"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->module:.",
+      "kind": "imports",
+      "to": "module:.",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "types/request.d.ts",
+          "startLine": 1,
+          "token": "@fastify/ajv-compiler"
+        },
+        {
+          "endLine": 1,
+          "path": "types/schema.d.ts",
+          "startLine": 1,
+          "token": "@fastify/ajv-compiler"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:@fastify/ajv-compiler",
+      "kind": "imports",
+      "to": "package:@fastify/ajv-compiler",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "types/errors.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 7,
+          "path": "types/hooks.d.ts",
+          "startLine": 7,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 1,
+          "path": "types/instance.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 1,
+          "path": "types/logger.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 1,
+          "path": "types/route.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:@fastify/error",
+      "kind": "imports",
+      "to": "package:@fastify/error",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "types/schema.d.ts",
+          "startLine": 2,
+          "token": "@fastify/fast-json-stringify-compiler"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:@fastify/fast-json-stringify-compiler",
+      "kind": "imports",
+      "to": "package:@fastify/fast-json-stringify-compiler",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "types/instance.d.ts",
+          "startLine": 2,
+          "token": "find-my-way"
+        },
+        {
+          "endLine": 2,
+          "path": "types/route.d.ts",
+          "startLine": 2,
+          "token": "find-my-way"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:find-my-way",
+      "kind": "imports",
+      "to": "package:find-my-way",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "types/instance.d.ts",
+          "startLine": 3,
+          "token": "light-my-request"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:light-my-request",
+      "kind": "imports",
+      "to": "package:light-my-request",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "types/reply.d.ts",
+          "startLine": 1,
+          "token": "node:buffer"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:node:buffer",
+      "kind": "imports",
+      "to": "package:node:buffer",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "types/instance.d.ts",
+          "startLine": 4,
+          "token": "node:http"
+        },
+        {
+          "endLine": 2,
+          "path": "types/server-factory.d.ts",
+          "startLine": 2,
+          "token": "node:http"
+        },
+        {
+          "endLine": 1,
+          "path": "types/utils.d.ts",
+          "startLine": 1,
+          "token": "node:http"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:node:http",
+      "kind": "imports",
+      "to": "package:node:http",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "types/server-factory.d.ts",
+          "startLine": 4,
+          "token": "node:http2"
+        },
+        {
+          "endLine": 2,
+          "path": "types/utils.d.ts",
+          "startLine": 2,
+          "token": "node:http2"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:node:http2",
+      "kind": "imports",
+      "to": "package:node:http2",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "types/server-factory.d.ts",
+          "startLine": 3,
+          "token": "node:https"
+        },
+        {
+          "endLine": 3,
+          "path": "types/utils.d.ts",
+          "startLine": 3,
+          "token": "node:https"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:node:https",
+      "kind": "imports",
+      "to": "package:node:https",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "types/instance.d.ts",
+          "startLine": 5,
+          "token": "node:net"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:node:net",
+      "kind": "imports",
+      "to": "package:node:net",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "types/hooks.d.ts",
+          "startLine": 1,
+          "token": "node:stream"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:node:stream",
+      "kind": "imports",
+      "to": "package:node:stream",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 17,
+          "path": "types/logger.d.ts",
+          "startLine": 17,
+          "token": "pino"
+        }
+      ],
+      "from": "module:types",
+      "id": "edge:imports:module:types->package:pino",
+      "kind": "imports",
+      "to": "package:pino",
+      "weight": 1
+    }
+  ],
+  "errors": [],
+  "meta": {
+    "owner": "fastify",
+    "repo": "fastify",
+    "sha": "af612e69ae7fcd8bdc797e53922dc11f9066e663"
+  },
+  "nodes": [
+    {
+      "evidence": [
+        {
+          "endLine": 69,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 69,
+          "token": "api.github.com"
+        }
+      ],
+      "files": [
+        "scripts/validate-ecosystem-links.js"
+      ],
+      "id": "external:api.github.com",
+      "kind": "external",
+      "label": "api.github.com"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "eslint.config.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "fastify.d.ts",
+          "startLine": 1,
+          "token": "import * as http from 'n"
+        },
+        {
+          "endLine": 1,
+          "path": "fastify.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        }
+      ],
+      "files": [
+        "eslint.config.js",
+        "fastify.d.ts",
+        "fastify.js"
+      ],
+      "id": "module:.",
+      "kind": "module",
+      "label": "."
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "examples/asyncawait.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/hooks.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/http2.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/https.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/parser.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/plugin.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/route-prefix.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/shared-schema.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/simple-stream.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/simple.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/simple.mjs",
+          "startLine": 1,
+          "token": "// works on Node v14.13."
+        },
+        {
+          "endLine": 1,
+          "path": "examples/typescript-server.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/use-plugin.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        }
+      ],
+      "files": [
+        "examples/asyncawait.js",
+        "examples/hooks.js",
+        "examples/http2.js",
+        "examples/https.js",
+        "examples/parser.js",
+        "examples/plugin.js",
+        "examples/route-prefix.js",
+        "examples/shared-schema.js",
+        "examples/simple-stream.js",
+        "examples/simple.js",
+        "examples/simple.mjs",
+        "examples/typescript-server.ts",
+        "examples/use-plugin.js"
+      ],
+      "id": "module:examples",
+      "kind": "module",
+      "label": "examples"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "examples/benchmark/hooks-benchmark-async-await.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/benchmark/hooks-benchmark.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/benchmark/simple.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/benchmark/webstream.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        }
+      ],
+      "files": [
+        "examples/benchmark/hooks-benchmark-async-await.js",
+        "examples/benchmark/hooks-benchmark.js",
+        "examples/benchmark/parser.js",
+        "examples/benchmark/simple.js",
+        "examples/benchmark/webstream.js"
+      ],
+      "id": "module:examples/benchmark",
+      "kind": "module",
+      "label": "examples/benchmark"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "integration/server.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        }
+      ],
+      "files": [
+        "integration/server.js"
+      ],
+      "id": "module:integration",
+      "kind": "module",
+      "label": "integration"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "lib/config-validator.js",
+          "startLine": 1,
+          "token": "// This file is autogene"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/content-type-parser.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/content-type.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/context.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/decorate.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/discard-payload.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/error-handler.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/error-serializer.js",
+          "startLine": 1,
+          "token": "// This file is autogene"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/error-status.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/errors.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/four-oh-four.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/handle-request.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/head-route.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/hooks.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/initial-config-validation.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/log-controller.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/logger-factory.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/logger-pino.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/noop-set.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/plugin-override.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/plugin-utils.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/reply.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/req-id-gen-factory.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/request.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/route.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/schema-controller.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/schemas.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/server.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/symbols.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/validation.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/warnings.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        },
+        {
+          "endLine": 1,
+          "path": "lib/wrap-thenable.js",
+          "startLine": 1,
+          "token": "'use strict'"
+        }
+      ],
+      "files": [
+        "lib/config-validator.js",
+        "lib/content-type-parser.js",
+        "lib/content-type.js",
+        "lib/context.js",
+        "lib/decorate.js",
+        "lib/discard-payload.js",
+        "lib/error-handler.js",
+        "lib/error-serializer.js",
+        "lib/error-status.js",
+        "lib/errors.js",
+        "lib/four-oh-four.js",
+        "lib/handle-request.js",
+        "lib/head-route.js",
+        "lib/hooks.js",
+        "lib/initial-config-validation.js",
+        "lib/log-controller.js",
+        "lib/logger-factory.js",
+        "lib/logger-pino.js",
+        "lib/noop-set.js",
+        "lib/plugin-override.js",
+        "lib/plugin-utils.js",
+        "lib/reply.js",
+        "lib/req-id-gen-factory.js",
+        "lib/request.js",
+        "lib/route.js",
+        "lib/schema-controller.js",
+        "lib/schemas.js",
+        "lib/server.js",
+        "lib/symbols.js",
+        "lib/validation.js",
+        "lib/warnings.js",
+        "lib/wrap-thenable.js"
+      ],
+      "id": "module:lib",
+      "kind": "module",
+      "label": "lib"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 1,
+          "token": "#!/usr/bin/env node"
+        }
+      ],
+      "files": [
+        "scripts/validate-ecosystem-links.js"
+      ],
+      "id": "module:scripts",
+      "kind": "module",
+      "label": "scripts"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "types/content-type-parser.d.ts",
+          "startLine": 1,
+          "token": "import { RawServerBase, "
+        },
+        {
+          "endLine": 1,
+          "path": "types/context.d.ts",
+          "startLine": 1,
+          "token": "export interface Fastify"
+        },
+        {
+          "endLine": 1,
+          "path": "types/errors.d.ts",
+          "startLine": 1,
+          "token": "import { FastifyErrorCon"
+        },
+        {
+          "endLine": 1,
+          "path": "types/hooks.d.ts",
+          "startLine": 1,
+          "token": "import { Readable } from"
+        },
+        {
+          "endLine": 1,
+          "path": "types/instance.d.ts",
+          "startLine": 1,
+          "token": "import { FastifyError } "
+        },
+        {
+          "endLine": 1,
+          "path": "types/logger.d.ts",
+          "startLine": 1,
+          "token": "import { FastifyError } "
+        },
+        {
+          "endLine": 1,
+          "path": "types/plugin.d.ts",
+          "startLine": 1,
+          "token": "import { FastifyInstance"
+        },
+        {
+          "endLine": 1,
+          "path": "types/register.d.ts",
+          "startLine": 1,
+          "token": "import { FastifyPluginOp"
+        },
+        {
+          "endLine": 1,
+          "path": "types/reply.d.ts",
+          "startLine": 1,
+          "token": "import { Buffer } from '"
+        },
+        {
+          "endLine": 1,
+          "path": "types/request.d.ts",
+          "startLine": 1,
+          "token": "import { ErrorObject } f"
+        },
+        {
+          "endLine": 1,
+          "path": "types/route.d.ts",
+          "startLine": 1,
+          "token": "import { FastifyError } "
+        },
+        {
+          "endLine": 1,
+          "path": "types/schema.d.ts",
+          "startLine": 1,
+          "token": "import { BuildCompilerFr"
+        },
+        {
+          "endLine": 1,
+          "path": "types/server-factory.d.ts",
+          "startLine": 1,
+          "token": "import { RawServerBase, "
+        },
+        {
+          "endLine": 1,
+          "path": "types/type-provider.d.ts",
+          "startLine": 1,
+          "token": "import { RouteGenericInt"
+        },
+        {
+          "endLine": 1,
+          "path": "types/utils.d.ts",
+          "startLine": 1,
+          "token": "import * as http from 'n"
+        }
+      ],
+      "files": [
+        "types/content-type-parser.d.ts",
+        "types/context.d.ts",
+        "types/errors.d.ts",
+        "types/hooks.d.ts",
+        "types/instance.d.ts",
+        "types/logger.d.ts",
+        "types/plugin.d.ts",
+        "types/register.d.ts",
+        "types/reply.d.ts",
+        "types/request.d.ts",
+        "types/route.d.ts",
+        "types/schema.d.ts",
+        "types/server-factory.d.ts",
+        "types/type-provider.d.ts",
+        "types/utils.d.ts"
+      ],
+      "id": "module:types",
+      "kind": "module",
+      "label": "types"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 29,
+          "path": "lib/schema-controller.js",
+          "startLine": 29,
+          "token": "@fastify/ajv-compiler"
+        },
+        {
+          "endLine": 1,
+          "path": "types/request.d.ts",
+          "startLine": 1,
+          "token": "@fastify/ajv-compiler"
+        },
+        {
+          "endLine": 1,
+          "path": "types/schema.d.ts",
+          "startLine": 1,
+          "token": "@fastify/ajv-compiler"
+        }
+      ],
+      "files": [
+        "lib/schema-controller.js",
+        "types/request.d.ts",
+        "types/schema.d.ts"
+      ],
+      "id": "package:@fastify/ajv-compiler",
+      "kind": "package",
+      "label": "@fastify/ajv-compiler"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "fastify.d.ts",
+          "startLine": 6,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/errors.js",
+          "startLine": 3,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 1,
+          "path": "types/errors.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 7,
+          "path": "types/hooks.d.ts",
+          "startLine": 7,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 1,
+          "path": "types/instance.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 1,
+          "path": "types/logger.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        },
+        {
+          "endLine": 1,
+          "path": "types/route.d.ts",
+          "startLine": 1,
+          "token": "@fastify/error"
+        }
+      ],
+      "files": [
+        "fastify.d.ts",
+        "lib/errors.js",
+        "types/errors.d.ts",
+        "types/hooks.d.ts",
+        "types/instance.d.ts",
+        "types/logger.d.ts",
+        "types/route.d.ts"
+      ],
+      "id": "package:@fastify/error",
+      "kind": "package",
+      "label": "@fastify/error"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 33,
+          "path": "lib/schema-controller.js",
+          "startLine": 33,
+          "token": "@fastify/fast-json-stringify-compiler"
+        },
+        {
+          "endLine": 2,
+          "path": "types/schema.d.ts",
+          "startLine": 2,
+          "token": "@fastify/fast-json-stringify-compiler"
+        }
+      ],
+      "files": [
+        "lib/schema-controller.js",
+        "types/schema.d.ts"
+      ],
+      "id": "package:@fastify/fast-json-stringify-compiler",
+      "kind": "package",
+      "label": "@fastify/fast-json-stringify-compiler"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/request.js",
+          "startLine": 3,
+          "token": "@fastify/proxy-addr"
+        }
+      ],
+      "files": [
+        "lib/request.js"
+      ],
+      "id": "package:@fastify/proxy-addr",
+      "kind": "package",
+      "label": "@fastify/proxy-addr"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 88,
+          "path": "lib/logger-factory.js",
+          "startLine": 88,
+          "token": "abstract-logging"
+        }
+      ],
+      "files": [
+        "lib/logger-factory.js"
+      ],
+      "id": "package:abstract-logging",
+      "kind": "package",
+      "label": "abstract-logging"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "fastify.js",
+          "startLine": 5,
+          "token": "avvio"
+        }
+      ],
+      "files": [
+        "fastify.js"
+      ],
+      "id": "package:avvio",
+      "kind": "package",
+      "label": "avvio"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 7,
+          "token": "fast-json-body"
+        },
+        {
+          "endLine": 4,
+          "path": "examples/parser.js",
+          "startLine": 4,
+          "token": "fast-json-body"
+        }
+      ],
+      "files": [
+        "examples/benchmark/parser.js",
+        "examples/parser.js"
+      ],
+      "id": "package:fast-json-body",
+      "kind": "package",
+      "label": "fast-json-body"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "lib/error-serializer.js",
+          "startLine": 6,
+          "token": "fast-json-stringify/lib/serializer"
+        }
+      ],
+      "files": [
+        "lib/error-serializer.js"
+      ],
+      "id": "package:fast-json-stringify",
+      "kind": "package",
+      "label": "fast-json-stringify"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "fastify.d.ts",
+          "startLine": 7,
+          "token": "find-my-way"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/four-oh-four.js",
+          "startLine": 3,
+          "token": "find-my-way"
+        },
+        {
+          "endLine": 4,
+          "path": "lib/four-oh-four.js",
+          "startLine": 4,
+          "token": "find-my-way/lib/http-methods"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/route.js",
+          "startLine": 3,
+          "token": "find-my-way"
+        },
+        {
+          "endLine": 2,
+          "path": "types/instance.d.ts",
+          "startLine": 2,
+          "token": "find-my-way"
+        },
+        {
+          "endLine": 2,
+          "path": "types/route.d.ts",
+          "startLine": 2,
+          "token": "find-my-way"
+        }
+      ],
+      "files": [
+        "fastify.d.ts",
+        "lib/four-oh-four.js",
+        "lib/route.js",
+        "types/instance.d.ts",
+        "types/route.d.ts"
+      ],
+      "id": "package:find-my-way",
+      "kind": "package",
+      "label": "find-my-way"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "fastify.d.ts",
+          "startLine": 8,
+          "token": "light-my-request"
+        },
+        {
+          "endLine": 526,
+          "path": "fastify.js",
+          "startLine": 526,
+          "token": "light-my-request"
+        },
+        {
+          "endLine": 3,
+          "path": "types/instance.d.ts",
+          "startLine": 3,
+          "token": "light-my-request"
+        }
+      ],
+      "files": [
+        "fastify.d.ts",
+        "fastify.js",
+        "types/instance.d.ts"
+      ],
+      "id": "package:light-my-request",
+      "kind": "package",
+      "label": "light-my-request"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "eslint.config.js",
+          "startLine": 2,
+          "token": "neostandard"
+        }
+      ],
+      "files": [
+        "eslint.config.js"
+      ],
+      "id": "package:neostandard",
+      "kind": "package",
+      "label": "neostandard"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "lib/plugin-utils.js",
+          "startLine": 4,
+          "token": "node:assert"
+        }
+      ],
+      "files": [
+        "lib/plugin-utils.js"
+      ],
+      "id": "package:node:assert",
+      "kind": "package",
+      "label": "node:assert"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/content-type-parser.js",
+          "startLine": 3,
+          "token": "node:async_hooks"
+        }
+      ],
+      "files": [
+        "lib/content-type-parser.js"
+      ],
+      "id": "package:node:async_hooks",
+      "kind": "package",
+      "label": "node:async_hooks"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "types/reply.d.ts",
+          "startLine": 1,
+          "token": "node:buffer"
+        }
+      ],
+      "files": [
+        "types/reply.d.ts"
+      ],
+      "id": "package:node:buffer",
+      "kind": "package",
+      "label": "node:buffer"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "fastify.js",
+          "startLine": 7,
+          "token": "node:diagnostics_channel"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/handle-request.js",
+          "startLine": 3,
+          "token": "node:diagnostics_channel"
+        },
+        {
+          "endLine": 13,
+          "path": "lib/wrap-thenable.js",
+          "startLine": 13,
+          "token": "node:diagnostics_channel"
+        }
+      ],
+      "files": [
+        "fastify.js",
+        "lib/handle-request.js",
+        "lib/wrap-thenable.js"
+      ],
+      "id": "package:node:diagnostics_channel",
+      "kind": "package",
+      "label": "node:diagnostics_channel"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "lib/server.js",
+          "startLine": 6,
+          "token": "node:dns"
+        }
+      ],
+      "files": [
+        "lib/server.js"
+      ],
+      "id": "package:node:dns",
+      "kind": "package",
+      "label": "node:dns"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "examples/http2.js",
+          "startLine": 3,
+          "token": "node:fs"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/https.js",
+          "startLine": 3,
+          "token": "node:fs"
+        },
+        {
+          "endLine": 15,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 15,
+          "token": "node:fs"
+        }
+      ],
+      "files": [
+        "examples/http2.js",
+        "examples/https.js",
+        "scripts/validate-ecosystem-links.js"
+      ],
+      "id": "package:node:fs",
+      "kind": "package",
+      "label": "node:fs"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 14,
+          "path": "examples/typescript-server.ts",
+          "startLine": 14,
+          "token": "node:http"
+        },
+        {
+          "endLine": 1,
+          "path": "fastify.d.ts",
+          "startLine": 1,
+          "token": "node:http"
+        },
+        {
+          "endLine": 6,
+          "path": "fastify.js",
+          "startLine": 6,
+          "token": "node:http"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/error-handler.js",
+          "startLine": 3,
+          "token": "node:http"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/server.js",
+          "startLine": 3,
+          "token": "node:http"
+        },
+        {
+          "endLine": 4,
+          "path": "types/instance.d.ts",
+          "startLine": 4,
+          "token": "node:http"
+        },
+        {
+          "endLine": 2,
+          "path": "types/server-factory.d.ts",
+          "startLine": 2,
+          "token": "node:http"
+        },
+        {
+          "endLine": 1,
+          "path": "types/utils.d.ts",
+          "startLine": 1,
+          "token": "node:http"
+        }
+      ],
+      "files": [
+        "examples/typescript-server.ts",
+        "fastify.d.ts",
+        "fastify.js",
+        "lib/error-handler.js",
+        "lib/server.js",
+        "types/instance.d.ts",
+        "types/server-factory.d.ts",
+        "types/utils.d.ts"
+      ],
+      "id": "package:node:http",
+      "kind": "package",
+      "label": "node:http"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "fastify.d.ts",
+          "startLine": 2,
+          "token": "node:http2"
+        },
+        {
+          "endLine": 5,
+          "path": "lib/server.js",
+          "startLine": 5,
+          "token": "node:http2"
+        },
+        {
+          "endLine": 4,
+          "path": "types/server-factory.d.ts",
+          "startLine": 4,
+          "token": "node:http2"
+        },
+        {
+          "endLine": 2,
+          "path": "types/utils.d.ts",
+          "startLine": 2,
+          "token": "node:http2"
+        }
+      ],
+      "files": [
+        "fastify.d.ts",
+        "lib/server.js",
+        "types/server-factory.d.ts",
+        "types/utils.d.ts"
+      ],
+      "id": "package:node:http2",
+      "kind": "package",
+      "label": "node:http2"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "fastify.d.ts",
+          "startLine": 3,
+          "token": "node:https"
+        },
+        {
+          "endLine": 4,
+          "path": "lib/server.js",
+          "startLine": 4,
+          "token": "node:https"
+        },
+        {
+          "endLine": 3,
+          "path": "types/server-factory.d.ts",
+          "startLine": 3,
+          "token": "node:https"
+        },
+        {
+          "endLine": 3,
+          "path": "types/utils.d.ts",
+          "startLine": 3,
+          "token": "node:https"
+        }
+      ],
+      "files": [
+        "fastify.d.ts",
+        "lib/server.js",
+        "types/server-factory.d.ts",
+        "types/utils.d.ts"
+      ],
+      "id": "package:node:https",
+      "kind": "package",
+      "label": "node:https"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "fastify.d.ts",
+          "startLine": 4,
+          "token": "node:net"
+        },
+        {
+          "endLine": 5,
+          "path": "types/instance.d.ts",
+          "startLine": 5,
+          "token": "node:net"
+        }
+      ],
+      "files": [
+        "fastify.d.ts",
+        "types/instance.d.ts"
+      ],
+      "id": "package:node:net",
+      "kind": "package",
+      "label": "node:net"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "lib/server.js",
+          "startLine": 7,
+          "token": "node:os"
+        }
+      ],
+      "files": [
+        "lib/server.js"
+      ],
+      "id": "package:node:os",
+      "kind": "package",
+      "label": "node:os"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "examples/http2.js",
+          "startLine": 4,
+          "token": "node:path"
+        },
+        {
+          "endLine": 4,
+          "path": "examples/https.js",
+          "startLine": 4,
+          "token": "node:path"
+        },
+        {
+          "endLine": 16,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 16,
+          "token": "node:path"
+        }
+      ],
+      "files": [
+        "examples/http2.js",
+        "examples/https.js",
+        "scripts/validate-ecosystem-links.js"
+      ],
+      "id": "package:node:path",
+      "kind": "package",
+      "label": "node:path"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/logger-factory.js",
+          "startLine": 3,
+          "token": "node:perf_hooks"
+        }
+      ],
+      "files": [
+        "lib/logger-factory.js"
+      ],
+      "id": "package:node:perf_hooks",
+      "kind": "package",
+      "label": "node:perf_hooks"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 8,
+          "token": "node:querystring"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/parser.js",
+          "startLine": 5,
+          "token": "node:querystring"
+        }
+      ],
+      "files": [
+        "examples/benchmark/parser.js",
+        "examples/parser.js"
+      ],
+      "id": "package:node:querystring",
+      "kind": "package",
+      "label": "node:querystring"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "examples/simple-stream.js",
+          "startLine": 7,
+          "token": "node:stream"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/reply.js",
+          "startLine": 3,
+          "token": "node:stream"
+        },
+        {
+          "endLine": 1,
+          "path": "types/hooks.d.ts",
+          "startLine": 1,
+          "token": "node:stream"
+        }
+      ],
+      "files": [
+        "examples/simple-stream.js",
+        "lib/reply.js",
+        "types/hooks.d.ts"
+      ],
+      "id": "package:node:stream",
+      "kind": "package",
+      "label": "node:stream"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "lib/logger-pino.js",
+          "startLine": 9,
+          "token": "pino"
+        },
+        {
+          "endLine": 17,
+          "path": "types/logger.d.ts",
+          "startLine": 17,
+          "token": "pino"
+        }
+      ],
+      "files": [
+        "lib/logger-pino.js",
+        "types/logger.d.ts"
+      ],
+      "id": "package:pino",
+      "kind": "package",
+      "label": "pino"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/warnings.js",
+          "startLine": 3,
+          "token": "process-warning"
+        }
+      ],
+      "files": [
+        "lib/warnings.js"
+      ],
+      "id": "package:process-warning",
+      "kind": "package",
+      "label": "process-warning"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "lib/initial-config-validation.js",
+          "startLine": 4,
+          "token": "rfdc"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/schemas.js",
+          "startLine": 3,
+          "token": "rfdc"
+        }
+      ],
+      "files": [
+        "lib/initial-config-validation.js",
+        "lib/schemas.js"
+      ],
+      "id": "package:rfdc",
+      "kind": "package",
+      "label": "rfdc"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "lib/content-type-parser.js",
+          "startLine": 5,
+          "token": "secure-json-parse"
+        }
+      ],
+      "files": [
+        "lib/content-type-parser.js"
+      ],
+      "id": "package:secure-json-parse",
+      "kind": "package",
+      "label": "secure-json-parse"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "lib/plugin-utils.js",
+          "startLine": 3,
+          "token": "semver"
+        }
+      ],
+      "files": [
+        "lib/plugin-utils.js"
+      ],
+      "id": "package:semver",
+      "kind": "package",
+      "label": "semver"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "lib/content-type-parser.js",
+          "startLine": 4,
+          "token": "toad-cache"
+        },
+        {
+          "endLine": 3,
+          "path": "lib/content-type.js",
+          "startLine": 3,
+          "token": "toad-cache"
+        },
+        {
+          "endLine": 62,
+          "path": "lib/reply.js",
+          "startLine": 62,
+          "token": "toad-cache"
+        }
+      ],
+      "files": [
+        "lib/content-type-parser.js",
+        "lib/content-type.js",
+        "lib/reply.js"
+      ],
+      "id": "package:toad-cache",
+      "kind": "package",
+      "label": "toad-cache"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 17,
+          "path": "scripts/validate-ecosystem-links.js",
+          "startLine": 17,
+          "token": "undici"
+        }
+      ],
+      "files": [
+        "scripts/validate-ecosystem-links.js"
+      ],
+      "id": "package:undici",
+      "kind": "package",
+      "label": "undici"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 26,
+          "path": "integration/server.js",
+          "startLine": 26,
+          "token": "/delete/:id"
+        }
+      ],
+      "files": [
+        "integration/server.js"
+      ],
+      "id": "route:DELETE /delete/:id",
+      "kind": "route",
+      "label": "DELETE /delete/:id"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 29,
+          "path": "examples/asyncawait.js",
+          "startLine": 29,
+          "token": "/"
+        },
+        {
+          "endLine": 36,
+          "path": "examples/benchmark/hooks-benchmark-async-await.js",
+          "startLine": 36,
+          "token": "/"
+        },
+        {
+          "endLine": 44,
+          "path": "examples/benchmark/hooks-benchmark.js",
+          "startLine": 44,
+          "token": "/"
+        },
+        {
+          "endLine": 23,
+          "path": "examples/benchmark/simple.js",
+          "startLine": 23,
+          "token": "/"
+        },
+        {
+          "endLine": 9,
+          "path": "examples/benchmark/webstream.js",
+          "startLine": 9,
+          "token": "/"
+        },
+        {
+          "endLine": 79,
+          "path": "examples/hooks.js",
+          "startLine": 79,
+          "token": "/"
+        },
+        {
+          "endLine": 30,
+          "path": "examples/http2.js",
+          "startLine": 30,
+          "token": "/"
+        },
+        {
+          "endLine": 29,
+          "path": "examples/https.js",
+          "startLine": 29,
+          "token": "/"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/plugin.js",
+          "startLine": 5,
+          "token": "/"
+        },
+        {
+          "endLine": 30,
+          "path": "examples/shared-schema.js",
+          "startLine": 30,
+          "token": "/"
+        },
+        {
+          "endLine": 10,
+          "path": "examples/simple-stream.js",
+          "startLine": 10,
+          "token": "/"
+        },
+        {
+          "endLine": 23,
+          "path": "examples/simple.js",
+          "startLine": 23,
+          "token": "/"
+        },
+        {
+          "endLine": 23,
+          "path": "examples/simple.mjs",
+          "startLine": 23,
+          "token": "/"
+        },
+        {
+          "endLine": 12,
+          "path": "integration/server.js",
+          "startLine": 12,
+          "token": "/"
+        }
+      ],
+      "files": [
+        "examples/asyncawait.js",
+        "examples/benchmark/hooks-benchmark-async-await.js",
+        "examples/benchmark/hooks-benchmark.js",
+        "examples/benchmark/simple.js",
+        "examples/benchmark/webstream.js",
+        "examples/hooks.js",
+        "examples/http2.js",
+        "examples/https.js",
+        "examples/plugin.js",
+        "examples/shared-schema.js",
+        "examples/simple-stream.js",
+        "examples/simple.js",
+        "examples/simple.mjs",
+        "integration/server.js"
+      ],
+      "id": "route:GET /",
+      "kind": "route",
+      "label": "GET /"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 25,
+          "path": "examples/asyncawait.js",
+          "startLine": 25,
+          "token": "/await"
+        }
+      ],
+      "files": [
+        "examples/asyncawait.js"
+      ],
+      "id": "route:GET /await",
+      "kind": "route",
+      "label": "GET /await"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 20,
+          "path": "examples/route-prefix.js",
+          "startLine": 20,
+          "token": "/hello"
+        },
+        {
+          "endLine": 28,
+          "path": "examples/route-prefix.js",
+          "startLine": 28,
+          "token": "/hello"
+        }
+      ],
+      "files": [
+        "examples/route-prefix.js"
+      ],
+      "id": "route:GET /hello",
+      "kind": "route",
+      "label": "GET /hello"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 41,
+          "path": "examples/benchmark/parser.js",
+          "startLine": 41,
+          "token": "/"
+        },
+        {
+          "endLine": 83,
+          "path": "examples/hooks.js",
+          "startLine": 83,
+          "token": "/"
+        },
+        {
+          "endLine": 45,
+          "path": "examples/parser.js",
+          "startLine": 45,
+          "token": "/"
+        },
+        {
+          "endLine": 8,
+          "path": "examples/plugin.js",
+          "startLine": 8,
+          "token": "/"
+        }
+      ],
+      "files": [
+        "examples/benchmark/parser.js",
+        "examples/hooks.js",
+        "examples/parser.js",
+        "examples/plugin.js"
+      ],
+      "id": "route:POST /",
+      "kind": "route",
+      "label": "POST /"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 64,
+          "path": "examples/typescript-server.ts",
+          "startLine": 64,
+          "token": "/ping/:bar"
+        }
+      ],
+      "files": [
+        "examples/typescript-server.ts"
+      ],
+      "id": "route:POST /ping/:bar",
+      "kind": "route",
+      "label": "POST /ping/:bar"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 16,
+          "path": "integration/server.js",
+          "startLine": 16,
+          "token": "/post/:id"
+        }
+      ],
+      "files": [
+        "integration/server.js"
+      ],
+      "id": "route:POST /post/:id",
+      "kind": "route",
+      "label": "POST /post/:id"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 21,
+          "path": "integration/server.js",
+          "startLine": 21,
+          "token": "/put/:id"
+        }
+      ],
+      "files": [
+        "integration/server.js"
+      ],
+      "id": "route:PUT /put/:id",
+      "kind": "route",
+      "label": "PUT /put/:id"
+    }
+  ]
+}

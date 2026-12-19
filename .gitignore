@@ -1,0 +1,15 @@
+.agents/
+skills-lock.json
+public/wasm/
+public/fonts/
+public/bundled/
+node_modules/
+dist/
+.scratch/
+coverage/
+playwright-report/
+test-results/
+.vite/
+*.log
+*.tsbuildinfo
+.DS_Store

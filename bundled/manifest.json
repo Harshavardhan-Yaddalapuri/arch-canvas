@@ -1,0 +1,36 @@
+{
+  "repos": [
+    {
+      "id": "fastapi",
+      "owner": "fastapi",
+      "repo": "full-stack-fastapi-template",
+      "sha": "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+      "license": "MIT",
+      "licenseNotice": "fastapi/full-stack-fastapi-template is MIT licensed. Copyright the FastAPI project authors."
+    },
+    {
+      "id": "hono",
+      "owner": "honojs",
+      "repo": "hono",
+      "sha": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6",
+      "license": "MIT",
+      "licenseNotice": "honojs/hono is MIT licensed. Copyright Yusuke Wada and Hono contributors."
+    },
+    {
+      "id": "fastify",
+      "owner": "fastify",
+      "repo": "fastify",
+      "sha": "af612e69ae7fcd8bdc797e53922dc11f9066e663",
+      "license": "MIT",
+      "licenseNotice": "fastify/fastify is MIT licensed. Copyright Fastify contributors."
+    },
+    {
+      "id": "flask",
+      "owner": "pallets",
+      "repo": "flask",
+      "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+      "license": "BSD-3-Clause",
+      "licenseNotice": "pallets/flask is BSD-3-Clause licensed. Copyright 2010 Pallets."
+    }
+  ]
+}
