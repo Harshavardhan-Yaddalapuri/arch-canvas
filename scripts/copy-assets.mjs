@@ -13,6 +13,7 @@ const copies = [
   ["node_modules/tree-sitter-python/tree-sitter-python.wasm", "public/wasm/tree-sitter-python.wasm"],
   ["node_modules/tree-sitter-typescript/tree-sitter-typescript.wasm", "public/wasm/tree-sitter-typescript.wasm"],
   ["node_modules/tree-sitter-typescript/tree-sitter-tsx.wasm", "public/wasm/tree-sitter-tsx.wasm"],
+  ["node_modules/elkjs/lib/elk-worker.min.js", "public/elk-worker.min.js"],
 ];
 
 for (const [from, to] of copies) {

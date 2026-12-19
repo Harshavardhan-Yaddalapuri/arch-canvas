@@ -2,7 +2,8 @@ import { readdirSync, rmSync, statSync, readFileSync, writeFileSync } from "node
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 
-const assets = join(process.cwd(), "dist", "assets");
+const dist = join(process.cwd(), "dist");
+const assets = join(dist, "assets");
 const drop = [
   /^[a-z]{2}-[A-Z]{2}-/,
   /Diagram/,
@@ -16,6 +17,13 @@ const drop = [
   /^kanban-/,
   /^mindmap-/,
   /^timeline-/,
+  /^elk\.bundled/,
+  /^mermaid-parser/,
+  /^dist-/,
+  /^chunk-EIO257PC/,
+  /^pica-/,
+  /^image-blob-reduce/,
+  /^d3-scale/,
 ];
 
 for (const name of readdirSync(assets)) {
@@ -26,7 +34,7 @@ for (const name of readdirSync(assets)) {
   }
 }
 
-gzipBundledSources(join(process.cwd(), "dist", "bundled"));
+gzipBundledSources(join(dist, "bundled"));
 
 function gzipBundledSources(dir) {
   if (!statSync(dir, { throwIfNoEntry: false })) return;

@@ -1,100 +1,108 @@
-# arch-canvas C1 low-level design
+# arch-canvas C2 low-level design
 
-This document matches the C1 code.
+This document matches the C2 code.
 
 ## Modules
 
 | module | responsibility | public signatures |
 |---|---|---|
-| `src/types.ts` | shared data shapes | types only |
-| `src/lang.ts` | path to language | `langFromPath(path)`, `isSourcePath(path)` |
-| `src/parser.ts` | load wasm grammars and parse | `initParser(wasmDir, langs?)`, `walk`, `lineSpan` |
-| `src/prefixes.ts` | apply or flag mount prefixes | `applyMountPrefixes(facts, files)` |
-| `src/jsonc.ts` | parse tsconfig JSON with comments | `parseJsonc(text)` |
-| `src/tsconfig.ts` | read path aliases from bundled tsconfig | `tsconfigFromFiles(files)` |
-| `src/workerClient.ts` | start the parser worker on demand | `startParserWorker()`, `parseInWorker(worker, files)` |
-| `src/worker/parser.worker.ts` | worker entry | message handler |
-| `src/syntax.ts` | grammar rewrite and delimiter check | `rewriteTsForGrammar`, `delimitersBalanced` |
-| `src/extract.ts` | seam for one file | `extract(lang, path, source): FileFacts` |
-| `src/extract/run.ts` | tree-sitter walk | `setParseHandle`, `extractWithParser` |
-| `src/parseFiles.ts` | parse a file list | `parseFiles(files, wasmDir)` |
-| `src/graph.ts` | resolve imports and emit Graph | `buildGraph(files, meta, tsconfig?)` |
-| `src/layout.ts` | deterministic grid | `layoutGraph(graph): Layout` |
-| `src/skeletons.ts` | the only scene seam used by the page | `graphToSkeletons(graph, layout)` |
-| `src/rederive.ts` | browser re-derive through the parser worker | `rederiveBundledGraph(repo)` |
-| `src/citation.ts` | tight citation check | `citationSpanValid(span, lines, factKind)` |
-| `src/worker/handle.ts` | worker protocol | `handleWorkerMessage(message, wasmDir)` |
-| `src/loadBundled.ts` | fetch committed graphs | `loadManifest()`, `loadBundledGraph(id)` |
-| `src/github.ts` | citation URLs | `githubBlobUrl(meta, evidence)` |
-| `src/App.tsx` | page shell | `App` |
-| `scripts/bundle-lib.ts` | parse a directory | `bundleDir`, `collectSources` |
-| `scripts/bundle.ts` | fetch pinned repos and write `bundled/` | CLI |
-| `scripts/metrics.ts` | precision, recall, citation, determinism | CLI |
+| `src/parseRepoUrl.ts` | parse a pasted GitHub URL | `parseRepoUrl(input): {owner, repo, ref?} \| {error}` |
+| `src/collect.ts` | shared source collector rules and caps | `skipDirName`, `keepCollectedFile`, `MAX_FILE_BYTES` 1000000, `MAX_REPO_BYTES` 12000000, `MAX_SOURCE_FILES` 800, `FETCH_CONCURRENCY` 8 |
+| `src/loader.ts` | resolve, list, fetch | `createLoader({fetch, cache, now}).load(owner, repo, ref?, onProgress)` |
+| `src/cache.ts` | IndexedDB snapshots | `createRepoCache(idb).get/put/evict/clear/getRef` |
+| `src/loadRemote.ts` | parse a loaded repo and store the graph | `graphFromLoaded(loaded, cache, onProgress)` |
+| `src/layout.ts` | ELK layered layout | `layoutGraph(graph, collapsed): Promise<Layout>`, `groupIds(graph)` |
+| `src/scene.ts` | Excalidraw elements | `graphToScene(graph, layout, previous?)` |
+| `src/App.tsx` | URL bar, progress, collapse, inspector | `App` |
+| `scripts/bundle-lib.ts` | disk collector | `collectSources` uses `skipDirName` and `keepCollectedFile` |
 
-## Open page to bundled map
+C1 modules stay: parser worker, extractors, `buildGraph`, bundled loader, citation URLs.
 
-```mermaid
-sequenceDiagram
-  participant Page
-  participant Assets
-  participant Layout
-  participant Canvas
-  Page->>Assets: GET /bundled/manifest.json
-  Page->>Assets: GET /bundled/fastapi/graph.json
-  Page->>Layout: layoutGraph(graph)
-  Page->>Canvas: convertToExcalidrawElements(skeletons)
-```
-
-## Switch bundled repo
+## Paste URL to map
 
 ```mermaid
 sequenceDiagram
   participant User
   participant Page
-  participant Assets
-  User->>Page: select hono
-  Page->>Assets: GET /bundled/hono/graph.json
-  Page->>Page: layout and redraw
+  participant Loader
+  participant GitHub
+  participant CDN
+  participant Worker
+  participant ELK
+  User->>Page: paste URL and Load
+  Page->>Loader: parseRepoUrl then load
+  Loader->>GitHub: GET commits/ref
+  Loader->>GitHub: GET git/trees/sha?recursive=1
+  Loader->>CDN: GET files by SHA, concurrency 8
+  Loader-->>Page: files and trimmed list
+  Page->>Worker: parse files
+  Worker-->>Page: FileFacts
+  Page->>Page: buildGraph
+  Page->>ELK: layoutGraph(graph, collapsed groups)
+  ELK-->>Page: Layout
+  Page->>Page: graphToScene and draw
 ```
 
-## Click node to inspector
+## Cached reopen
 
 ```mermaid
 sequenceDiagram
   participant User
-  participant Inspector
-  User->>Inspector: click store node button
-  Inspector->>Inspector: list evidence
-  Inspector->>User: github.com blob links at pinned SHA
+  participant Page
+  participant Cache
+  User->>Page: paste the same URL
+  Page->>Cache: getRef then get owner/repo@sha
+  Cache-->>Page: files and graph
+  Page->>Page: layout and draw
 ```
 
-The inspector lists every node and filters by id, label, or kind. Canvas selection opens the same evidence list.
+A cache hit makes 0 GitHub, jsDelivr, and raw.githubusercontent.com requests.
 
-## Worker message contract
+## Expand group
 
-Request: `{ type: "parse", files: [{ path, source }] }`
-
-Success: `{ type: "facts", files: FileFacts[] }`
-
-Failure: `{ type: "error", message: string }`
+```mermaid
+sequenceDiagram
+  participant User
+  participant Page
+  participant ELK
+  User->>Page: Expand src
+  Page->>Page: drop src from collapsed set
+  Page->>ELK: layoutGraph(graph, collapsed)
+  ELK-->>Page: Layout with module nodes
+  Page->>Page: graphToScene keeps previous x,y for ids that still exist
+```
 
 ## Load status state machine
 
 ```mermaid
 stateDiagram-v2
   [*] --> idle
-  idle --> loading: openRepo
-  loading --> ready: graph loaded
-  loading --> error: fetch failed
-  ready --> loading: switch repo
-  error --> loading: switch repo
+  idle --> loading: open bundled or paste URL
+  loading --> ready: graph drawn
+  loading --> error: typed loader error or parse failure
+  ready --> loading: switch repo or paste URL
+  error --> loading: switch repo or paste URL
 ```
+
+Progress text uses `resolve`, `tree`, `fetch`, and `parse` with `done/total`.
+
+## Retry and fallback
+
+- jsDelivr non-OK or throw: fetch that file from `raw.githubusercontent.com/{owner}/{repo}/{sha}/{path}`
+- raw failure: `LoaderError` kind `network`
+- GitHub 404: kind `missing`
+- GitHub 403 or 429: kind `rateLimited`, `resetAt` from `x-ratelimit-reset` when present
+- tree `truncated: true`: kind `truncated`
+- kept files over 800 or kept bytes over 12000000: kind `oversized`
+- ELK throw: `layoutGraph` falls back to a deterministic grid
+- no automatic retry loop against GitHub
 
 ## Testing per module
 
-- extract: `tests/unit/extract.test.ts`
-- buildGraph: `tests/unit/graph.test.ts`
-- graphToSkeletons: `tests/unit/scene.test.ts`
-- worker: `tests/integration/worker.test.ts`
-- bundle fixture: `tests/integration/bundle.test.ts`
-- page: `e2e/app.spec.ts`
+- `parseRepoUrl`: `tests/unit/parseRepoUrl.test.ts`
+- collector: `tests/unit/collect.test.ts`
+- cache and second open: `tests/unit/cache.test.ts`
+- loader recorded responses: `tests/integration/loader.test.ts`
+- layout: `tests/unit/layout.test.ts`
+- scene: `tests/unit/scene.test.ts`
+- page: `e2e/app.spec.ts`, `e2e/load.spec.ts`

@@ -26,6 +26,14 @@ body,
   padding: 6px 8px;
 }
 
+.groups {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #dee2e6;
+  background: #fff;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: 1fr 320px;

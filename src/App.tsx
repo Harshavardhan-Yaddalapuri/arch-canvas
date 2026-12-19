@@ -1,17 +1,21 @@
 import { Excalidraw, convertToExcalidrawElements } from "@excalidraw/excalidraw";
 import "@excalidraw/excalidraw/index.css";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createRepoCache, type RepoCache } from "./cache.ts";
 import { githubBlobUrl } from "./github.ts";
-import { layoutGraph } from "./layout.ts";
+import { groupIds, layoutGraph } from "./layout.ts";
 import { loadBundledGraph, loadManifest } from "./loadBundled.ts";
+import { graphFromLoaded } from "./loadRemote.ts";
+import { createLoader, LoaderError, type LoadProgress } from "./loader.ts";
+import { parseRepoUrl } from "./parseRepoUrl.ts";
 import { rederiveBundledGraph } from "./rederive.ts";
-import { graphToSkeletons } from "./skeletons.ts";
-import type { BundledRepoId, Graph, GraphEdge, GraphNode, Manifest, ManifestRepo } from "./types.ts";
+import { graphToScene, type SceneElement } from "./scene.ts";
+import type { BundledRepoId, Graph, GraphEdge, GraphNode, Layout, Manifest, ManifestRepo } from "./types.ts";
 
 type LoadState =
   | { status: "idle" }
-  | { status: "loading"; repo: BundledRepoId }
-  | { status: "ready"; repo: BundledRepoId; graph: Graph }
+  | { status: "loading"; label: string }
+  | { status: "ready"; label: string; graph: Graph; trimmed: { path: string; reason: string }[] }
   | { status: "error"; message: string };
 
 type RederiveState =
@@ -26,12 +30,22 @@ function isRepoId(value: string): value is BundledRepoId {
   return value === "fastapi" || value === "hono" || value === "fastify" || value === "flask";
 }
 
+function browserCache(): RepoCache {
+  return createRepoCache(indexedDB);
+}
+
 export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [state, setState] = useState<LoadState>({ status: "idle" });
   const [selected, setSelected] = useState<GraphNode | null>(null);
   const [selectedEdge, setSelectedEdge] = useState<GraphEdge | null>(null);
   const [rederive, setRederive] = useState<RederiveState>({ status: "idle" });
+  const [urlValue, setUrlValue] = useState("");
+  const [progress, setProgress] = useState<LoadProgress | null>(null);
+  const [layout, setLayout] = useState<Layout>({ nodes: {} });
+  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
+  const [sceneEls, setSceneEls] = useState<SceneElement[]>([]);
+  const previousScene = useRef<SceneElement[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -53,17 +67,79 @@ export function App() {
     void openRepo("fastapi");
   }, []);
 
+  useEffect(() => {
+    if (state.status !== "ready") {
+      setLayout({ nodes: {} });
+      setSceneEls([]);
+      return;
+    }
+    let cancelled = false;
+    const graph = state.graph;
+    void layoutGraph(graph, collapsed)
+      .then((next) => {
+        if (cancelled) return;
+        setLayout(next);
+        const scene = graphToScene(graph, next, previousScene.current);
+        previousScene.current = scene;
+        setSceneEls(scene);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [state, collapsed]);
+
   async function openRepo(id: BundledRepoId) {
     setSelected(null);
     setSelectedEdge(null);
     setRederive({ status: "idle" });
-    setState({ status: "loading", repo: id });
+    setProgress(null);
+    previousScene.current = [];
+    setState({ status: "loading", label: id });
     try {
       const graph = await loadBundledGraph(id);
-      setState({ status: "ready", repo: id, graph });
+      setCollapsed(new Set(groupIds(graph)));
+      setState({ status: "ready", label: id, graph, trimmed: [] });
     } catch (err) {
       setState({ status: "error", message: err instanceof Error ? err.message : String(err) });
     }
+  }
+
+  async function openUrl(raw: string) {
+    const parsed = parseRepoUrl(raw);
+    if ("error" in parsed) {
+      setState({ status: "error", message: `invalid repository URL (${parsed.error})` });
+      return;
+    }
+    setSelected(null);
+    setSelectedEdge(null);
+    setRederive({ status: "idle" });
+    previousScene.current = [];
+    setState({ status: "loading", label: `${parsed.owner}/${parsed.repo}` });
+    try {
+      const cache = browserCache();
+      const loader = createLoader({
+        fetch: globalThis.fetch.bind(globalThis),
+        cache,
+        now: () => Date.now(),
+      });
+      const loaded = await loader.load(parsed.owner, parsed.repo, parsed.ref, setProgress);
+      const graph = await graphFromLoaded(loaded, cache, setProgress);
+      setCollapsed(new Set(groupIds(graph)));
+      setState({
+        status: "ready",
+        label: `${loaded.owner}/${loaded.repo}`,
+        graph,
+        trimmed: loaded.trimmed,
+      });
+      setProgress(null);
+    } catch (err) {
+      setProgress(null);
+      setState({ status: "error", message: formatLoadError(err) });
+    }
+  }
+
+  async function clearCache() {
+    await browserCache().clear();
   }
 
   async function runRederive(repo: ManifestRepo) {
@@ -77,27 +153,37 @@ export function App() {
         parseMs: result.parseMs,
       });
       if (result.equal) {
-        setState({ status: "ready", repo: repo.id, graph: result.graph });
+        setCollapsed(new Set(groupIds(result.graph)));
+        setState({ status: "ready", label: repo.id, graph: result.graph, trimmed: [] });
       }
     } catch (err) {
       setRederive({ status: "error", message: err instanceof Error ? err.message : String(err) });
     }
   }
 
-  const layout = useMemo(() => {
-    if (state.status !== "ready") return { nodes: {} };
-    return layoutGraph(state.graph);
-  }, [state]);
-
-  const scene = useMemo(() => {
-    if (state.status !== "ready") return [];
-    return convertToExcalidrawElements(graphToSkeletons(state.graph, layout));
-  }, [state, layout]);
+  const scene = useMemo(
+    () =>
+      convertToExcalidrawElements(
+        sceneEls.map((el) => ({
+          type: el.type,
+          id: el.id,
+          x: el.x,
+          y: el.y,
+          width: el.width,
+          height: el.height,
+          label: el.label,
+          customData: el.customData,
+        })),
+      ),
+    [sceneEls],
+  );
 
   const activeRepo =
     manifest && (state.status === "ready" || state.status === "loading")
-      ? manifest.repos.find((repo) => repo.id === state.repo)
+      ? manifest.repos.find((repo) => repo.id === state.label)
       : undefined;
+
+  const groups = state.status === "ready" ? groupIds(state.graph) : [];
 
   return (
     <div className="app">
@@ -107,7 +193,7 @@ export function App() {
           Repo{" "}
           <select
             aria-label="bundled repo"
-            value={state.status === "ready" || state.status === "loading" ? state.repo : "fastapi"}
+            value={state.status === "ready" || state.status === "loading" ? (isRepoId(state.label) ? state.label : "fastapi") : "fastapi"}
             onChange={(e) => {
               const value = e.currentTarget.value;
               if (isRepoId(value)) void openRepo(value);
@@ -122,9 +208,19 @@ export function App() {
         </label>
         <input
           aria-label="repository url"
-          placeholder="public URLs arrive in C2"
-          disabled
+          placeholder="owner/repo or GitHub URL"
+          value={urlValue}
+          onChange={(e) => setUrlValue(e.currentTarget.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") void openUrl(urlValue);
+          }}
         />
+        <button type="button" data-testid="load-url" onClick={() => void openUrl(urlValue)}>
+          Load
+        </button>
+        <button type="button" data-testid="clear-cache" onClick={() => void clearCache()}>
+          Clear cache
+        </button>
         <button
           type="button"
           data-testid="rederive"
@@ -139,6 +235,9 @@ export function App() {
         <span data-testid="node-count">
           {state.status === "ready" ? String(state.graph.nodes.length) : "0"}
         </span>
+        <span data-testid="progress">
+          {progress ? `${progress.phase} ${progress.done}/${progress.total}` : ""}
+        </span>
         <span data-testid="rederive-status">
           {rederive.status === "done"
             ? `${rederive.equal ? "match" : "mismatch"} ${Math.round(rederive.parseMs)}ms`
@@ -147,15 +246,60 @@ export function App() {
               : rederive.status}
         </span>
       </div>
+      {groups.length > 0 ? (
+        <div className="groups" data-testid="group-bar">
+          {groups.map((group) => {
+            const isCollapsed = collapsed.has(group);
+            return (
+              <button
+                key={group}
+                type="button"
+                data-testid={`group-${group}`}
+                onClick={() => {
+                  setCollapsed((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(group)) next.delete(group);
+                    else next.add(group);
+                    previousScene.current = sceneEls;
+                    return next;
+                  });
+                }}
+              >
+                {isCollapsed ? `Expand ${group}` : `Collapse ${group}`}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
       <div className="workspace">
         <div className="canvas" data-testid="canvas">
-          {state.status === "ready" ? (
+          {state.status === "ready" && sceneEls.length > 0 ? (
             <Excalidraw
-              key={state.repo}
+              key={`${state.label}:${state.graph.meta.sha}`}
               initialData={{ elements: scene }}
-              viewModeEnabled
               zenModeEnabled
               onChange={(elements, appState) => {
+                previousScene.current = elements.map((el) => ({
+                  id: el.id,
+                  type: el.type === "arrow" ? "arrow" : "rectangle",
+                  x: el.x,
+                  y: el.y,
+                  width: el.width,
+                  height: el.height,
+                  roughness: 1,
+                  strokeColor: "#1e1e1e",
+                  backgroundColor: "#ffffff",
+                  fillStyle: "hachure",
+                  customData: {
+                    archId: String(el.customData?.archId ?? ""),
+                    archRole:
+                      el.customData?.archRole === "edge"
+                        ? "edge"
+                        : el.customData?.archRole === "group"
+                          ? "group"
+                          : "node",
+                  },
+                }));
                 if (state.status !== "ready") return;
                 const selectedId = Object.keys(appState.selectedElementIds)[0];
                 if (!selectedId) return;
@@ -170,27 +314,30 @@ export function App() {
               }}
             />
           ) : (
-            <p>{state.status === "error" ? state.message : "Loading map…"}</p>
+            <p data-testid="load-error">{state.status === "error" ? state.message : "Loading map…"}</p>
           )}
           {state.status === "ready"
-            ? state.graph.nodes.map((node) => {
-                const box = layout.nodes[node.id];
-                if (!box) return null;
-                return (
-                  <button
-                    key={node.id}
-                    type="button"
-                    className="canvas-hit"
-                    data-testid={`canvas-hit-${node.id}`}
-                    aria-label={`inspect ${node.label}`}
-                    style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
-                    onClick={() => {
+            ? Object.entries(layout.nodes).map(([id, box]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="canvas-hit"
+                  data-testid={`canvas-hit-${id}`}
+                  aria-label={`inspect ${id}`}
+                  style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+                  onClick={() => {
+                    const node =
+                      state.graph.nodes.find((n) => n.id === id) ??
+                      (id.startsWith("group:")
+                        ? state.graph.nodes.find((n) => n.id.startsWith(`module:${id.slice("group:".length)}`))
+                        : undefined);
+                    if (node) {
                       setSelected(node);
                       setSelectedEdge(null);
-                    }}
-                  />
-                );
-              })
+                    }
+                  }}
+                />
+              ))
             : null}
         </div>
         <aside className="inspector" data-testid="inspector">
@@ -198,6 +345,7 @@ export function App() {
           {state.status === "ready" ? (
             <NodeList
               graph={state.graph}
+              trimmed={state.trimmed}
               selected={selected}
               selectedEdge={selectedEdge}
               onSelect={(node) => {
@@ -219,6 +367,7 @@ export function App() {
 
 function NodeList(props: {
   graph: Graph;
+  trimmed: { path: string; reason: string }[];
   selected: GraphNode | null;
   selectedEdge: GraphEdge | null;
   onSelect: (node: GraphNode) => void;
@@ -234,9 +383,16 @@ function NodeList(props: {
     const hay = `${edge.id} ${edge.from} ${edge.to} ${edge.kind}`.toLowerCase();
     return hay.includes(needle);
   });
+  const skipped = props.graph.meta.skipped ?? [];
   return (
     <div>
       <p>Click a node or edge to inspect evidence.</p>
+      {props.trimmed.length > 0 ? (
+        <p data-testid="trimmed-notice">trimmed {props.trimmed.length} files</p>
+      ) : null}
+      {skipped.length > 0 ? (
+        <p data-testid="skipped-notice">skipped {skipped.join(", ")}</p>
+      ) : null}
       <input
         aria-label="filter nodes"
         data-testid="node-filter"
@@ -305,4 +461,21 @@ function NodeList(props: {
       ) : null}
     </div>
   );
+}
+
+function formatLoadError(err: unknown): string {
+  if (err instanceof LoaderError) {
+    if (err.kind === "missing") return "repository is private or missing";
+    if (err.kind === "rateLimited") {
+      return err.resetAt
+        ? `GitHub rate limit exceeded, resets at ${new Date(err.resetAt * 1000).toISOString()}`
+        : "GitHub rate limit exceeded";
+    }
+    if (err.kind === "truncated") return "GitHub truncated the file tree";
+    if (err.kind === "oversized") return "repository exceeds the source size cap";
+    if (err.kind === "network") return `network failure: ${err.message}`;
+    const _exhaustive: never = err.kind;
+    return _exhaustive;
+  }
+  return err instanceof Error ? err.message : String(err);
 }

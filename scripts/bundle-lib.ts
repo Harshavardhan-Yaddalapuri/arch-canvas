@@ -1,6 +1,6 @@
 import { parseFiles } from "../src/parseFiles.ts";
 import { buildGraph } from "../src/graph.ts";
-import { isSourcePath } from "../src/lang.ts";
+import { keepCollectedFile, skipDirName } from "../src/collect.ts";
 import { tsconfigFromFiles } from "../src/tsconfig.ts";
 import type { Graph, GraphMeta } from "../src/types.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -22,7 +22,7 @@ export async function bundleDir(opts: {
 export function collectSources(root: string, prefix = ""): { path: string; source: string }[] {
   const out: { path: string; source: string }[] = [];
   for (const name of readdirSync(root).sort()) {
-    if (skipName(name)) continue;
+    if (skipDirName(name)) continue;
     const full = join(root, name);
     const rel = prefix ? `${prefix}/${name}` : name;
     let st;
@@ -35,7 +35,7 @@ export function collectSources(root: string, prefix = ""): { path: string; sourc
       out.push(...collectSources(full, rel));
       continue;
     }
-    if (!keepFile(rel, st.size)) continue;
+    if (!keepCollectedFile(rel, st.size)) continue;
     const source = readFileSync(full, "utf8");
     if (source.trim() === "") continue;
     out.push({ path: rel, source });
@@ -43,28 +43,3 @@ export function collectSources(root: string, prefix = ""): { path: string; sourc
   return out;
 }
 
-function skipName(name: string): boolean {
-  return (
-    name === "node_modules" ||
-    name === ".git" ||
-    name === "dist" ||
-    name === "coverage" ||
-    name === "docs" ||
-    name === "test" ||
-    name === "tests" ||
-    name === "benchmarks" ||
-    name === "runtime-tests" ||
-    name === "perf-measures" ||
-    name === "build" ||
-    name === "__pycache__" ||
-    name === ".agents" ||
-    name.startsWith(".")
-  );
-}
-
-function keepFile(path: string, size: number): boolean {
-  if (size > 1_000_000) return false;
-  if (path.endsWith(".test.ts") || path.endsWith(".test.tsx") || path.endsWith(".spec.ts")) return false;
-  if (path.includes("/tests/") || path.startsWith("tests/")) return false;
-  return isSourcePath(path) || path.endsWith("tsconfig.json") || path.endsWith("package.json");
-}

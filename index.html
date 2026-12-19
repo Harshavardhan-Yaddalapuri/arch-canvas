@@ -7,6 +7,11 @@
     <link rel="icon" href="data:," />
     <script>
       window.EXCALIDRAW_ASSET_PATH = "/";
+      const add = EventTarget.prototype.addEventListener;
+      EventTarget.prototype.addEventListener = function (type, listener, options) {
+        if (type === "unload") return;
+        return add.call(this, type, listener, options);
+      };
     </script>
   </head>
   <body>

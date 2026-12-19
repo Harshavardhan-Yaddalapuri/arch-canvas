@@ -1,6 +1,6 @@
 # arch-canvas
 
-arch-canvas draws a code-grounded architecture map of a repository on an Excalidraw canvas. C1 ships four bundled maps. Every box cites file and line at a pinned commit.
+arch-canvas draws a code-grounded architecture map of a repository on an Excalidraw canvas. You can open a bundled map or paste a public GitHub URL. Every box cites file and line at a pinned commit.
 
 The public site makes no model calls and holds no API keys.
 
@@ -16,6 +16,28 @@ pnpm test
 
 `pnpm test` runs unit and integration tests. End-to-end tests are `pnpm build && pnpm test:e2e`.
 
+## Paste a public repo
+
+Paste one of these into the URL bar and press Load:
+
+- `owner/repo`
+- `https://github.com/owner/repo`
+- `https://github.com/owner/repo/tree/<ref>`
+
+The page resolves the ref to a commit SHA, fetches source, and draws the map. A second load of the same URL reads IndexedDB and makes 0 GitHub requests. Clear cache removes stored snapshots.
+
+## Limits
+
+| limit | value |
+|---|---|
+| GitHub API calls per new repo | at most 2 |
+| file size | 1,000,000 bytes. Larger files are skipped and listed as trimmed |
+| repo size | 12,000,000 source bytes or 800 kept files. Over either cap the load stops with an oversized error |
+| fetch concurrency | 8 |
+| IndexedDB budget | 50,000,000 bytes, LRU eviction |
+
+Private or missing repos show `repository is private or missing`. Rate limits show the reset time when GitHub sends `x-ratelimit-reset`.
+
 ## Metrics
 
 Numbers below come from `metrics/latest.json` after `pnpm metrics`.
@@ -29,6 +51,8 @@ Numbers below come from `metrics/latest.json` after `pnpm metrics`.
 | overall | 1.000 | 1.000 | 1.000 | true |  |  |
 
 C1.2 targets are precision >= 0.90 and recall >= 0.80. Scores use every labeled edge, including package edges. A predicted edge counts when its evidence path is in the declared file list.
+
+Cold load of `fastify/fastify` at `af612e69ae7fcd8bdc797e53922dc11f9066e663` kept 71 files and finished in 6.223 s on 2026-12-19. That measurement is manual. CI does not call GitHub.
 
 ## Docs
 
@@ -54,6 +78,8 @@ Canvas: [Excalidraw](https://github.com/excalidraw/excalidraw) (MIT).
 
 Parser: [tree-sitter](https://github.com/tree-sitter/tree-sitter) and web-tree-sitter 0.27.3 (MIT). Grammars: tree-sitter-typescript 0.23.2, tree-sitter-javascript 0.25.0, tree-sitter-python 0.25.0.
 
+Layout: [elkjs](https://github.com/kieler/elkjs) 0.12.2 (EPL-2.0 OR GPL-3.0-or-later), used unmodified. See `NOTICE`.
+
 ## Audit
 
-`pnpm audit --prod --audit-level high` passes after pnpm overrides for nanoid and lodash-es pulled in by Excalidraw 0.18.1.
+`pnpm audit --prod --audit-level high` passes after pnpm overrides for nanoid and lodash-es pulled in by Excalidraw 0.18.1. The same command reported 1 low finding on 2026-12-19.
