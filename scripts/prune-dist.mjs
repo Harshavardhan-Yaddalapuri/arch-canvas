@@ -20,7 +20,6 @@ const drop = [
   /^elk\.bundled/,
   /^mermaid-parser/,
   /^dist-/,
-  /^chunk-EIO257PC/,
   /^pica-/,
   /^image-blob-reduce/,
   /^d3-scale/,
@@ -29,9 +28,13 @@ const drop = [
 for (const name of readdirSync(assets)) {
   const full = join(assets, name);
   if (!statSync(full).isFile()) continue;
-  if (drop.some((pattern) => pattern.test(name))) {
+  if (drop.some((pattern) => pattern.test(name)) || isHashedSharedChunk(name, full)) {
     rmSync(full);
   }
+}
+
+function isHashedSharedChunk(name, full) {
+  return /^chunk-[A-Z0-9]{8}-.+\.js$/.test(name) && statSync(full).size > 1_000_000;
 }
 
 gzipBundledSources(join(dist, "bundled"));

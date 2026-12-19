@@ -1,6 +1,6 @@
-# arch-canvas C3.1 low-level design
+# arch-canvas C3.2 low-level design
 
-This document matches the C3.1 code.
+This document matches the C3.2 code.
 
 ## Modules
 
@@ -82,6 +82,9 @@ stateDiagram-v2
 - `validatePath` walks the model edge ids in order. After the first kept hop, a later hop stays only when its `from` equals the previous kept hop's `to`.
 - `importScene` throws `SceneFileError` for invalid JSON or a file that is not Excalidraw JSON. The page catches that error and shows `invalid excalidraw file`.
 - The mock provider in `scripts/traceEvalLib.ts` issues `find_nodes` and `find_paths` calls. It reads the returned paths and never copies `expectedPath` into the model reply.
+- `loadBundledSources` fetches `/bundled/<id>/src/<path>.gz` first. Gzip magic bytes mean the body still needs `DecompressionStream`. A decoded body is source only when it is not HTML. The plain path is the fallback for `pnpm dev`, and an HTML 200 there is rejected.
+- `rederiveBundledGraph` applies `applyMountPrefixes` after the worker returns every batch. The worker applies prefixes inside each batch of 16 files, and a mount declared in another batch would otherwise stay off the route path.
+- `scripts/prune-dist.mjs` drops a file named `chunk-` plus 8 uppercase hex characters when that file is larger than 1 MB.
 - Missing key for OpenRouter, OpenAI, or Anthropic stops before any provider request.
 - Ollama needs no key. The default base URL is `http://localhost:11434`.
 

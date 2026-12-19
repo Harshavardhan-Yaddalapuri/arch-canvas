@@ -1,5 +1,13 @@
 # Changelog
 
+## C3.2
+
+- Bundled source loading reads the `.gz` copy and rejects an HTML 200 fallback, so `read_span` and re-derive see real source on preview and SPA hosts.
+- Dist prune finds the large shared chunk by a stable name pattern, so `NODE_ENV=test` builds stay under 10 MB.
+- Re-derive e2e checks require a status that starts with `match`.
+- Importing an `.excalidraw` file clears the previous source cache.
+- `vite preview` sends the Content-Security-Policy header.
+
 ## C3.1
 
 - Anthropic follow-up turns put every `tool_result` for one assistant tool-use turn in one user message.
