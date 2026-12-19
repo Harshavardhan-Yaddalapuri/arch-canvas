@@ -6,6 +6,11 @@ export default defineConfig({
   worker: {
     format: "es",
   },
+  server: {
+    watch: {
+      ignored: ["**/node_modules/**", "**/.git/**"],
+    },
+  },
   build: {
     target: "es2022",
     sourcemap: false,

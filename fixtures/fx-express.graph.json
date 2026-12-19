@@ -59,27 +59,6 @@
       "kind": "imports",
       "to": "package:pg",
       "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 2,
-          "path": "src/app.js",
-          "startLine": 2,
-          "token": "pg"
-        },
-        {
-          "endLine": 5,
-          "path": "src/app.js",
-          "startLine": 5,
-          "token": "Pool"
-        }
-      ],
-      "from": "module:src",
-      "id": "edge:writes:module:src->store:pg",
-      "kind": "writes",
-      "to": "store:pg",
-      "weight": 2
     }
   ],
   "errors": [],
@@ -113,7 +92,7 @@
           "endLine": 1,
           "path": "src/app.js",
           "startLine": 1,
-          "token": "import express from \"exp"
+          "token": "import"
         }
       ],
       "files": [

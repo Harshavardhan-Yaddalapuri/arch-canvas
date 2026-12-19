@@ -20,15 +20,15 @@ pnpm test
 
 Numbers below come from `metrics/latest.json` after `pnpm metrics`.
 
-| repo | precision | recall | citation validity | determinism | unique labels | scope size |
+| repo | precision | recall | citation validity | determinism | unique labels | declared files |
 |---|---|---|---|---|---|---|
-| fastapi | 0.933 | 1.000 | 1.000 | true | 42 | 8 |
-| hono | 1.000 | 1.000 | 1.000 | true | 41 | 8 |
-| fastify | 1.000 | 1.000 | 1.000 | true | 40 | 6 |
-| flask | 0.912 | 1.000 | 1.000 | true | 40 | 8 |
-| overall | 0.945 | 1.000 | 1.000 | true |  |  |
+| fastapi | 1.000 | 1.000 | 1.000 | true | 83 | 17 |
+| hono | 1.000 | 1.000 | 1.000 | true | 55 | 37 |
+| fastify | 1.000 | 1.000 | 1.000 | true | 51 | 23 |
+| flask | 1.000 | 1.000 | 1.000 | true | 71 | 16 |
+| overall | 1.000 | 1.000 | 1.000 | true |  |  |
 
-C1.1 targets are precision >= 0.90 and recall >= 0.80. Scores use only edges whose endpoints sit inside the labeled scope. Fastify's trimmed tree has 6 source directories, so its scope is 6 modules.
+C1.2 targets are precision >= 0.90 and recall >= 0.80. Scores use every labeled edge, including package edges. A predicted edge counts when its evidence path is in the declared file list.
 
 ## Docs
 

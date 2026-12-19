@@ -1,64 +1,542 @@
 {
   "repo": "fastapi",
   "sha": "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+  "files": [
+    "backend/app/main.py",
+    "backend/app/models.py",
+    "backend/app/crud.py",
+    "backend/app/api/main.py",
+    "backend/app/api/deps.py",
+    "backend/app/api/routes/items.py",
+    "backend/app/api/routes/login.py",
+    "backend/app/api/routes/users.py",
+    "backend/app/api/routes/utils.py",
+    "backend/app/api/routes/private.py",
+    "backend/app/core/config.py",
+    "backend/app/core/db.py",
+    "backend/app/core/security.py",
+    "frontend/src/main.tsx",
+    "frontend/src/hooks/useAuth.ts",
+    "frontend/src/routes/login.tsx",
+    "frontend/src/routeTree.gen.ts"
+  ],
   "modules": [
     "module:backend/app",
     "module:backend/app/api",
     "module:backend/app/api/routes",
     "module:backend/app/core",
     "module:frontend/src",
-    "module:frontend/src/routes",
+    "module:frontend/src/client",
+    "module:frontend/src/components",
+    "module:frontend/src/components/Common",
+    "module:frontend/src/components/ui",
     "module:frontend/src/hooks",
-    "module:frontend/src/client"
+    "module:frontend/src/routes",
+    "module:frontend/src/routes/_layout"
   ],
   "negatives": [
-    "backend/app/api/routes/items.py GET / is not left unprefixed; APIRouter prefix=/items is a string literal (items.py:10)",
-    "backend/app/main.py include_router prefix=settings.API_V1_STR is not a string literal (main.py:35), so /api/v1 is not applied",
-    "frontend/src/client does not import backend/app; the browser client talks HTTP, not a Python module import",
-    "module:frontend/src/client -> module:frontend/src/client self imports are not architecture edges"
+    "backend/app/models.py class User(..., table=True) defines store:User and is not a writes edge (models.py:51)",
+    "frontend/src/hooks/useAuth.ts import { handleError } from '@/utils' resolves to frontend/src/utils.ts, same module as frontend/src, so no module edge",
+    "frontend/src/client does not import backend/app"
   ],
   "edges": [
-    { "from": "module:backend/app", "to": "module:backend/app/api", "kind": "imports", "note": "backend/app/main.py:8 from app.api.main import api_router" },
-    { "from": "module:backend/app", "to": "module:backend/app/core", "kind": "imports", "note": "backend/app/main.py:9 from app.core.config import settings; crud.py:6 imports app.core.security" },
-    { "from": "module:backend/app", "to": "store:User", "kind": "writes", "note": "backend/app/models.py:51 class User(..., table=True)" },
-    { "from": "module:backend/app", "to": "store:Item", "kind": "writes", "note": "backend/app/models.py:87 class Item(..., table=True)" },
-    { "from": "module:backend/app", "to": "store:sqlalchemy", "kind": "writes", "note": "backend/app/models.py:5 from sqlmodel import Field, Relationship, SQLModel; crud.py:4 from sqlmodel import Session, select" },
-    { "from": "module:backend/app/api", "to": "module:backend/app/api/routes", "kind": "imports", "note": "backend/app/api/main.py:3 from app.api.routes import items, login, private, users, utils" },
-    { "from": "module:backend/app/api", "to": "module:backend/app/core", "kind": "imports", "note": "backend/app/api/main.py:4 and deps.py:11-13 import settings, security, db" },
-    { "from": "module:backend/app/api", "to": "module:backend/app", "kind": "imports", "note": "backend/app/api/deps.py:14 from app.models import TokenPayload, User" },
-    { "from": "module:backend/app/api", "to": "store:sqlalchemy", "kind": "writes", "note": "backend/app/api/deps.py:9 from sqlmodel import Session" },
-    { "from": "module:backend/app/api/routes", "to": "module:backend/app/api", "kind": "imports", "note": "backend/app/api/routes/items.py:7 from app.api.deps import CurrentUser, SessionDep" },
-    { "from": "module:backend/app/api/routes", "to": "module:backend/app", "kind": "imports", "note": "backend/app/api/routes/items.py:8 from app.models import Item..." },
-    { "from": "module:backend/app/api/routes", "to": "module:backend/app/core", "kind": "imports", "note": "backend/app/api/routes/login.py:10-11 import security and settings" },
-    { "from": "module:backend/app/api/routes", "to": "store:sqlalchemy", "kind": "writes", "note": "backend/app/api/routes/items.py:5 from sqlmodel import col, func, select" },
-    { "from": "module:backend/app/core", "to": "module:backend/app", "kind": "imports", "note": "backend/app/core/db.py:3-5 import crud and models" },
-    { "from": "module:backend/app/core", "to": "store:sqlalchemy", "kind": "writes", "note": "backend/app/core/db.py:1 from sqlmodel import Session, create_engine, select" },
-    { "from": "module:backend/app/api/routes", "to": "route:GET /items/", "kind": "handles", "note": "items.py:10 prefix=/items; items.py:13 @router.get(\"/\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:GET /items/{id}", "kind": "handles", "note": "items.py:48 @router.get(\"/{id}\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /items/", "kind": "handles", "note": "items.py:61 @router.post(\"/\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:PUT /items/{id}", "kind": "handles", "note": "items.py:75 @router.put(\"/{id}\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:DELETE /items/{id}", "kind": "handles", "note": "items.py:99 @router.delete(\"/{id}\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:GET /users/", "kind": "handles", "note": "users.py:29 prefix=/users; users.py:32 @router.get(\"/\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /users/", "kind": "handles", "note": "users.py:54 @router.post(\"/\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:PATCH /users/me", "kind": "handles", "note": "users.py:81 @router.patch(\"/me\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:PATCH /users/me/password", "kind": "handles", "note": "users.py:103 @router.patch(\"/me/password\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:GET /users/me", "kind": "handles", "note": "users.py:124 @router.get(\"/me\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:DELETE /users/me", "kind": "handles", "note": "users.py:132 @router.delete(\"/me\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /users/signup", "kind": "handles", "note": "users.py:146 @router.post(\"/signup\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:GET /users/{user_id}", "kind": "handles", "note": "users.py:162 @router.get(\"/{user_id}\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:PATCH /users/{user_id}", "kind": "handles", "note": "users.py:182 @router.patch(\"/{user_id}\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:DELETE /users/{user_id}", "kind": "handles", "note": "users.py:214 @router.delete(\"/{user_id}\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /login/access-token", "kind": "handles", "note": "login.py:20 APIRouter() has no prefix; login.py:23 @router.post(\"/login/access-token\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /login/test-token", "kind": "handles", "note": "login.py:45" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /password-recovery/{email}", "kind": "handles", "note": "login.py:53" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /reset-password/", "kind": "handles", "note": "login.py:77" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /password-recovery-html-content/{email}", "kind": "handles", "note": "login.py:100" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /utils/test-email/", "kind": "handles", "note": "utils.py:8 prefix=/utils; utils.py:11 @router.post(\"/test-email/\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:GET /utils/health-check/", "kind": "handles", "note": "utils.py:29 @router.get(\"/health-check/\")" },
-    { "from": "module:backend/app/api/routes", "to": "route:POST /private/users/", "kind": "handles", "note": "private.py:14 prefix=/private; private.py:23 @router.post(\"/users/\")" },
-    { "from": "module:frontend/src", "to": "module:frontend/src/client", "kind": "imports", "note": "frontend/src/main.tsx:11 import { client } from \"./client/client.gen\"" },
-    { "from": "module:frontend/src/routes", "to": "module:frontend/src/hooks", "kind": "imports", "note": "frontend/src/routes/login.tsx:22 import useAuth, { isLoggedIn } from \"@/hooks/useAuth\"" },
-    { "from": "module:frontend/src/routes", "to": "module:frontend/src/client", "kind": "imports", "note": "frontend/src/routes/login.tsx:10 import type { Body_login_login_access_token } from \"@/client\"" },
-    { "from": "module:frontend/src/hooks", "to": "module:frontend/src/client", "kind": "imports", "note": "frontend/src/hooks/useAuth.ts:10 from \"@/client\"" }
+    {
+      "from": "module:backend/app",
+      "to": "module:backend/app/api",
+      "kind": "imports",
+      "note": "backend/app/main.py:8 from app.api.main import api_router"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "module:backend/app/core",
+      "kind": "imports",
+      "note": "backend/app/main.py:9 from app.core.config import settings; crud.py:6 from app.core.security"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:pathlib",
+      "kind": "imports",
+      "note": "backend/app/main.py:1 from pathlib import Path"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:sentry_sdk",
+      "kind": "imports",
+      "note": "backend/app/main.py:3 import sentry_sdk"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:fastapi",
+      "kind": "imports",
+      "note": "backend/app/main.py:4 from fastapi import FastAPI"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:starlette",
+      "kind": "imports",
+      "note": "backend/app/main.py:6 from starlette.middleware.cors import CORSMiddleware"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:uuid",
+      "kind": "imports",
+      "note": "backend/app/models.py:1 import uuid"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:datetime",
+      "kind": "imports",
+      "note": "backend/app/models.py:2 from datetime import UTC, datetime"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:pydantic",
+      "kind": "imports",
+      "note": "backend/app/models.py:4 from pydantic import EmailStr"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:sqlmodel",
+      "kind": "imports",
+      "note": "backend/app/models.py:5 from sqlmodel import Field, Relationship, SQLModel"
+    },
+    {
+      "from": "module:backend/app",
+      "to": "package:typing",
+      "kind": "imports",
+      "note": "backend/app/crud.py:2 from typing import Any"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "module:backend/app/api/routes",
+      "kind": "imports",
+      "note": "backend/app/api/main.py:3 from app.api.routes import items, login, private, users, utils"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "module:backend/app/core",
+      "kind": "imports",
+      "note": "backend/app/api/main.py:4 from app.core.config import settings; deps.py:11-13"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "module:backend/app",
+      "kind": "imports",
+      "note": "backend/app/api/deps.py:14 from app.models import TokenPayload, User"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "package:fastapi",
+      "kind": "imports",
+      "note": "backend/app/api/main.py:1 from fastapi import APIRouter"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "package:jwt",
+      "kind": "imports",
+      "note": "backend/app/api/deps.py:4 import jwt"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "package:pydantic",
+      "kind": "imports",
+      "note": "backend/app/api/deps.py:8 from pydantic import ValidationError"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "package:sqlmodel",
+      "kind": "imports",
+      "note": "backend/app/api/deps.py:9 from sqlmodel import Session"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "module:backend/app/api",
+      "kind": "imports",
+      "note": "backend/app/api/routes/items.py:7 from app.api.deps import CurrentUser, SessionDep"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "module:backend/app",
+      "kind": "imports",
+      "note": "backend/app/api/routes/items.py:8 from app.models import Item; login.py:8 from app import crud"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "module:backend/app/core",
+      "kind": "imports",
+      "note": "backend/app/api/routes/login.py:10-11 from app.core import security; from app.core.config import settings"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "package:fastapi",
+      "kind": "imports",
+      "note": "backend/app/api/routes/items.py:4 from fastapi import APIRouter, HTTPException"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "package:sqlmodel",
+      "kind": "imports",
+      "note": "backend/app/api/routes/items.py:5 from sqlmodel import col, func, select"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "package:uuid",
+      "kind": "imports",
+      "note": "backend/app/api/routes/items.py:1 import uuid"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "module:backend/app",
+      "kind": "imports",
+      "note": "backend/app/core/db.py:3-5 from app import crud; from app.models import User, UserCreate"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:sqlmodel",
+      "kind": "imports",
+      "note": "backend/app/core/db.py:1 from sqlmodel import Session, create_engine, select"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:pydantic",
+      "kind": "imports",
+      "note": "backend/app/core/config.py:4 from pydantic import EmailStr, HttpUrl, PostgresDsn"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:pydantic_settings",
+      "kind": "imports",
+      "note": "backend/app/core/config.py:12 from pydantic_settings import BaseSettings, SettingsConfigDict"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:jwt",
+      "kind": "imports",
+      "note": "backend/app/core/security.py:4 import jwt"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:pwdlib",
+      "kind": "imports",
+      "note": "backend/app/core/security.py:5 from pwdlib import PasswordHash"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:GET /api/v1/items/",
+      "kind": "handles",
+      "note": "items.py:10 prefix=/items; items.py:13 @router.get('/'); main.py:35 prefix=settings.API_V1_STR; config.py:22 API_V1_STR='/api/v1'"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:GET /api/v1/items/{id}",
+      "kind": "handles",
+      "note": "items.py:48 @router.get('/{id}')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/items/",
+      "kind": "handles",
+      "note": "items.py:61 @router.post('/')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:PUT /api/v1/items/{id}",
+      "kind": "handles",
+      "note": "items.py:75 @router.put('/{id}')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:DELETE /api/v1/items/{id}",
+      "kind": "handles",
+      "note": "items.py:99 @router.delete('/{id}')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:GET /api/v1/users/",
+      "kind": "handles",
+      "note": "users.py:29 prefix=/users; users.py:32 @router.get('/')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/users/",
+      "kind": "handles",
+      "note": "users.py:54 @router.post('/')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:PATCH /api/v1/users/me",
+      "kind": "handles",
+      "note": "users.py:81 @router.patch('/me')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:PATCH /api/v1/users/me/password",
+      "kind": "handles",
+      "note": "users.py:103 @router.patch('/me/password')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:GET /api/v1/users/me",
+      "kind": "handles",
+      "note": "users.py:124 @router.get('/me')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:DELETE /api/v1/users/me",
+      "kind": "handles",
+      "note": "users.py:132 @router.delete('/me')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/users/signup",
+      "kind": "handles",
+      "note": "users.py:146 @router.post('/signup')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:GET /api/v1/users/{user_id}",
+      "kind": "handles",
+      "note": "users.py:162 @router.get('/{user_id}')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:PATCH /api/v1/users/{user_id}",
+      "kind": "handles",
+      "note": "users.py:182 @router.patch('/{user_id}')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:DELETE /api/v1/users/{user_id}",
+      "kind": "handles",
+      "note": "users.py:214 @router.delete('/{user_id}')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/login/access-token",
+      "kind": "handles",
+      "note": "login.py:20 APIRouter() has no prefix; login.py:23 @router.post('/login/access-token')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/login/test-token",
+      "kind": "handles",
+      "note": "login.py:45"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/password-recovery/{email}",
+      "kind": "handles",
+      "note": "login.py:53"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/reset-password/",
+      "kind": "handles",
+      "note": "login.py:77"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/password-recovery-html-content/{email}",
+      "kind": "handles",
+      "note": "login.py:100"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/utils/test-email/",
+      "kind": "handles",
+      "note": "utils.py:8 prefix=/utils; utils.py:11 @router.post('/test-email/')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:GET /api/v1/utils/health-check/",
+      "kind": "handles",
+      "note": "utils.py:29 @router.get('/health-check/')"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "route:POST /api/v1/private/users/",
+      "kind": "handles",
+      "note": "private.py:13 prefix=/private; private.py:23 @router.post('/users/')"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "module:frontend/src/client",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:11 import { client } from './client/client.gen'"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "module:frontend/src/components",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:12 import { ThemeProvider } from './components/theme-provider'"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "module:frontend/src/routes",
+      "kind": "imports",
+      "note": "frontend/src/routeTree.gen.ts:11-20 imports route modules from ./routes"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "package:@tanstack/react-router",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:7 import { createRouter, RouterProvider } from '@tanstack/react-router'"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "package:@tanstack/react-query",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:1-5 QueryClient imports"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "package:axios",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:8 import { AxiosError } from 'axios'"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "package:react",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:9 import { StrictMode } from 'react'"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "package:react-dom",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:10 import ReactDOM from 'react-dom/client'"
+    },
+    {
+      "from": "module:frontend/src/hooks",
+      "to": "module:frontend/src/client",
+      "kind": "imports",
+      "note": "frontend/src/hooks/useAuth.ts:4-10 from '@/client'"
+    },
+    {
+      "from": "module:frontend/src/hooks",
+      "to": "package:@tanstack/react-query",
+      "kind": "imports",
+      "note": "frontend/src/hooks/useAuth.ts:1"
+    },
+    {
+      "from": "module:frontend/src/hooks",
+      "to": "package:@tanstack/react-router",
+      "kind": "imports",
+      "note": "frontend/src/hooks/useAuth.ts:2"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "module:frontend/src/hooks",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:22 import useAuth from '@/hooks/useAuth'"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "module:frontend/src/client",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:10 from '@/client'"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "package:@tanstack/react-router",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:2-6"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "package:react-hook-form",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:7"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "package:zod",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:8"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "package:@hookform/resolvers",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:1"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "package:collections",
+      "kind": "imports",
+      "note": "backend/app/api/deps.py:1 from collections.abc import Generator"
+    },
+    {
+      "from": "module:backend/app/api",
+      "to": "package:typing",
+      "kind": "imports",
+      "note": "backend/app/api/deps.py:2 from typing import Annotated"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "package:datetime",
+      "kind": "imports",
+      "note": "backend/app/api/routes/login.py:1 from datetime import timedelta"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "package:pydantic",
+      "kind": "imports",
+      "note": "backend/app/api/routes/private.py:4 from pydantic import BaseModel"
+    },
+    {
+      "from": "module:backend/app/api/routes",
+      "to": "package:typing",
+      "kind": "imports",
+      "note": "backend/app/api/routes/items.py:2 from typing import Any"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:datetime",
+      "kind": "imports",
+      "note": "backend/app/core/security.py:1 from datetime import UTC, datetime, timedelta"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:typing",
+      "kind": "imports",
+      "note": "backend/app/core/config.py:2 from typing import Literal, Self"
+    },
+    {
+      "from": "module:backend/app/core",
+      "to": "package:warnings",
+      "kind": "imports",
+      "note": "backend/app/core/config.py:1 import warnings"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "module:frontend/src/components/ui",
+      "kind": "imports",
+      "note": "frontend/src/main.tsx:13 import { Toaster } from './components/ui/sonner'"
+    },
+    {
+      "from": "module:frontend/src",
+      "to": "module:frontend/src/routes/_layout",
+      "kind": "imports",
+      "note": "frontend/src/routeTree.gen.ts:17 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'"
+    },
+    {
+      "from": "module:frontend/src/hooks",
+      "to": "module:frontend/src",
+      "kind": "imports",
+      "note": "frontend/src/hooks/useAuth.ts:11 import { handleError } from '@/utils' which is frontend/src/utils.ts"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "module:frontend/src/components/Common",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:11 import { AuthLayout } from '@/components/Common/AuthLayout'"
+    },
+    {
+      "from": "module:frontend/src/routes",
+      "to": "module:frontend/src/components/ui",
+      "kind": "imports",
+      "note": "frontend/src/routes/login.tsx:20 import { Input } from '@/components/ui/input'"
+    }
   ]
 }

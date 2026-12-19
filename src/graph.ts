@@ -71,6 +71,12 @@ export function buildGraph(files: FileFacts[], meta: GraphMeta, tsconfig?: TsCon
         label: `${route.method} ${route.path}`,
         files: [file.path],
         evidence: [ev(route.span, route.token)],
+        ...(route.prefixUnresolved
+          ? {
+              prefixUnresolved: true,
+              prefixEvidence: route.prefixEvidence?.map((span) => ev(span, route.token)),
+            }
+          : {}),
       });
       addEdge(edges, "handles", mid, id, ev(route.span, route.token));
     }
@@ -84,6 +90,7 @@ export function buildGraph(files: FileFacts[], meta: GraphMeta, tsconfig?: TsCon
         files: [file.path],
         evidence: [ev(store.span, store.token)],
       });
+      if (store.access === "define") continue;
       const kind: EdgeKind = store.access === "read" ? "reads" : "writes";
       addEdge(edges, kind, mid, id, ev(store.span, store.token));
     }
@@ -178,6 +185,10 @@ function addNode(nodes: Map<string, GraphNode>, node: GraphNode): void {
   }
   existing.files.push(...node.files);
   existing.evidence.push(...node.evidence);
+  if (node.prefixUnresolved) existing.prefixUnresolved = true;
+  if (node.prefixEvidence) {
+    existing.prefixEvidence = [...(existing.prefixEvidence ?? []), ...node.prefixEvidence];
+  }
 }
 
 function addEdge(
@@ -224,7 +235,7 @@ export function resolveImport(
     return resolveRelative(fromPath, specifier, paths);
   }
   if (fromPath.endsWith(".py")) {
-    return resolvePythonAbsolute(specifier, paths);
+    return resolvePythonAbsolute(specifier, paths, fromPath);
   }
   const mapped = resolveTsPaths(specifier, tsconfig);
   if (mapped) {
@@ -260,7 +271,7 @@ function resolvePythonRelative(fromPath: string, specifier: string, paths: Set<s
   return tryFile(target, paths);
 }
 
-function resolvePythonAbsolute(specifier: string, paths: Set<string>): string | null {
+function resolvePythonAbsolute(specifier: string, paths: Set<string>, fromPath: string): string | null {
   const asPath = specifier.replaceAll(".", "/");
   const direct = tryFile(asPath, paths) ?? tryDir(asPath, paths);
   if (direct) return direct;
@@ -272,11 +283,77 @@ function resolvePythonAbsolute(specifier: string, paths: Set<string>): string | 
       hits.push(path);
     }
   }
-  if (!specifier.includes(".")) {
+  if (!specifier.includes(".") && hits.length > 0) {
     const dirs = new Set(hits.map((path) => path.slice(0, path.lastIndexOf("/"))));
     if (dirs.size !== 1) return null;
   }
-  return hits[0] ?? null;
+  const hit = hits[0] ?? null;
+  if (hit && pythonImportVisible(fromPath, hit, specifier)) return hit;
+  return findPythonPackageFile(asPath, paths, fromPath, specifier);
+}
+
+function findPythonPackageFile(
+  asPath: string,
+  paths: Set<string>,
+  fromPath: string,
+  specifier: string,
+): string | null {
+  const dirs = new Set<string>();
+  for (const path of paths) {
+    if (path === `${asPath}.py` || path.endsWith(`/${asPath}.py`)) {
+      dirs.add(path.slice(0, path.length - asPath.length - 3) || ".");
+    }
+    const marker = `/${asPath}/`;
+    const at = path.startsWith(`${asPath}/`) ? 0 : path.indexOf(marker);
+    if (at < 0 && !path.startsWith(`${asPath}/`)) continue;
+    const dir = path.startsWith(`${asPath}/`) ? asPath : path.slice(0, at + marker.length - 1);
+    dirs.add(dir);
+  }
+  const ranked = [...dirs].sort(cmp);
+  for (const dir of ranked) {
+    if (!pythonPackageDir(dir, paths)) continue;
+    const child = directPythonChild(dir, paths);
+    if (!child) continue;
+    if (pythonImportVisible(fromPath, child, specifier) || importerNearPackage(fromPath, dir)) {
+      return child;
+    }
+  }
+  return null;
+}
+
+function pythonPackageDir(dir: string, paths: Set<string>): boolean {
+  if (paths.has(`${dir}/__init__.py`)) return true;
+  if (dir.includes("/examples/") || dir.startsWith("examples/")) return false;
+  return directPythonChild(dir, paths) !== null;
+}
+
+function directPythonChild(dir: string, paths: Set<string>): string | null {
+  const prefix = `${dir}/`;
+  for (const path of [...paths].sort(cmp)) {
+    if (!path.startsWith(prefix) || !path.endsWith(".py")) continue;
+    const rest = path.slice(prefix.length);
+    if (!rest.includes("/")) return path;
+  }
+  return null;
+}
+
+function importerNearPackage(fromPath: string, dir: string): boolean {
+  const fromDir = moduleDir(fromPath);
+  return fromDir === dir || fromDir.startsWith(`${dir}/`) || dir.startsWith(`${fromDir}/`);
+}
+
+function pythonImportVisible(fromPath: string, resolved: string, specifier: string): boolean {
+  const top = specifier.split(".")[0] ?? specifier;
+  if (resolved === `${top}.py` || resolved.startsWith(`${top}/`)) return true;
+  const dirMarker = `/${top}/`;
+  const fileMarker = `/${top}.py`;
+  const dirAt = resolved.indexOf(dirMarker);
+  let root: string;
+  if (dirAt >= 0) root = resolved.slice(0, dirAt);
+  else if (resolved.endsWith(fileMarker)) root = resolved.slice(0, resolved.length - fileMarker.length);
+  else return false;
+  if (root === "") return true;
+  return fromPath === root || fromPath.startsWith(`${root}/`);
 }
 
 function tryDir(base: string, paths: Set<string>): string | null {
@@ -348,7 +425,11 @@ function packageName(specifier: string): string {
     const [scope, name] = specifier.split("/");
     return name ? `${scope}/${name}` : specifier;
   }
-  return specifier.split("/")[0] ?? specifier;
+  const slash = specifier.split("/")[0] ?? specifier;
+  if (slash.includes(".") && !slash.startsWith("node:")) {
+    return slash.split(".")[0] ?? slash;
+  }
+  return slash;
 }
 
 export type { NodeKind };

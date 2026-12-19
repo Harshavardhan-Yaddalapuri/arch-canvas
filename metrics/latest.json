@@ -2,57 +2,57 @@
   "overall": {
     "citationValidity": 1,
     "determinism": true,
-    "precision": 0.944954128440367,
+    "precision": 1,
     "recall": 1
   },
   "repos": [
     {
       "citationValidity": 1,
+      "declaredFiles": 17,
       "determinism": true,
-      "labeled": 42,
-      "precision": 0.9333333333333333,
-      "predicted": 45,
+      "labeled": 83,
+      "precision": 1,
+      "predicted": 83,
       "recall": 1,
       "repo": "fastapi",
-      "scopeSize": 8,
-      "truePositive": 42,
-      "uniqueLabels": 42
+      "truePositive": 83,
+      "uniqueLabels": 83
     },
     {
       "citationValidity": 1,
+      "declaredFiles": 37,
       "determinism": true,
-      "labeled": 13,
+      "labeled": 55,
       "precision": 1,
-      "predicted": 13,
+      "predicted": 55,
       "recall": 1,
       "repo": "hono",
-      "scopeSize": 8,
-      "truePositive": 13,
-      "uniqueLabels": 41
+      "truePositive": 55,
+      "uniqueLabels": 55
     },
     {
       "citationValidity": 1,
+      "declaredFiles": 23,
       "determinism": true,
-      "labeled": 17,
+      "labeled": 51,
       "precision": 1,
-      "predicted": 17,
+      "predicted": 51,
       "recall": 1,
       "repo": "fastify",
-      "scopeSize": 6,
-      "truePositive": 17,
-      "uniqueLabels": 40
+      "truePositive": 51,
+      "uniqueLabels": 51
     },
     {
       "citationValidity": 1,
+      "declaredFiles": 16,
       "determinism": true,
-      "labeled": 31,
-      "precision": 0.9117647058823529,
-      "predicted": 34,
+      "labeled": 71,
+      "precision": 1,
+      "predicted": 71,
       "recall": 1,
       "repo": "flask",
-      "scopeSize": 8,
-      "truePositive": 31,
-      "uniqueLabels": 40
+      "truePositive": 71,
+      "uniqueLabels": 71
     }
   ]
 }

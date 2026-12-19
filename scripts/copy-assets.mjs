@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,9 +23,12 @@ for (const [from, to] of copies) {
   cpSync(src, join(root, to));
 }
 
-cpSync(join(root, "node_modules/@excalidraw/excalidraw/dist/prod/fonts"), join(pub, "fonts"), {
-  recursive: true,
-});
+rmSync(join(pub, "fonts"), { recursive: true, force: true });
+mkdirSync(join(pub, "fonts"), { recursive: true });
+const fontSrc = join(root, "node_modules/@excalidraw/excalidraw/dist/prod/fonts");
+for (const name of ["Excalifont", "Virgil"]) {
+  cpSync(join(fontSrc, name), join(pub, "fonts", name), { recursive: true });
+}
 
 if (existsSync(join(root, "bundled"))) {
   cpSync(join(root, "bundled"), join(pub, "bundled"), { recursive: true });

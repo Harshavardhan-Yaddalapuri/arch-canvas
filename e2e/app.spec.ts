@@ -16,6 +16,7 @@ async function openRepo(page: Page, repo: (typeof REPOS)[number]) {
     await page.getByLabel("bundled repo").selectOption(repo);
     await expect(page.getByTestId("load-status")).toHaveText("ready");
   }
+  await expect(page.locator("[data-testid^='canvas-hit-']").first()).toBeVisible();
 }
 
 for (const repo of REPOS) {
@@ -32,23 +33,40 @@ for (const repo of REPOS) {
   test(`switch budget for ${repo}`, async ({ page }) => {
     await page.goto("/");
     await expect(page.getByTestId("load-status")).toHaveText("ready");
+    await expect(page.locator("[data-testid^='canvas-hit-']").first()).toBeVisible();
     const start = Date.now();
     await page.getByLabel("bundled repo").selectOption(repo);
     await expect(page.getByTestId("load-status")).toHaveText("ready");
     await expect(page.getByTestId("node-count")).not.toHaveText("0");
+    await expect(page.locator("[data-testid^='canvas-hit-']").first()).toBeVisible();
+    await expect(page.getByTestId("node-list").locator("button").first()).toBeVisible();
     expect(Date.now() - start).toBeLessThanOrEqual(3000);
   });
 
   test(`evidence links carry the pinned SHA for ${repo}`, async ({ page }) => {
     await openRepo(page, repo);
-    const node = page.getByTestId("node-list").locator("button").first();
-    await expect(node).toBeVisible();
-    await node.click();
-    const link = page.getByTestId("evidence-list").locator("a").first();
-    await expect(link).toBeVisible();
-    const href = await link.getAttribute("href");
-    expect(href).toContain(SHA[repo]);
-    expect(href).toMatch(/#L\d+-L\d+/);
+    const nodes = page.getByTestId("node-list").locator("button");
+    const nodeCount = await nodes.count();
+    expect(nodeCount).toBeGreaterThan(2);
+    for (const index of [0, 1, Math.min(2, nodeCount - 1)]) {
+      await nodes.nth(index).click();
+      const link = page.getByTestId("evidence-list").locator("a").first();
+      await expect(link).toBeVisible();
+      const href = await link.getAttribute("href");
+      expect(href).toContain(SHA[repo]);
+      expect(href).toMatch(/#L\d+-L\d+/);
+    }
+    const edges = page.getByTestId("edge-list").locator("button");
+    const edgeCount = await edges.count();
+    expect(edgeCount).toBeGreaterThan(1);
+    for (const index of [0, 1]) {
+      await edges.nth(index).click();
+      const link = page.getByTestId("evidence-list").locator("a").first();
+      await expect(link).toBeVisible();
+      const href = await link.getAttribute("href");
+      expect(href).toContain(SHA[repo]);
+      expect(href).toMatch(/#L\d+-L\d+/);
+    }
   });
 }
 
@@ -60,12 +78,19 @@ test("canvas element click opens the inspector", async ({ page }) => {
   await expect(page.getByTestId("evidence-list")).toBeVisible();
 });
 
-for (const repo of ["fastapi", "flask"] as const) {
+for (const repo of REPOS) {
   test(`browser re-derive matches committed graph for ${repo}`, async ({ page }) => {
     const wasmHosts = new Set<string>();
+    const consoleErrors: string[] = [];
     page.on("request", (req) => {
       const url = req.url();
       if (url.includes(".wasm")) wasmHosts.add(new URL(url).origin);
+    });
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => {
+      consoleErrors.push(err.message);
     });
     await openRepo(page, repo);
     const start = Date.now();
@@ -74,6 +99,7 @@ for (const repo of ["fastapi", "flask"] as const) {
     const elapsed = Date.now() - start;
     console.log(`rederive ${repo} ${elapsed}ms`);
     expect([...wasmHosts]).toEqual(["http://127.0.0.1:4173"]);
+    expect(consoleErrors).toEqual([]);
   });
 }
 

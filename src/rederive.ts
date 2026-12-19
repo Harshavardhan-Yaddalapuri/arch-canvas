@@ -21,11 +21,18 @@ export async function loadBundledSources(id: BundledRepoId): Promise<{ path: str
   }
   const files: { path: string; source: string }[] = [];
   for (const path of paths as string[]) {
-    const fileRes = await fetch(`/bundled/${id}/src/${path}`);
-    if (!fileRes.ok) throw new Error(`bundled source missing: ${path}`);
-    files.push({ path, source: await fileRes.text() });
+    files.push({ path, source: await fetchBundledSource(id, path) });
   }
   return files;
+}
+
+async function fetchBundledSource(id: BundledRepoId, path: string): Promise<string> {
+  const plain = await fetch(`/bundled/${id}/src/${path}`);
+  if (plain.ok) return plain.text();
+  const gz = await fetch(`/bundled/${id}/src/${path}.gz`);
+  if (!gz.ok || !gz.body) throw new Error(`bundled source missing: ${path}`);
+  const stream = gz.body.pipeThrough(new DecompressionStream("gzip"));
+  return new Response(stream).text();
 }
 
 export async function rederiveBundledGraph(repo: ManifestRepo): Promise<RederiveResult> {

@@ -5,7 +5,7 @@
         {
           "endLine": 9,
           "path": "examples/celery/src/task_app/tasks.py",
-          "startLine": 7,
+          "startLine": 8,
           "token": "add"
         }
       ],
@@ -20,7 +20,7 @@
         {
           "endLine": 14,
           "path": "examples/celery/src/task_app/tasks.py",
-          "startLine": 12,
+          "startLine": 13,
           "token": "block"
         }
       ],
@@ -74,7 +74,7 @@
         {
           "endLine": 23,
           "path": "examples/celery/src/task_app/tasks.py",
-          "startLine": 17,
+          "startLine": 18,
           "token": "process"
         }
       ],
@@ -402,39 +402,6 @@
     {
       "evidence": [
         {
-          "endLine": 3,
-          "path": "examples/celery/src/task_app/__init__.py",
-          "startLine": 3,
-          "token": "flask"
-        },
-        {
-          "endLine": 4,
-          "path": "examples/celery/src/task_app/__init__.py",
-          "startLine": 4,
-          "token": "flask"
-        },
-        {
-          "endLine": 2,
-          "path": "examples/celery/src/task_app/views.py",
-          "startLine": 2,
-          "token": "flask"
-        },
-        {
-          "endLine": 3,
-          "path": "examples/celery/src/task_app/views.py",
-          "startLine": 3,
-          "token": "flask"
-        }
-      ],
-      "from": "module:examples/celery/src/task_app",
-      "id": "edge:imports:module:examples/celery/src/task_app->module:src/flask",
-      "kind": "imports",
-      "to": "module:src/flask",
-      "weight": 4
-    },
-    {
-      "evidence": [
-        {
           "endLine": 1,
           "path": "examples/celery/src/task_app/__init__.py",
           "startLine": 1,
@@ -457,16 +424,7 @@
           "path": "examples/celery/src/task_app/tasks.py",
           "startLine": 4,
           "token": "celery"
-        }
-      ],
-      "from": "module:examples/celery/src/task_app",
-      "id": "edge:imports:module:examples/celery/src/task_app->package:celery",
-      "kind": "imports",
-      "to": "package:celery",
-      "weight": 4
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 1,
           "path": "examples/celery/src/task_app/views.py",
@@ -475,10 +433,43 @@
         }
       ],
       "from": "module:examples/celery/src/task_app",
-      "id": "edge:imports:module:examples/celery/src/task_app->package:celery.result",
+      "id": "edge:imports:module:examples/celery/src/task_app->package:celery",
       "kind": "imports",
-      "to": "package:celery.result",
-      "weight": 1
+      "to": "package:celery",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "examples/celery/src/task_app/__init__.py",
+          "startLine": 3,
+          "token": "flask"
+        },
+        {
+          "endLine": 4,
+          "path": "examples/celery/src/task_app/__init__.py",
+          "startLine": 4,
+          "token": "flask"
+        },
+        {
+          "endLine": 2,
+          "path": "examples/celery/src/task_app/views.py",
+          "startLine": 2,
+          "token": "flask"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/celery/src/task_app/views.py",
+          "startLine": 3,
+          "token": "flask"
+        }
+      ],
+      "from": "module:examples/celery/src/task_app",
+      "id": "edge:imports:module:examples/celery/src/task_app->package:flask",
+      "kind": "imports",
+      "to": "package:flask",
+      "weight": 4
     },
     {
       "evidence": [
@@ -523,10 +514,40 @@
         }
       ],
       "from": "module:examples/javascript/js_example",
-      "id": "edge:imports:module:examples/javascript/js_example->module:src/flask",
+      "id": "edge:imports:module:examples/javascript/js_example->package:flask",
       "kind": "imports",
-      "to": "module:src/flask",
+      "to": "package:flask",
       "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "examples/tutorial/flaskr/db.py",
+          "startLine": 4,
+          "token": "click"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:imports:module:examples/tutorial/flaskr->package:click",
+      "kind": "imports",
+      "to": "package:click",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "examples/tutorial/flaskr/db.py",
+          "startLine": 2,
+          "token": "datetime"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:imports:module:examples/tutorial/flaskr->package:datetime",
+      "kind": "imports",
+      "to": "package:datetime",
+      "weight": 1
     },
     {
       "evidence": [
@@ -640,40 +661,10 @@
         }
       ],
       "from": "module:examples/tutorial/flaskr",
-      "id": "edge:imports:module:examples/tutorial/flaskr->module:src/flask",
+      "id": "edge:imports:module:examples/tutorial/flaskr->package:flask",
       "kind": "imports",
-      "to": "module:src/flask",
+      "to": "package:flask",
       "weight": 18
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 4,
-          "path": "examples/tutorial/flaskr/db.py",
-          "startLine": 4,
-          "token": "click"
-        }
-      ],
-      "from": "module:examples/tutorial/flaskr",
-      "id": "edge:imports:module:examples/tutorial/flaskr->package:click",
-      "kind": "imports",
-      "to": "package:click",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 2,
-          "path": "examples/tutorial/flaskr/db.py",
-          "startLine": 2,
-          "token": "datetime"
-        }
-      ],
-      "from": "module:examples/tutorial/flaskr",
-      "id": "edge:imports:module:examples/tutorial/flaskr->package:datetime",
-      "kind": "imports",
-      "to": "package:datetime",
-      "weight": 1
     },
     {
       "evidence": [
@@ -723,21 +714,6 @@
     {
       "evidence": [
         {
-          "endLine": 8,
-          "path": "examples/tutorial/flaskr/blog.py",
-          "startLine": 8,
-          "token": "werkzeug.exceptions"
-        }
-      ],
-      "from": "module:examples/tutorial/flaskr",
-      "id": "edge:imports:module:examples/tutorial/flaskr->package:werkzeug.exceptions",
-      "kind": "imports",
-      "to": "package:werkzeug.exceptions",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
           "endLine": 11,
           "path": "examples/tutorial/flaskr/auth.py",
           "startLine": 11,
@@ -748,13 +724,19 @@
           "path": "examples/tutorial/flaskr/auth.py",
           "startLine": 12,
           "token": "werkzeug.security"
+        },
+        {
+          "endLine": 8,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 8,
+          "token": "werkzeug.exceptions"
         }
       ],
       "from": "module:examples/tutorial/flaskr",
-      "id": "edge:imports:module:examples/tutorial/flaskr->package:werkzeug.security",
+      "id": "edge:imports:module:examples/tutorial/flaskr->package:werkzeug",
       "kind": "imports",
-      "to": "package:werkzeug.security",
-      "weight": 2
+      "to": "package:werkzeug",
+      "weight": 3
     },
     {
       "evidence": [
@@ -904,9 +886,9 @@
         }
       ],
       "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:_typeshed.wsgi",
+      "id": "edge:imports:module:src/flask->package:_typeshed",
       "kind": "imports",
-      "to": "package:_typeshed.wsgi",
+      "to": "package:_typeshed",
       "weight": 8
     },
     {
@@ -919,9 +901,9 @@
         }
       ],
       "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:asgiref.sync",
+      "id": "edge:imports:module:src/flask->package:asgiref",
       "kind": "imports",
-      "to": "package:asgiref.sync",
+      "to": "package:asgiref",
       "weight": 1
     },
     {
@@ -967,31 +949,13 @@
           "path": "src/flask/cli.py",
           "startLine": 17,
           "token": "click"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:click",
-      "kind": "imports",
-      "to": "package:click",
-      "weight": 2
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 18,
           "path": "src/flask/cli.py",
           "startLine": 18,
           "token": "click.core"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:click.core",
-      "kind": "imports",
-      "to": "package:click.core",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 12,
           "path": "src/flask/testing.py",
@@ -1006,10 +970,10 @@
         }
       ],
       "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:click.testing",
+      "id": "edge:imports:module:src/flask->package:click",
       "kind": "imports",
-      "to": "package:click.testing",
-      "weight": 2
+      "to": "package:click",
+      "weight": 5
     },
     {
       "evidence": [
@@ -1060,9 +1024,9 @@
         }
       ],
       "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:collections.abc",
+      "id": "edge:imports:module:src/flask->package:collections",
       "kind": "imports",
-      "to": "package:collections.abc",
+      "to": "package:collections",
       "weight": 5
     },
     {
@@ -1276,31 +1240,22 @@
         },
         {
           "endLine": 3,
+          "path": "src/flask/helpers.py",
+          "startLine": 3,
+          "token": "importlib.util"
+        },
+        {
+          "endLine": 3,
           "path": "src/flask/testing.py",
           "startLine": 3,
           "token": "importlib.metadata"
         }
       ],
       "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:importlib.metadata",
+      "id": "edge:imports:module:src/flask->package:importlib",
       "kind": "imports",
-      "to": "package:importlib.metadata",
-      "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 3,
-          "path": "src/flask/helpers.py",
-          "startLine": 3,
-          "token": "importlib.util"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:importlib.util",
-      "kind": "imports",
-      "to": "package:importlib.util",
-      "weight": 1
+      "to": "package:importlib",
+      "weight": 3
     },
     {
       "evidence": [
@@ -1369,6 +1324,12 @@
       "evidence": [
         {
           "endLine": 5,
+          "path": "src/flask/debughelpers.py",
+          "startLine": 5,
+          "token": "jinja2.loaders"
+        },
+        {
+          "endLine": 5,
           "path": "src/flask/templating.py",
           "startLine": 5,
           "token": "jinja2"
@@ -1396,22 +1357,7 @@
       "id": "edge:imports:module:src/flask->package:jinja2",
       "kind": "imports",
       "to": "package:jinja2",
-      "weight": 4
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 5,
-          "path": "src/flask/debughelpers.py",
-          "startLine": 5,
-          "token": "jinja2.loaders"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:jinja2.loaders",
-      "kind": "imports",
-      "to": "package:jinja2.loaders",
-      "weight": 1
+      "weight": 5
     },
     {
       "evidence": [
@@ -1696,9 +1642,9 @@
         }
       ],
       "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:urllib.parse",
+      "id": "edge:imports:module:src/flask->package:urllib",
       "kind": "imports",
-      "to": "package:urllib.parse",
+      "to": "package:urllib",
       "weight": 3
     },
     {
@@ -1752,47 +1698,11 @@
     {
       "evidence": [
         {
-          "endLine": 19,
-          "path": "src/flask/cli.py",
-          "startLine": 19,
-          "token": "werkzeug"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug",
-      "kind": "imports",
-      "to": "package:werkzeug",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
           "endLine": 18,
           "path": "src/flask/app.py",
           "startLine": 18,
           "token": "werkzeug.datastructures"
         },
-        {
-          "endLine": 12,
-          "path": "src/flask/sessions.py",
-          "startLine": 12,
-          "token": "werkzeug.datastructures"
-        },
-        {
-          "endLine": 8,
-          "path": "src/flask/typing.py",
-          "startLine": 8,
-          "token": "werkzeug.datastructures"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.datastructures",
-      "kind": "imports",
-      "to": "package:werkzeug.datastructures",
-      "weight": 3
-    },
-    {
-      "evidence": [
         {
           "endLine": 19,
           "path": "src/flask/app.py",
@@ -1811,60 +1721,6 @@
           "startLine": 21,
           "token": "werkzeug.exceptions"
         },
-        {
-          "endLine": 8,
-          "path": "src/flask/ctx.py",
-          "startLine": 8,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 13,
-          "path": "src/flask/helpers.py",
-          "startLine": 13,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 5,
-          "path": "src/flask/wrappers.py",
-          "startLine": 5,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 6,
-          "path": "src/flask/wrappers.py",
-          "startLine": 6,
-          "token": "werkzeug.exceptions"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.exceptions",
-      "kind": "imports",
-      "to": "package:werkzeug.exceptions",
-      "weight": 7
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 6,
-          "path": "src/flask/globals.py",
-          "startLine": 6,
-          "token": "werkzeug.local"
-        },
-        {
-          "endLine": 7,
-          "path": "src/flask/logging.py",
-          "startLine": 7,
-          "token": "werkzeug.local"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.local",
-      "kind": "imports",
-      "to": "package:werkzeug.local",
-      "weight": 2
-    },
-    {
-      "evidence": [
         {
           "endLine": 22,
           "path": "src/flask/app.py",
@@ -1896,52 +1752,16 @@
           "token": "werkzeug.routing"
         },
         {
-          "endLine": 9,
-          "path": "src/flask/ctx.py",
-          "startLine": 9,
-          "token": "werkzeug.routing"
-        },
-        {
-          "endLine": 6,
-          "path": "src/flask/debughelpers.py",
-          "startLine": 6,
-          "token": "werkzeug.routing"
-        },
-        {
-          "endLine": 15,
-          "path": "src/flask/wrappers.py",
-          "startLine": 15,
-          "token": "werkzeug.routing"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.routing",
-      "kind": "imports",
-      "to": "package:werkzeug.routing",
-      "weight": 8
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 9,
-          "path": "src/flask/typing.py",
-          "startLine": 9,
-          "token": "werkzeug.sansio.response"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.sansio.response",
-      "kind": "imports",
-      "to": "package:werkzeug.sansio.response",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
           "endLine": 27,
           "path": "src/flask/app.py",
           "startLine": 27,
           "token": "werkzeug.serving"
+        },
+        {
+          "endLine": 28,
+          "path": "src/flask/app.py",
+          "startLine": 28,
+          "token": "werkzeug.wrappers"
         },
         {
           "endLine": 756,
@@ -1950,47 +1770,17 @@
           "token": "werkzeug.serving"
         },
         {
+          "endLine": 19,
+          "path": "src/flask/cli.py",
+          "startLine": 19,
+          "token": "werkzeug"
+        },
+        {
           "endLine": 20,
           "path": "src/flask/cli.py",
           "startLine": 20,
           "token": "werkzeug.serving"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.serving",
-      "kind": "imports",
-      "to": "package:werkzeug.serving",
-      "weight": 3
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 11,
-          "path": "src/flask/testing.py",
-          "startLine": 11,
-          "token": "werkzeug.test"
         },
-        {
-          "endLine": 14,
-          "path": "src/flask/testing.py",
-          "startLine": 14,
-          "token": "werkzeug.test"
-        },
-        {
-          "endLine": 22,
-          "path": "src/flask/testing.py",
-          "startLine": 22,
-          "token": "werkzeug.test"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.test",
-      "kind": "imports",
-      "to": "package:werkzeug.test",
-      "weight": 3
-    },
-    {
-      "evidence": [
         {
           "endLine": 21,
           "path": "src/flask/cli.py",
@@ -2004,43 +1794,112 @@
           "token": "werkzeug.utils"
         },
         {
+          "endLine": 8,
+          "path": "src/flask/ctx.py",
+          "startLine": 8,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 9,
+          "path": "src/flask/ctx.py",
+          "startLine": 9,
+          "token": "werkzeug.routing"
+        },
+        {
+          "endLine": 6,
+          "path": "src/flask/debughelpers.py",
+          "startLine": 6,
+          "token": "werkzeug.routing"
+        },
+        {
+          "endLine": 6,
+          "path": "src/flask/globals.py",
+          "startLine": 6,
+          "token": "werkzeug.local"
+        },
+        {
           "endLine": 12,
           "path": "src/flask/helpers.py",
           "startLine": 12,
           "token": "werkzeug.utils"
         },
         {
+          "endLine": 13,
+          "path": "src/flask/helpers.py",
+          "startLine": 13,
+          "token": "werkzeug.exceptions"
+        },
+        {
           "endLine": 14,
           "path": "src/flask/helpers.py",
           "startLine": 14,
           "token": "werkzeug.utils"
-        }
-      ],
-      "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.utils",
-      "kind": "imports",
-      "to": "package:werkzeug.utils",
-      "weight": 4
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 28,
-          "path": "src/flask/app.py",
-          "startLine": 28,
-          "token": "werkzeug.wrappers"
         },
         {
           "endLine": 15,
           "path": "src/flask/helpers.py",
           "startLine": 15,
           "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 7,
+          "path": "src/flask/logging.py",
+          "startLine": 7,
+          "token": "werkzeug.local"
+        },
+        {
+          "endLine": 12,
+          "path": "src/flask/sessions.py",
+          "startLine": 12,
+          "token": "werkzeug.datastructures"
+        },
+        {
+          "endLine": 11,
+          "path": "src/flask/testing.py",
+          "startLine": 11,
+          "token": "werkzeug.test"
+        },
+        {
+          "endLine": 14,
+          "path": "src/flask/testing.py",
+          "startLine": 14,
+          "token": "werkzeug.test"
         },
         {
           "endLine": 15,
           "path": "src/flask/testing.py",
           "startLine": 15,
           "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 22,
+          "path": "src/flask/testing.py",
+          "startLine": 22,
+          "token": "werkzeug.test"
+        },
+        {
+          "endLine": 8,
+          "path": "src/flask/typing.py",
+          "startLine": 8,
+          "token": "werkzeug.datastructures"
+        },
+        {
+          "endLine": 9,
+          "path": "src/flask/typing.py",
+          "startLine": 9,
+          "token": "werkzeug.sansio.response"
+        },
+        {
+          "endLine": 5,
+          "path": "src/flask/wrappers.py",
+          "startLine": 5,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 6,
+          "path": "src/flask/wrappers.py",
+          "startLine": 6,
+          "token": "werkzeug.exceptions"
         },
         {
           "endLine": 7,
@@ -2053,13 +1912,19 @@
           "path": "src/flask/wrappers.py",
           "startLine": 8,
           "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 15,
+          "path": "src/flask/wrappers.py",
+          "startLine": 15,
+          "token": "werkzeug.routing"
         }
       ],
       "from": "module:src/flask",
-      "id": "edge:imports:module:src/flask->package:werkzeug.wrappers",
+      "id": "edge:imports:module:src/flask->package:werkzeug",
       "kind": "imports",
-      "to": "package:werkzeug.wrappers",
-      "weight": 5
+      "to": "package:werkzeug",
+      "weight": 37
     },
     {
       "evidence": [
@@ -2247,6 +2112,12 @@
           "token": "werkzeug.http"
         },
         {
+          "endLine": 14,
+          "path": "src/flask/json/provider.py",
+          "startLine": 14,
+          "token": "werkzeug.sansio.response"
+        },
+        {
           "endLine": 53,
           "path": "src/flask/json/tag.py",
           "startLine": 53,
@@ -2260,25 +2131,10 @@
         }
       ],
       "from": "module:src/flask/json",
-      "id": "edge:imports:module:src/flask/json->package:werkzeug.http",
+      "id": "edge:imports:module:src/flask/json->package:werkzeug",
       "kind": "imports",
-      "to": "package:werkzeug.http",
-      "weight": 3
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 14,
-          "path": "src/flask/json/provider.py",
-          "startLine": 14,
-          "token": "werkzeug.sansio.response"
-        }
-      ],
-      "from": "module:src/flask/json",
-      "id": "edge:imports:module:src/flask/json->package:werkzeug.sansio.response",
-      "kind": "imports",
-      "to": "package:werkzeug.sansio.response",
-      "weight": 1
+      "to": "package:werkzeug",
+      "weight": 4
     },
     {
       "evidence": [
@@ -2442,6 +2298,12 @@
     {
       "evidence": [
         {
+          "endLine": 3,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 3,
+          "token": "collections.abc"
+        },
+        {
           "endLine": 5,
           "path": "src/flask/sansio/blueprints.py",
           "startLine": 5,
@@ -2458,22 +2320,7 @@
       "id": "edge:imports:module:src/flask/sansio->package:collections",
       "kind": "imports",
       "to": "package:collections",
-      "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 3,
-          "path": "src/flask/sansio/app.py",
-          "startLine": 3,
-          "token": "collections.abc"
-        }
-      ],
-      "from": "module:src/flask/sansio",
-      "id": "edge:imports:module:src/flask/sansio->package:collections.abc",
-      "kind": "imports",
-      "to": "package:collections.abc",
-      "weight": 1
+      "weight": 3
     },
     {
       "evidence": [
@@ -2521,9 +2368,9 @@
         }
       ],
       "from": "module:src/flask/sansio",
-      "id": "edge:imports:module:src/flask/sansio->package:importlib.util",
+      "id": "edge:imports:module:src/flask/sansio->package:importlib",
       "kind": "imports",
-      "to": "package:importlib.util",
+      "to": "package:importlib",
       "weight": 1
     },
     {
@@ -2646,27 +2493,6 @@
           "token": "werkzeug.exceptions"
         },
         {
-          "endLine": 13,
-          "path": "src/flask/sansio/scaffold.py",
-          "startLine": 13,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 14,
-          "path": "src/flask/sansio/scaffold.py",
-          "startLine": 14,
-          "token": "werkzeug.exceptions"
-        }
-      ],
-      "from": "module:src/flask/sansio",
-      "id": "edge:imports:module:src/flask/sansio->package:werkzeug.exceptions",
-      "kind": "imports",
-      "to": "package:werkzeug.exceptions",
-      "weight": 5
-    },
-    {
-      "evidence": [
-        {
           "endLine": 14,
           "path": "src/flask/sansio/app.py",
           "startLine": 14,
@@ -2683,31 +2509,13 @@
           "path": "src/flask/sansio/app.py",
           "startLine": 16,
           "token": "werkzeug.routing"
-        }
-      ],
-      "from": "module:src/flask/sansio",
-      "id": "edge:imports:module:src/flask/sansio->package:werkzeug.routing",
-      "kind": "imports",
-      "to": "package:werkzeug.routing",
-      "weight": 3
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 17,
           "path": "src/flask/sansio/app.py",
           "startLine": 17,
           "token": "werkzeug.sansio.response"
-        }
-      ],
-      "from": "module:src/flask/sansio",
-      "id": "edge:imports:module:src/flask/sansio->package:werkzeug.sansio.response",
-      "kind": "imports",
-      "to": "package:werkzeug.sansio.response",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 18,
           "path": "src/flask/sansio/app.py",
@@ -2721,6 +2529,24 @@
           "token": "werkzeug.utils"
         },
         {
+          "endLine": 38,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 38,
+          "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 13,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 13,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 14,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 14,
+          "token": "werkzeug.exceptions"
+        },
+        {
           "endLine": 15,
           "path": "src/flask/sansio/scaffold.py",
           "startLine": 15,
@@ -2728,25 +2554,10 @@
         }
       ],
       "from": "module:src/flask/sansio",
-      "id": "edge:imports:module:src/flask/sansio->package:werkzeug.utils",
+      "id": "edge:imports:module:src/flask/sansio->package:werkzeug",
       "kind": "imports",
-      "to": "package:werkzeug.utils",
-      "weight": 3
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 38,
-          "path": "src/flask/sansio/app.py",
-          "startLine": 38,
-          "token": "werkzeug.wrappers"
-        }
-      ],
-      "from": "module:src/flask/sansio",
-      "id": "edge:imports:module:src/flask/sansio->package:werkzeug.wrappers",
-      "kind": "imports",
-      "to": "package:werkzeug.wrappers",
-      "weight": 1
+      "to": "package:werkzeug",
+      "weight": 13
     }
   ],
   "errors": [],
@@ -2764,7 +2575,7 @@
           "endLine": 1,
           "path": "examples/celery/make_celery.py",
           "startLine": 1,
-          "token": "from task_app import cre"
+          "token": "from"
         }
       ],
       "files": [
@@ -2780,19 +2591,19 @@
           "endLine": 1,
           "path": "examples/celery/src/task_app/__init__.py",
           "startLine": 1,
-          "token": "from celery import Celer"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "examples/celery/src/task_app/tasks.py",
           "startLine": 1,
-          "token": "import time"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "examples/celery/src/task_app/views.py",
           "startLine": 1,
-          "token": "from celery.result impor"
+          "token": "from"
         }
       ],
       "files": [
@@ -2810,13 +2621,13 @@
           "endLine": 1,
           "path": "examples/javascript/js_example/__init__.py",
           "startLine": 1,
-          "token": "from flask import Flask"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "examples/javascript/js_example/views.py",
           "startLine": 1,
-          "token": "from flask import jsonif"
+          "token": "from"
         }
       ],
       "files": [
@@ -2833,25 +2644,25 @@
           "endLine": 1,
           "path": "examples/tutorial/flaskr/__init__.py",
           "startLine": 1,
-          "token": "import os"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "examples/tutorial/flaskr/auth.py",
           "startLine": 1,
-          "token": "import functools"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "examples/tutorial/flaskr/blog.py",
           "startLine": 1,
-          "token": "from flask import Bluepr"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "examples/tutorial/flaskr/db.py",
           "startLine": 1,
-          "token": "import sqlite3"
+          "token": "import"
         }
       ],
       "files": [
@@ -2870,109 +2681,109 @@
           "endLine": 1,
           "path": "src/flask/__init__.py",
           "startLine": 1,
-          "token": "from . import json as js"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/__main__.py",
           "startLine": 1,
-          "token": "from .cli import main"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/app.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/blueprints.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/cli.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/config.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/ctx.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/debughelpers.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/globals.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/helpers.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/logging.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/sessions.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/signals.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/templating.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/testing.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/typing.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/views.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/wrappers.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         }
       ],
       "files": [
@@ -3005,19 +2816,19 @@
           "endLine": 1,
           "path": "src/flask/json/__init__.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/json/provider.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
-          "endLine": 1,
+          "endLine": 2,
           "path": "src/flask/json/tag.py",
-          "startLine": 1,
-          "token": "\"\"\""
+          "startLine": 2,
+          "token": "Tagged"
         }
       ],
       "files": [
@@ -3035,19 +2846,19 @@
           "endLine": 1,
           "path": "src/flask/sansio/app.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/sansio/blueprints.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "src/flask/sansio/scaffold.py",
           "startLine": 1,
-          "token": "from __future__ import a"
+          "token": "from"
         }
       ],
       "files": [
@@ -3117,9 +2928,9 @@
         "src/flask/testing.py",
         "src/flask/typing.py"
       ],
-      "id": "package:_typeshed.wsgi",
+      "id": "package:_typeshed",
       "kind": "package",
-      "label": "_typeshed.wsgi"
+      "label": "_typeshed"
     },
     {
       "evidence": [
@@ -3133,9 +2944,9 @@
       "files": [
         "src/flask/app.py"
       ],
-      "id": "package:asgiref.sync",
+      "id": "package:asgiref",
       "kind": "package",
-      "label": "asgiref.sync"
+      "label": "asgiref"
     },
     {
       "evidence": [
@@ -3216,18 +3027,7 @@
           "path": "examples/celery/src/task_app/tasks.py",
           "startLine": 4,
           "token": "celery"
-        }
-      ],
-      "files": [
-        "examples/celery/src/task_app/__init__.py",
-        "examples/celery/src/task_app/tasks.py"
-      ],
-      "id": "package:celery",
-      "kind": "package",
-      "label": "celery"
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 1,
           "path": "examples/celery/src/task_app/views.py",
@@ -3236,11 +3036,13 @@
         }
       ],
       "files": [
+        "examples/celery/src/task_app/__init__.py",
+        "examples/celery/src/task_app/tasks.py",
         "examples/celery/src/task_app/views.py"
       ],
-      "id": "package:celery.result",
+      "id": "package:celery",
       "kind": "package",
-      "label": "celery.result"
+      "label": "celery"
     },
     {
       "evidence": [
@@ -3263,40 +3065,17 @@
           "token": "click"
         },
         {
-          "endLine": 22,
-          "path": "src/flask/sansio/scaffold.py",
-          "startLine": 22,
-          "token": "click"
-        }
-      ],
-      "files": [
-        "examples/tutorial/flaskr/db.py",
-        "src/flask/app.py",
-        "src/flask/cli.py",
-        "src/flask/sansio/scaffold.py"
-      ],
-      "id": "package:click",
-      "kind": "package",
-      "label": "click"
-    },
-    {
-      "evidence": [
-        {
           "endLine": 18,
           "path": "src/flask/cli.py",
           "startLine": 18,
           "token": "click.core"
-        }
-      ],
-      "files": [
-        "src/flask/cli.py"
-      ],
-      "id": "package:click.core",
-      "kind": "package",
-      "label": "click.core"
-    },
-    {
-      "evidence": [
+        },
+        {
+          "endLine": 22,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 22,
+          "token": "click"
+        },
         {
           "endLine": 12,
           "path": "src/flask/testing.py",
@@ -3311,11 +3090,15 @@
         }
       ],
       "files": [
+        "examples/tutorial/flaskr/db.py",
+        "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/sansio/scaffold.py",
         "src/flask/testing.py"
       ],
-      "id": "package:click.testing",
+      "id": "package:click",
       "kind": "package",
-      "label": "click.testing"
+      "label": "click"
     },
     {
       "evidence": [
@@ -3336,29 +3119,6 @@
     {
       "evidence": [
         {
-          "endLine": 5,
-          "path": "src/flask/sansio/blueprints.py",
-          "startLine": 5,
-          "token": "collections"
-        },
-        {
-          "endLine": 8,
-          "path": "src/flask/sansio/scaffold.py",
-          "startLine": 8,
-          "token": "collections"
-        }
-      ],
-      "files": [
-        "src/flask/sansio/blueprints.py",
-        "src/flask/sansio/scaffold.py"
-      ],
-      "id": "package:collections",
-      "kind": "package",
-      "label": "collections"
-    },
-    {
-      "evidence": [
-        {
           "endLine": 3,
           "path": "src/flask/app.py",
           "startLine": 3,
@@ -3375,6 +3135,18 @@
           "path": "src/flask/sansio/app.py",
           "startLine": 3,
           "token": "collections.abc"
+        },
+        {
+          "endLine": 5,
+          "path": "src/flask/sansio/blueprints.py",
+          "startLine": 5,
+          "token": "collections"
+        },
+        {
+          "endLine": 8,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 8,
+          "token": "collections"
         },
         {
           "endLine": 3,
@@ -3399,12 +3171,14 @@
         "src/flask/app.py",
         "src/flask/cli.py",
         "src/flask/sansio/app.py",
+        "src/flask/sansio/blueprints.py",
+        "src/flask/sansio/scaffold.py",
         "src/flask/sessions.py",
         "src/flask/typing.py"
       ],
-      "id": "package:collections.abc",
+      "id": "package:collections",
       "kind": "package",
-      "label": "collections.abc"
+      "label": "collections"
     },
     {
       "evidence": [
@@ -3627,6 +3401,179 @@
     {
       "evidence": [
         {
+          "endLine": 3,
+          "path": "examples/celery/src/task_app/__init__.py",
+          "startLine": 3,
+          "token": "flask"
+        },
+        {
+          "endLine": 4,
+          "path": "examples/celery/src/task_app/__init__.py",
+          "startLine": 4,
+          "token": "flask"
+        },
+        {
+          "endLine": 2,
+          "path": "examples/celery/src/task_app/views.py",
+          "startLine": 2,
+          "token": "flask"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/celery/src/task_app/views.py",
+          "startLine": 3,
+          "token": "flask"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/javascript/js_example/__init__.py",
+          "startLine": 1,
+          "token": "flask"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/javascript/js_example/views.py",
+          "startLine": 1,
+          "token": "flask"
+        },
+        {
+          "endLine": 2,
+          "path": "examples/javascript/js_example/views.py",
+          "startLine": 2,
+          "token": "flask"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/javascript/js_example/views.py",
+          "startLine": 3,
+          "token": "flask"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/tutorial/flaskr/__init__.py",
+          "startLine": 3,
+          "token": "flask"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 3,
+          "token": "flask"
+        },
+        {
+          "endLine": 4,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 4,
+          "token": "flask"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 5,
+          "token": "flask"
+        },
+        {
+          "endLine": 6,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 6,
+          "token": "flask"
+        },
+        {
+          "endLine": 7,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 7,
+          "token": "flask"
+        },
+        {
+          "endLine": 8,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 8,
+          "token": "flask"
+        },
+        {
+          "endLine": 9,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 9,
+          "token": "flask"
+        },
+        {
+          "endLine": 10,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 10,
+          "token": "flask"
+        },
+        {
+          "endLine": 1,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 1,
+          "token": "flask"
+        },
+        {
+          "endLine": 2,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 2,
+          "token": "flask"
+        },
+        {
+          "endLine": 3,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 3,
+          "token": "flask"
+        },
+        {
+          "endLine": 4,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 4,
+          "token": "flask"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 5,
+          "token": "flask"
+        },
+        {
+          "endLine": 6,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 6,
+          "token": "flask"
+        },
+        {
+          "endLine": 7,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 7,
+          "token": "flask"
+        },
+        {
+          "endLine": 5,
+          "path": "examples/tutorial/flaskr/db.py",
+          "startLine": 5,
+          "token": "flask"
+        },
+        {
+          "endLine": 6,
+          "path": "examples/tutorial/flaskr/db.py",
+          "startLine": 6,
+          "token": "flask"
+        }
+      ],
+      "files": [
+        "examples/celery/src/task_app/__init__.py",
+        "examples/celery/src/task_app/views.py",
+        "examples/javascript/js_example/__init__.py",
+        "examples/javascript/js_example/views.py",
+        "examples/tutorial/flaskr/__init__.py",
+        "examples/tutorial/flaskr/auth.py",
+        "examples/tutorial/flaskr/blog.py",
+        "examples/tutorial/flaskr/db.py"
+      ],
+      "id": "package:flask",
+      "kind": "package",
+      "label": "flask"
+    },
+    {
+      "evidence": [
+        {
           "endLine": 1,
           "path": "examples/tutorial/flaskr/auth.py",
           "startLine": 1,
@@ -3714,23 +3661,6 @@
         },
         {
           "endLine": 3,
-          "path": "src/flask/testing.py",
-          "startLine": 3,
-          "token": "importlib.metadata"
-        }
-      ],
-      "files": [
-        "src/flask/cli.py",
-        "src/flask/testing.py"
-      ],
-      "id": "package:importlib.metadata",
-      "kind": "package",
-      "label": "importlib.metadata"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 3,
           "path": "src/flask/helpers.py",
           "startLine": 3,
           "token": "importlib.util"
@@ -3740,15 +3670,23 @@
           "path": "src/flask/sansio/scaffold.py",
           "startLine": 3,
           "token": "importlib.util"
+        },
+        {
+          "endLine": 3,
+          "path": "src/flask/testing.py",
+          "startLine": 3,
+          "token": "importlib.metadata"
         }
       ],
       "files": [
+        "src/flask/cli.py",
         "src/flask/helpers.py",
-        "src/flask/sansio/scaffold.py"
+        "src/flask/sansio/scaffold.py",
+        "src/flask/testing.py"
       ],
-      "id": "package:importlib.util",
+      "id": "package:importlib",
       "kind": "package",
-      "label": "importlib.util"
+      "label": "importlib"
     },
     {
       "evidence": [
@@ -3827,6 +3765,12 @@
     {
       "evidence": [
         {
+          "endLine": 5,
+          "path": "src/flask/debughelpers.py",
+          "startLine": 5,
+          "token": "jinja2.loaders"
+        },
+        {
           "endLine": 11,
           "path": "src/flask/sansio/scaffold.py",
           "startLine": 11,
@@ -3864,28 +3808,13 @@
         }
       ],
       "files": [
+        "src/flask/debughelpers.py",
         "src/flask/sansio/scaffold.py",
         "src/flask/templating.py"
       ],
       "id": "package:jinja2",
       "kind": "package",
       "label": "jinja2"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 5,
-          "path": "src/flask/debughelpers.py",
-          "startLine": 5,
-          "token": "jinja2.loaders"
-        }
-      ],
-      "files": [
-        "src/flask/debughelpers.py"
-      ],
-      "id": "package:jinja2.loaders",
-      "kind": "package",
-      "label": "jinja2.loaders"
     },
     {
       "evidence": [
@@ -4304,9 +4233,9 @@
         "src/flask/app.py",
         "src/flask/testing.py"
       ],
-      "id": "package:urllib.parse",
+      "id": "package:urllib",
       "kind": "package",
-      "label": "urllib.parse"
+      "label": "urllib"
     },
     {
       "evidence": [
@@ -4393,56 +4322,28 @@
     {
       "evidence": [
         {
-          "endLine": 19,
-          "path": "src/flask/cli.py",
-          "startLine": 19,
-          "token": "werkzeug"
-        }
-      ],
-      "files": [
-        "src/flask/cli.py"
-      ],
-      "id": "package:werkzeug",
-      "kind": "package",
-      "label": "werkzeug"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 18,
-          "path": "src/flask/app.py",
-          "startLine": 18,
-          "token": "werkzeug.datastructures"
+          "endLine": 11,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 11,
+          "token": "werkzeug.security"
         },
         {
           "endLine": 12,
-          "path": "src/flask/sessions.py",
+          "path": "examples/tutorial/flaskr/auth.py",
           "startLine": 12,
-          "token": "werkzeug.datastructures"
+          "token": "werkzeug.security"
         },
-        {
-          "endLine": 8,
-          "path": "src/flask/typing.py",
-          "startLine": 8,
-          "token": "werkzeug.datastructures"
-        }
-      ],
-      "files": [
-        "src/flask/app.py",
-        "src/flask/sessions.py",
-        "src/flask/typing.py"
-      ],
-      "id": "package:werkzeug.datastructures",
-      "kind": "package",
-      "label": "werkzeug.datastructures"
-    },
-    {
-      "evidence": [
         {
           "endLine": 8,
           "path": "examples/tutorial/flaskr/blog.py",
           "startLine": 8,
           "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 18,
+          "path": "src/flask/app.py",
+          "startLine": 18,
+          "token": "werkzeug.datastructures"
         },
         {
           "endLine": 19,
@@ -4462,128 +4363,6 @@
           "startLine": 21,
           "token": "werkzeug.exceptions"
         },
-        {
-          "endLine": 8,
-          "path": "src/flask/ctx.py",
-          "startLine": 8,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 13,
-          "path": "src/flask/helpers.py",
-          "startLine": 13,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 11,
-          "path": "src/flask/sansio/app.py",
-          "startLine": 11,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 12,
-          "path": "src/flask/sansio/app.py",
-          "startLine": 12,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 13,
-          "path": "src/flask/sansio/app.py",
-          "startLine": 13,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 13,
-          "path": "src/flask/sansio/scaffold.py",
-          "startLine": 13,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 14,
-          "path": "src/flask/sansio/scaffold.py",
-          "startLine": 14,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 5,
-          "path": "src/flask/wrappers.py",
-          "startLine": 5,
-          "token": "werkzeug.exceptions"
-        },
-        {
-          "endLine": 6,
-          "path": "src/flask/wrappers.py",
-          "startLine": 6,
-          "token": "werkzeug.exceptions"
-        }
-      ],
-      "files": [
-        "examples/tutorial/flaskr/blog.py",
-        "src/flask/app.py",
-        "src/flask/ctx.py",
-        "src/flask/helpers.py",
-        "src/flask/sansio/app.py",
-        "src/flask/sansio/scaffold.py",
-        "src/flask/wrappers.py"
-      ],
-      "id": "package:werkzeug.exceptions",
-      "kind": "package",
-      "label": "werkzeug.exceptions"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 11,
-          "path": "src/flask/json/provider.py",
-          "startLine": 11,
-          "token": "werkzeug.http"
-        },
-        {
-          "endLine": 53,
-          "path": "src/flask/json/tag.py",
-          "startLine": 53,
-          "token": "werkzeug.http"
-        },
-        {
-          "endLine": 54,
-          "path": "src/flask/json/tag.py",
-          "startLine": 54,
-          "token": "werkzeug.http"
-        }
-      ],
-      "files": [
-        "src/flask/json/provider.py",
-        "src/flask/json/tag.py"
-      ],
-      "id": "package:werkzeug.http",
-      "kind": "package",
-      "label": "werkzeug.http"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 6,
-          "path": "src/flask/globals.py",
-          "startLine": 6,
-          "token": "werkzeug.local"
-        },
-        {
-          "endLine": 7,
-          "path": "src/flask/logging.py",
-          "startLine": 7,
-          "token": "werkzeug.local"
-        }
-      ],
-      "files": [
-        "src/flask/globals.py",
-        "src/flask/logging.py"
-      ],
-      "id": "package:werkzeug.local",
-      "kind": "package",
-      "label": "werkzeug.local"
-    },
-    {
-      "evidence": [
         {
           "endLine": 22,
           "path": "src/flask/app.py",
@@ -4615,6 +4394,54 @@
           "token": "werkzeug.routing"
         },
         {
+          "endLine": 27,
+          "path": "src/flask/app.py",
+          "startLine": 27,
+          "token": "werkzeug.serving"
+        },
+        {
+          "endLine": 28,
+          "path": "src/flask/app.py",
+          "startLine": 28,
+          "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 756,
+          "path": "src/flask/app.py",
+          "startLine": 756,
+          "token": "werkzeug.serving"
+        },
+        {
+          "endLine": 19,
+          "path": "src/flask/cli.py",
+          "startLine": 19,
+          "token": "werkzeug"
+        },
+        {
+          "endLine": 20,
+          "path": "src/flask/cli.py",
+          "startLine": 20,
+          "token": "werkzeug.serving"
+        },
+        {
+          "endLine": 21,
+          "path": "src/flask/cli.py",
+          "startLine": 21,
+          "token": "werkzeug.utils"
+        },
+        {
+          "endLine": 9,
+          "path": "src/flask/config.py",
+          "startLine": 9,
+          "token": "werkzeug.utils"
+        },
+        {
+          "endLine": 8,
+          "path": "src/flask/ctx.py",
+          "startLine": 8,
+          "token": "werkzeug.exceptions"
+        },
+        {
           "endLine": 9,
           "path": "src/flask/ctx.py",
           "startLine": 9,
@@ -4625,6 +4452,84 @@
           "path": "src/flask/debughelpers.py",
           "startLine": 6,
           "token": "werkzeug.routing"
+        },
+        {
+          "endLine": 6,
+          "path": "src/flask/globals.py",
+          "startLine": 6,
+          "token": "werkzeug.local"
+        },
+        {
+          "endLine": 12,
+          "path": "src/flask/helpers.py",
+          "startLine": 12,
+          "token": "werkzeug.utils"
+        },
+        {
+          "endLine": 13,
+          "path": "src/flask/helpers.py",
+          "startLine": 13,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 14,
+          "path": "src/flask/helpers.py",
+          "startLine": 14,
+          "token": "werkzeug.utils"
+        },
+        {
+          "endLine": 15,
+          "path": "src/flask/helpers.py",
+          "startLine": 15,
+          "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 11,
+          "path": "src/flask/json/provider.py",
+          "startLine": 11,
+          "token": "werkzeug.http"
+        },
+        {
+          "endLine": 14,
+          "path": "src/flask/json/provider.py",
+          "startLine": 14,
+          "token": "werkzeug.sansio.response"
+        },
+        {
+          "endLine": 53,
+          "path": "src/flask/json/tag.py",
+          "startLine": 53,
+          "token": "werkzeug.http"
+        },
+        {
+          "endLine": 54,
+          "path": "src/flask/json/tag.py",
+          "startLine": 54,
+          "token": "werkzeug.http"
+        },
+        {
+          "endLine": 7,
+          "path": "src/flask/logging.py",
+          "startLine": 7,
+          "token": "werkzeug.local"
+        },
+        {
+          "endLine": 11,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 11,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 12,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 12,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 13,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 13,
+          "token": "werkzeug.exceptions"
         },
         {
           "endLine": 14,
@@ -4645,157 +4550,10 @@
           "token": "werkzeug.routing"
         },
         {
-          "endLine": 15,
-          "path": "src/flask/wrappers.py",
-          "startLine": 15,
-          "token": "werkzeug.routing"
-        }
-      ],
-      "files": [
-        "src/flask/app.py",
-        "src/flask/ctx.py",
-        "src/flask/debughelpers.py",
-        "src/flask/sansio/app.py",
-        "src/flask/wrappers.py"
-      ],
-      "id": "package:werkzeug.routing",
-      "kind": "package",
-      "label": "werkzeug.routing"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 14,
-          "path": "src/flask/json/provider.py",
-          "startLine": 14,
-          "token": "werkzeug.sansio.response"
-        },
-        {
           "endLine": 17,
           "path": "src/flask/sansio/app.py",
           "startLine": 17,
           "token": "werkzeug.sansio.response"
-        },
-        {
-          "endLine": 9,
-          "path": "src/flask/typing.py",
-          "startLine": 9,
-          "token": "werkzeug.sansio.response"
-        }
-      ],
-      "files": [
-        "src/flask/json/provider.py",
-        "src/flask/sansio/app.py",
-        "src/flask/typing.py"
-      ],
-      "id": "package:werkzeug.sansio.response",
-      "kind": "package",
-      "label": "werkzeug.sansio.response"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 11,
-          "path": "examples/tutorial/flaskr/auth.py",
-          "startLine": 11,
-          "token": "werkzeug.security"
-        },
-        {
-          "endLine": 12,
-          "path": "examples/tutorial/flaskr/auth.py",
-          "startLine": 12,
-          "token": "werkzeug.security"
-        }
-      ],
-      "files": [
-        "examples/tutorial/flaskr/auth.py"
-      ],
-      "id": "package:werkzeug.security",
-      "kind": "package",
-      "label": "werkzeug.security"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 27,
-          "path": "src/flask/app.py",
-          "startLine": 27,
-          "token": "werkzeug.serving"
-        },
-        {
-          "endLine": 756,
-          "path": "src/flask/app.py",
-          "startLine": 756,
-          "token": "werkzeug.serving"
-        },
-        {
-          "endLine": 20,
-          "path": "src/flask/cli.py",
-          "startLine": 20,
-          "token": "werkzeug.serving"
-        }
-      ],
-      "files": [
-        "src/flask/app.py",
-        "src/flask/cli.py"
-      ],
-      "id": "package:werkzeug.serving",
-      "kind": "package",
-      "label": "werkzeug.serving"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 11,
-          "path": "src/flask/testing.py",
-          "startLine": 11,
-          "token": "werkzeug.test"
-        },
-        {
-          "endLine": 14,
-          "path": "src/flask/testing.py",
-          "startLine": 14,
-          "token": "werkzeug.test"
-        },
-        {
-          "endLine": 22,
-          "path": "src/flask/testing.py",
-          "startLine": 22,
-          "token": "werkzeug.test"
-        }
-      ],
-      "files": [
-        "src/flask/testing.py"
-      ],
-      "id": "package:werkzeug.test",
-      "kind": "package",
-      "label": "werkzeug.test"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 21,
-          "path": "src/flask/cli.py",
-          "startLine": 21,
-          "token": "werkzeug.utils"
-        },
-        {
-          "endLine": 9,
-          "path": "src/flask/config.py",
-          "startLine": 9,
-          "token": "werkzeug.utils"
-        },
-        {
-          "endLine": 12,
-          "path": "src/flask/helpers.py",
-          "startLine": 12,
-          "token": "werkzeug.utils"
-        },
-        {
-          "endLine": 14,
-          "path": "src/flask/helpers.py",
-          "startLine": 14,
-          "token": "werkzeug.utils"
         },
         {
           "endLine": 18,
@@ -4810,48 +4568,82 @@
           "token": "werkzeug.utils"
         },
         {
-          "endLine": 15,
-          "path": "src/flask/sansio/scaffold.py",
-          "startLine": 15,
-          "token": "werkzeug.utils"
-        }
-      ],
-      "files": [
-        "src/flask/cli.py",
-        "src/flask/config.py",
-        "src/flask/helpers.py",
-        "src/flask/sansio/app.py",
-        "src/flask/sansio/scaffold.py"
-      ],
-      "id": "package:werkzeug.utils",
-      "kind": "package",
-      "label": "werkzeug.utils"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 28,
-          "path": "src/flask/app.py",
-          "startLine": 28,
-          "token": "werkzeug.wrappers"
-        },
-        {
-          "endLine": 15,
-          "path": "src/flask/helpers.py",
-          "startLine": 15,
-          "token": "werkzeug.wrappers"
-        },
-        {
           "endLine": 38,
           "path": "src/flask/sansio/app.py",
           "startLine": 38,
           "token": "werkzeug.wrappers"
         },
         {
+          "endLine": 13,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 13,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 14,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 14,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 15,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 15,
+          "token": "werkzeug.utils"
+        },
+        {
+          "endLine": 12,
+          "path": "src/flask/sessions.py",
+          "startLine": 12,
+          "token": "werkzeug.datastructures"
+        },
+        {
+          "endLine": 11,
+          "path": "src/flask/testing.py",
+          "startLine": 11,
+          "token": "werkzeug.test"
+        },
+        {
+          "endLine": 14,
+          "path": "src/flask/testing.py",
+          "startLine": 14,
+          "token": "werkzeug.test"
+        },
+        {
           "endLine": 15,
           "path": "src/flask/testing.py",
           "startLine": 15,
           "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 22,
+          "path": "src/flask/testing.py",
+          "startLine": 22,
+          "token": "werkzeug.test"
+        },
+        {
+          "endLine": 8,
+          "path": "src/flask/typing.py",
+          "startLine": 8,
+          "token": "werkzeug.datastructures"
+        },
+        {
+          "endLine": 9,
+          "path": "src/flask/typing.py",
+          "startLine": 9,
+          "token": "werkzeug.sansio.response"
+        },
+        {
+          "endLine": 5,
+          "path": "src/flask/wrappers.py",
+          "startLine": 5,
+          "token": "werkzeug.exceptions"
+        },
+        {
+          "endLine": 6,
+          "path": "src/flask/wrappers.py",
+          "startLine": 6,
+          "token": "werkzeug.exceptions"
         },
         {
           "endLine": 7,
@@ -4864,25 +4656,44 @@
           "path": "src/flask/wrappers.py",
           "startLine": 8,
           "token": "werkzeug.wrappers"
+        },
+        {
+          "endLine": 15,
+          "path": "src/flask/wrappers.py",
+          "startLine": 15,
+          "token": "werkzeug.routing"
         }
       ],
       "files": [
+        "examples/tutorial/flaskr/auth.py",
+        "examples/tutorial/flaskr/blog.py",
         "src/flask/app.py",
+        "src/flask/cli.py",
+        "src/flask/config.py",
+        "src/flask/ctx.py",
+        "src/flask/debughelpers.py",
+        "src/flask/globals.py",
         "src/flask/helpers.py",
+        "src/flask/json/provider.py",
+        "src/flask/json/tag.py",
+        "src/flask/logging.py",
         "src/flask/sansio/app.py",
+        "src/flask/sansio/scaffold.py",
+        "src/flask/sessions.py",
         "src/flask/testing.py",
+        "src/flask/typing.py",
         "src/flask/wrappers.py"
       ],
-      "id": "package:werkzeug.wrappers",
+      "id": "package:werkzeug",
       "kind": "package",
-      "label": "werkzeug.wrappers"
+      "label": "werkzeug"
     },
     {
       "evidence": [
         {
           "endLine": 9,
           "path": "examples/celery/src/task_app/tasks.py",
-          "startLine": 7,
+          "startLine": 8,
           "token": "add"
         }
       ],
@@ -4898,7 +4709,7 @@
         {
           "endLine": 14,
           "path": "examples/celery/src/task_app/tasks.py",
-          "startLine": 12,
+          "startLine": 13,
           "token": "block"
         }
       ],
@@ -4956,7 +4767,7 @@
         {
           "endLine": 23,
           "path": "examples/celery/src/task_app/tasks.py",
-          "startLine": 17,
+          "startLine": 18,
           "token": "process"
         }
       ],

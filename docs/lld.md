@@ -8,7 +8,13 @@ This document matches the C1 code.
 |---|---|---|
 | `src/types.ts` | shared data shapes | types only |
 | `src/lang.ts` | path to language | `langFromPath(path)`, `isSourcePath(path)` |
-| `src/parser.ts` | load wasm grammars and parse | `initParser(wasmDir)`, `walk`, `lineSpan` |
+| `src/parser.ts` | load wasm grammars and parse | `initParser(wasmDir, langs?)`, `walk`, `lineSpan` |
+| `src/prefixes.ts` | apply or flag mount prefixes | `applyMountPrefixes(facts, files)` |
+| `src/jsonc.ts` | parse tsconfig JSON with comments | `parseJsonc(text)` |
+| `src/tsconfig.ts` | read path aliases from bundled tsconfig | `tsconfigFromFiles(files)` |
+| `src/workerClient.ts` | start the parser worker on demand | `startParserWorker()`, `parseInWorker(worker, files)` |
+| `src/worker/parser.worker.ts` | worker entry | message handler |
+| `src/syntax.ts` | grammar rewrite and delimiter check | `rewriteTsForGrammar`, `delimitersBalanced` |
 | `src/extract.ts` | seam for one file | `extract(lang, path, source): FileFacts` |
 | `src/extract/run.ts` | tree-sitter walk | `setParseHandle`, `extractWithParser` |
 | `src/parseFiles.ts` | parse a file list | `parseFiles(files, wasmDir)` |
