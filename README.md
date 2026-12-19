@@ -24,13 +24,14 @@ Paste one of these into the URL bar and press Load:
 - `https://github.com/owner/repo`
 - `https://github.com/owner/repo/tree/<ref>`
 
-The page resolves the ref to a commit SHA, fetches source, and draws the map. A second load of the same URL reads IndexedDB and makes 0 GitHub requests. Clear cache removes stored snapshots.
+The page resolves a branch or `HEAD` ref to a commit SHA on every open, then reads the snapshot for that SHA. A second open of a branch URL makes 1 GitHub commits call and 0 file fetches when the SHA is unchanged. A full 40-character SHA skips the commits call. If the re-resolve fails offline or rate-limited, the page draws the cached SHA and says `may be stale`. Clear cache removes stored snapshots.
 
 ## Limits
 
 | limit | value |
 |---|---|
-| GitHub API calls per new repo | at most 2 |
+| GitHub API calls per new repo | 2 for a branch or default branch, 1 for a full SHA |
+| fetch timeout | 15 s per request |
 | file size | 1,000,000 bytes. Larger files are skipped and listed as trimmed |
 | repo size | 12,000,000 source bytes or 800 kept files. Over either cap the load stops with an oversized error |
 | fetch concurrency | 8 |

@@ -34,7 +34,10 @@ export function parseRepoUrl(input: string): ParseRepoUrlResult {
   if (!OWNER_REPO.test(owner) || !OWNER_REPO.test(repo)) return { error: "invalid" };
   if (parts.length === 2) return { owner, repo };
   if (parts[2] === "tree" && parts.length >= 4) {
-    const ref = parts.slice(3).join("/");
+    const ref = parts
+      .slice(3)
+      .map((part) => decodeURIComponent(part))
+      .join("/");
     if (ref === "") return { error: "invalid" };
     return { owner, repo, ref };
   }

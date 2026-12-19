@@ -102,25 +102,28 @@ Ambiguity calls, simplest reading:
 - Per-repo cap is 12_000_000 source bytes or 800 kept source files. Crossing either cap is the typed `oversized` error. The map does not draw a partial oversized repo.
 - Fetch concurrency is 8.
 - IndexedDB budget is 50_000_000 bytes. Eviction drops least-recently-used snapshots until the store is under budget.
-- A pasted URL with a branch or tag still resolves the SHA (1 or 2 API calls). After that, a cache hit for that SHA makes 0 further network calls. Pasting the same URL again uses a ref-to-SHA record so the second open of that URL also makes 0 network calls.
+- A pasted branch or `HEAD` URL re-resolves the SHA on every open with 1 commits call. If that call fails offline or rate-limited, the loader uses the cached SHA and the UI says `may be stale`. A full 40-character SHA skips the commits call. A snapshot hit for that SHA fetches 0 files.
 - `layoutGraph(graph, collapsed)` returns a Promise because ELK is async. Tests await it.
 - Default view collapses every module group. Expand shows the modules in that group.
 - Group id is the first path segment of the module directory. Root modules use `.`.
 - `graphToScene` is the scene seam.
-- A 40-character hex ref is treated as a commit SHA. Resolve still calls the commits endpoint so a missing SHA is a 404.
-- `/tree/<ref>` takes the rest of the path as the ref, including slashes in branch names.
+- A 40-character hex ref is treated as a commit SHA. The loader skips the commits call and requests the tree for that SHA. A missing SHA then fails on the tree request.
+- `/tree/<ref>` takes the rest of the path as the ref, including slashes. `/tree/main/src` is the ref `main/src`. The path segment is decoded once before the commits URL encodes it.
+- Every GitHub and CDN fetch uses a 15 s AbortSignal. A hung request fails with typed `timeout`.
+- HTTP 409 on the commits or tree call is typed `empty`. HTTP 403 without `x-ratelimit-reset` is still typed `rateLimited`.
 - Zip proxy, visitor token, BYOK, and export stay out of C2.
 - Live mid-size timing is a manual measurement recorded in `docs/build-log.md`. CI never calls GitHub.
 
 ## Load path
 
 1. `parseRepoUrl` turns the paste into `{owner, repo, ref?}`.
-2. Cache lookup by ref, then by `owner/repo@sha`.
-3. On miss: `GET /repos/{owner}/{repo}/commits/{ref}` (or `commits?per_page=1` when ref is omitted), then `GET /repos/{owner}/{repo}/git/trees/{sha}?recursive=1`.
-4. Filter the tree with the shared collector. Apply size caps.
-5. Fetch kept files with concurrency 8 from jsDelivr. On jsDelivr failure, fetch that file from raw.githubusercontent.com.
-6. Parse in the worker in batches. Build the graph. Store tree, files, and graph.
-7. Layout with ELK. Draw the scene. Inspector links use the resolved SHA.
+2. For a branch or `HEAD` ref, re-resolve the SHA. For a 40-character SHA, use that SHA.
+3. Look up the snapshot by `owner/repo@sha`. On a hit, reuse files, trimmed list, and graph.
+4. On miss: `GET /repos/{owner}/{repo}/git/trees/{sha}?recursive=1` after the resolve call when one was needed.
+5. Filter the tree with the shared collector. Apply size caps. If the tree omits `size`, enforce the 1 MB cap on the fetched body.
+6. Fetch kept files with concurrency 8 from jsDelivr. On jsDelivr failure, fetch that file from raw.githubusercontent.com.
+7. Parse the full file list in one worker message. Build the graph. Store files, trimmed list, and graph. The snapshot `tree` field holds the kept files written with the graph.
+8. Layout with ELK. `updateScene` redraws Excalidraw. Inspector links use the resolved SHA.
 
 ## Scaling and failure modes
 

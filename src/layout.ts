@@ -58,7 +58,7 @@ export async function layoutGraph(graph: Graph, collapsed: Set<string> = new Set
   try {
     return await elkLayout(visible.nodes, visible.edges, collapsed);
   } catch {
-    return gridLayout(visible.nodes);
+    return { ...gridLayout(visible.nodes), fallback: true };
   }
 }
 

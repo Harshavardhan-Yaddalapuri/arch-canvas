@@ -13,6 +13,7 @@ export type CachedSnapshot = {
   tree: { path: string; size: number }[];
   files: Record<string, string>;
   graph: unknown;
+  trimmed?: { path: string; reason: string }[];
   bytes: number;
   accessedAt: number;
 };
@@ -26,6 +27,7 @@ export type RepoCache = {
   evict(): Promise<void>;
   clear(): Promise<void>;
   getRef(owner: string, repo: string, ref: string): Promise<string | undefined>;
+  drop(owner: string, repo: string, sha: string): Promise<void>;
 };
 
 export function snapshotKey(owner: string, repo: string, sha: string): string {
@@ -49,12 +51,21 @@ export function createRepoCache(idb: IDBFactory, opts?: { maxBytes?: number }): 
         (await db()).transaction(SNAPSHOTS, "readonly").objectStore(SNAPSHOTS).get(snapshotKey(owner, repo, sha)),
       );
       if (!row) return undefined;
+      if (!isSnapshot(row)) {
+        await this.drop(owner, repo, sha);
+        return undefined;
+      }
       row.accessedAt = Date.now();
       await req((await db()).transaction(SNAPSHOTS, "readwrite").objectStore(SNAPSHOTS).put(row));
       return stripKey(row);
     },
     async put(snapshot) {
-      const row: SnapshotRow = { ...snapshot, key: snapshotKey(snapshot.owner, snapshot.repo, snapshot.sha) };
+      const graphBytes = snapshot.graph ? JSON.stringify(snapshot.graph).length : 0;
+      const row: SnapshotRow = {
+        ...snapshot,
+        bytes: snapshot.bytes + graphBytes,
+        key: snapshotKey(snapshot.owner, snapshot.repo, snapshot.sha),
+      };
       const database = await db();
       const tx = database.transaction([SNAPSHOTS, REFS], "readwrite");
       tx.objectStore(SNAPSHOTS).put(row);
@@ -74,11 +85,29 @@ export function createRepoCache(idb: IDBFactory, opts?: { maxBytes?: number }): 
       let total = rows.reduce((sum, row) => sum + row.bytes, 0);
       if (total <= maxBytes) return;
       const ordered = [...rows].sort((a, b) => a.accessedAt - b.accessedAt || a.key.localeCompare(b.key));
-      const tx = database.transaction(SNAPSHOTS, "readwrite");
+      const refs = await req<RefRow[]>(database.transaction(REFS, "readonly").objectStore(REFS).getAll());
+      const tx = database.transaction([SNAPSHOTS, REFS], "readwrite");
+      const dropped = new Set<string>();
       for (const row of ordered) {
         if (total <= maxBytes) break;
         tx.objectStore(SNAPSHOTS).delete(row.key);
+        dropped.add(row.sha);
         total -= row.bytes;
+      }
+      for (const ref of refs) {
+        if (dropped.has(ref.sha)) tx.objectStore(REFS).delete(ref.key);
+      }
+      await txDone(tx);
+    },
+    async drop(owner, repo, sha) {
+      const database = await db();
+      const tx = database.transaction([SNAPSHOTS, REFS], "readwrite");
+      tx.objectStore(SNAPSHOTS).delete(snapshotKey(owner, repo, sha));
+      const refs = await req<RefRow[]>(tx.objectStore(REFS).getAll());
+      for (const ref of refs) {
+        if (ref.sha === sha && ref.key.startsWith(`${owner}/${repo}@`)) {
+          tx.objectStore(REFS).delete(ref.key);
+        }
       }
       await txDone(tx);
     },
@@ -107,9 +136,21 @@ function stripKey(row: SnapshotRow): CachedSnapshot {
     tree: row.tree,
     files: row.files,
     graph: row.graph,
+    trimmed: row.trimmed,
     bytes: row.bytes,
     accessedAt: row.accessedAt,
   };
+}
+
+function isSnapshot(row: SnapshotRow): boolean {
+  return (
+    typeof row.owner === "string" &&
+    typeof row.repo === "string" &&
+    typeof row.sha === "string" &&
+    row.files !== null &&
+    typeof row.files === "object" &&
+    typeof row.bytes === "number"
+  );
 }
 
 function openDb(idb: IDBFactory): Promise<IDBDatabase> {
