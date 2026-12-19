@@ -50,13 +50,14 @@ sequenceDiagram
   participant User
   participant Page
   participant Cache
-  User->>Page: paste the same URL
-  Page->>Cache: getRef then get owner/repo@sha
-  Cache-->>Page: files and graph
+  User->>Page: paste the same branch URL
+  Page->>Loader: re-resolve the branch SHA
+  Loader->>Cache: get owner/repo@sha
+  Cache-->>Page: files, trimmed list, and graph
   Page->>Page: layout and draw
 ```
 
-A cache hit makes 0 GitHub, jsDelivr, and raw.githubusercontent.com requests.
+A branch reopen makes 1 GitHub commits call. A SHA reopen makes 0 GitHub calls. A snapshot hit fetches 0 files.
 
 ## Expand group
 

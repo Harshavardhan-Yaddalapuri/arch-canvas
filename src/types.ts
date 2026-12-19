@@ -124,6 +124,7 @@ export type LayoutBox = {
 
 export type Layout = {
   nodes: Record<string, LayoutBox>;
+  fallback?: boolean;
 };
 
 export type BundledRepoId = "fastapi" | "hono" | "fastify" | "flask";

@@ -29,9 +29,20 @@ export type LoadedRepo = {
   trimmed: TrimmedFile[];
   fromCache: boolean;
   graph: unknown;
+  stale?: boolean;
+  cacheNotice?: string;
+  emptySource?: boolean;
 };
 
-export type LoaderErrorKind = "missing" | "rateLimited" | "truncated" | "oversized" | "network";
+export type LoaderErrorKind =
+  | "missing"
+  | "rateLimited"
+  | "truncated"
+  | "oversized"
+  | "network"
+  | "timeout"
+  | "empty"
+  | "aborted";
 
 export class LoaderError extends Error {
   readonly kind: LoaderErrorKind;
@@ -45,10 +56,14 @@ export class LoaderError extends Error {
   }
 }
 
+export const FETCH_TIMEOUT_MS = 15_000;
+
 export type LoaderDeps = {
   fetch: typeof fetch;
   cache: RepoCache;
   now: () => number;
+  signal?: AbortSignal;
+  timeoutMs?: number;
 };
 
 type TreeEntry = { path: string; type?: string; size?: number };
@@ -74,17 +89,32 @@ async function loadRepo(
   onProgress?: (progress: LoadProgress) => void,
 ): Promise<LoadedRepo> {
   const cacheRef = ref ?? "HEAD";
-  const cached = await readCache(deps, owner, repo, cacheRef);
-  if (cached) {
-    onProgress?.({ phase: "fetch", done: cached.files.length, total: cached.files.length });
-    return cached;
+  const shaInput = ref && isSha(ref) ? ref.toLowerCase() : null;
+  let stale = false;
+  let sha: string;
+  if (shaInput) {
+    sha = shaInput;
+  } else {
+    onProgress?.({ phase: "resolve", done: 0, total: 1 });
+    try {
+      sha = await resolveSha(deps, owner, repo, ref);
+    } catch (err) {
+      const cachedSha = await safeGetRef(deps, owner, repo, cacheRef);
+      if (
+        cachedSha &&
+        err instanceof LoaderError &&
+        (err.kind === "network" || err.kind === "timeout" || err.kind === "rateLimited")
+      ) {
+        sha = cachedSha;
+        stale = true;
+      } else {
+        throw err;
+      }
+    }
+    onProgress?.({ phase: "resolve", done: 1, total: 1 });
   }
 
-  onProgress?.({ phase: "resolve", done: 0, total: 1 });
-  const sha = await resolveSha(deps, owner, repo, ref);
-  onProgress?.({ phase: "resolve", done: 1, total: 1 });
-
-  const afterSha = await deps.cache.get(owner, repo, sha);
+  const afterSha = await safeGet(deps, owner, repo, sha);
   if (afterSha) {
     const files = filesFromCache(afterSha.files);
     onProgress?.({ phase: "fetch", done: files.length, total: files.length });
@@ -94,9 +124,11 @@ async function loadRepo(
       ref: cacheRef,
       sha,
       files,
-      trimmed: [],
+      trimmed: asTrimmed(afterSha.trimmed),
       fromCache: true,
       graph: afterSha.graph,
+      stale,
+      emptySource: files.length === 0,
     };
   }
 
@@ -115,7 +147,9 @@ async function loadRepo(
   onProgress?.({ phase: "fetch", done, total: selected.kept.length });
   await mapPool(selected.kept, FETCH_CONCURRENCY, async (entry) => {
     const source = await fetchFile(deps, owner, repo, sha, entry.path);
-    if (source.trim() === "") {
+    if (source.length > MAX_FILE_BYTES) {
+      trimmed.push({ path: entry.path, reason: "file-size" });
+    } else if (source.trim() === "") {
       trimmed.push({ path: entry.path, reason: "empty" });
     } else {
       files.push({ path: entry.path, source });
@@ -132,19 +166,25 @@ async function loadRepo(
     fileMap[file.path] = file.source;
     bytes += file.source.length;
   }
-  await deps.cache.put({
-    owner,
-    repo,
-    sha,
-    ref: cacheRef,
-    tree: tree
-      .filter((entry) => entry.type === "blob" || entry.size !== undefined)
-      .map((entry) => ({ path: entry.path, size: entry.size ?? 0 })),
-    files: fileMap,
-    graph: null,
-    bytes,
-    accessedAt: deps.now(),
-  });
+  let cacheNotice: string | undefined;
+  try {
+    await deps.cache.put({
+      owner,
+      repo,
+      sha,
+      ref: cacheRef,
+      tree: tree
+        .filter((entry) => entry.type === "blob" || entry.size !== undefined)
+        .map((entry) => ({ path: entry.path, size: entry.size ?? 0 })),
+      files: fileMap,
+      graph: null,
+      trimmed,
+      bytes,
+      accessedAt: deps.now(),
+    });
+  } catch {
+    cacheNotice = "cache write failed";
+  }
 
   return {
     owner,
@@ -155,48 +195,37 @@ async function loadRepo(
     trimmed,
     fromCache: false,
     graph: null,
+    stale,
+    cacheNotice,
+    emptySource: files.length === 0,
   };
 }
 
-async function readCache(
-  deps: LoaderDeps,
-  owner: string,
-  repo: string,
-  ref: string | undefined,
-): Promise<LoadedRepo | undefined> {
-  if (ref && isSha(ref)) {
-    const hit = await deps.cache.get(owner, repo, ref.toLowerCase());
-    if (hit) return cachedLoaded(hit, ref);
+async function safeGet(deps: LoaderDeps, owner: string, repo: string, sha: string) {
+  try {
+    return await deps.cache.get(owner, repo, sha);
+  } catch {
+    return undefined;
   }
-  if (!ref) return undefined;
-  const sha = await deps.cache.getRef(owner, repo, ref);
-  if (sha) {
-    const hit = await deps.cache.get(owner, repo, sha);
-    if (hit) return cachedLoaded(hit, ref);
-  }
-  return undefined;
 }
 
-function cachedLoaded(
-  hit: {
-    owner: string;
-    repo: string;
-    sha: string;
-    files: Record<string, string>;
-    graph: unknown;
-  },
-  ref: string,
-): LoadedRepo {
-  return {
-    owner: hit.owner,
-    repo: hit.repo,
-    ref,
-    sha: hit.sha,
-    files: filesFromCache(hit.files),
-    trimmed: [],
-    fromCache: true,
-    graph: hit.graph,
-  };
+async function safeGetRef(deps: LoaderDeps, owner: string, repo: string, ref: string) {
+  try {
+    return await deps.cache.getRef(owner, repo, ref);
+  } catch {
+    return undefined;
+  }
+}
+
+function asTrimmed(value: { path: string; reason: string }[] | undefined): TrimmedFile[] {
+  if (!value) return [];
+  const out: TrimmedFile[] = [];
+  for (const item of value) {
+    if (item.reason === "file-size" || item.reason === "filtered" || item.reason === "empty") {
+      out.push({ path: item.path, reason: item.reason });
+    }
+  }
+  return out;
 }
 
 function filesFromCache(files: Record<string, string>): { path: string; source: string }[] {
@@ -262,12 +291,16 @@ async function fetchTree(
 async function githubFetch(deps: LoaderDeps, url: string): Promise<Response> {
   let res: Response;
   try {
-    res = await deps.fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    res = await timedFetch(deps, url, { headers: { Accept: "application/vnd.github+json" } });
   } catch (err) {
+    if (err instanceof LoaderError) throw err;
     throw new LoaderError("network", err instanceof Error ? err.message : "network failure");
   }
   if (res.status === 404) {
     throw new LoaderError("missing", "repository is private or missing");
+  }
+  if (res.status === 409) {
+    throw new LoaderError("empty", "repository is empty");
   }
   if (res.status === 403 || res.status === 429) {
     const reset = res.headers.get("x-ratelimit-reset");
@@ -327,19 +360,49 @@ async function fetchFile(
   const encoded = path.split("/").map(encodeURIComponent).join("/");
   const cdn = `https://cdn.jsdelivr.net/gh/${owner}/${repo}@${sha}/${encoded}`;
   try {
-    const res = await deps.fetch(cdn);
+    const res = await timedFetch(deps, cdn);
     if (res.ok) return res.text();
-  } catch {
-    // fall through to raw
+  } catch (err) {
+    if (err instanceof LoaderError && (err.kind === "timeout" || err.kind === "aborted")) throw err;
   }
   const raw = `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${encoded}`;
   try {
-    const res = await deps.fetch(raw);
+    const res = await timedFetch(deps, raw);
     if (res.ok) return res.text();
     throw new LoaderError("network", `failed to fetch ${path}`);
   } catch (err) {
     if (err instanceof LoaderError) throw err;
     throw new LoaderError("network", err instanceof Error ? err.message : "network failure");
+  }
+}
+
+async function timedFetch(deps: LoaderDeps, url: string, init?: RequestInit): Promise<Response> {
+  if (deps.signal?.aborted) throw new LoaderError("aborted", "load aborted");
+  const timeoutMs = deps.timeoutMs ?? FETCH_TIMEOUT_MS;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const onAbort = () => controller.abort();
+  deps.signal?.addEventListener("abort", onAbort);
+  try {
+    return await Promise.race([
+      deps.fetch(url, { ...init, signal: controller.signal }),
+      new Promise<Response>((_, reject) => {
+        controller.signal.addEventListener("abort", () => {
+          if (deps.signal?.aborted) reject(new LoaderError("aborted", "load aborted"));
+          else reject(new LoaderError("timeout", `request timed out after ${timeoutMs} ms`));
+        });
+      }),
+    ]);
+  } catch (err) {
+    if (err instanceof LoaderError) throw err;
+    if (controller.signal.aborted) {
+      if (deps.signal?.aborted) throw new LoaderError("aborted", "load aborted");
+      throw new LoaderError("timeout", `request timed out after ${timeoutMs} ms`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    deps.signal?.removeEventListener("abort", onAbort);
   }
 }
 

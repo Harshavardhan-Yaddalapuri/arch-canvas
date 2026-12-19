@@ -84,7 +84,7 @@ test("paste a URL renders a map and inspector SHA", async ({ page }) => {
   expect(consoleErrors).toEqual([]);
 });
 
-test("second open of the same URL hits cache with 0 GitHub requests", async ({ page }) => {
+test("second open of the same branch URL re-resolves once and fetches no files", async ({ page }) => {
   await mockGithub(page, "happy");
   await page.goto("/");
   await expect(page.getByTestId("load-status")).toHaveText("ready");
@@ -97,7 +97,8 @@ test("second open of the same URL hits cache with 0 GitHub requests", async ({ p
   });
   await page.getByTestId("load-url").click();
   await expect(page.getByTestId("load-status")).toHaveText("ready", { timeout: 20000 });
-  expect(hits).toEqual([]);
+  expect(hits.filter((url) => url.includes("api.github.com"))).toHaveLength(1);
+  expect(hits.some((url) => url.includes("cdn.jsdelivr.net") || url.includes("raw.githubusercontent.com"))).toBe(false);
 });
 
 test("404 shows a missing repository message", async ({ page }) => {

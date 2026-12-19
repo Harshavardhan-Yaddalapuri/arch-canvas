@@ -15,11 +15,22 @@ export type SceneElement = {
   customData: { archId: string; archRole: "node" | "edge" | "group" };
 };
 
+const positionStore = new Map<string, { x: number; y: number; width: number; height: number }>();
+
+export function rememberPositions(elements: { customData?: { archId?: string }; x: number; y: number; width: number; height: number }[]): void {
+  for (const el of elements) {
+    const id = el.customData?.archId;
+    if (typeof id !== "string" || id === "") continue;
+    positionStore.set(id, { x: el.x, y: el.y, width: el.width, height: el.height });
+  }
+}
+
 export function graphToScene(
   graph: Graph,
   layout: Layout,
   previous?: SceneElement[],
 ): SceneElement[] {
+  if (previous) rememberPositions(previous);
   const prev = new Map<string, SceneElement>();
   for (const el of previous ?? []) {
     const id = el.customData?.archId;
@@ -30,7 +41,7 @@ export function graphToScene(
   for (const id of Object.keys(layout.nodes).sort()) {
     const box = layout.nodes[id];
     if (!box) continue;
-    const kept = prev.get(id);
+    const kept = prev.get(id) ?? (previous ? positionStore.get(id) : undefined);
     const isGroup = id.startsWith("group:") || id.startsWith("frame:");
     const node = graph.nodes.find((n) => n.id === id);
     if (!node && !isGroup) continue;

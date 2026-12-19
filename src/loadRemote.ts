@@ -31,17 +31,22 @@ export async function graphFromLoaded(
   const bytes = loaded.files.reduce((sum, file) => sum + file.source.length, 0);
   const files: Record<string, string> = {};
   for (const file of loaded.files) files[file.path] = file.source;
-  await cache.put({
-    owner: loaded.owner,
-    repo: loaded.repo,
-    sha: loaded.sha,
-    ref: loaded.ref,
-    tree: loaded.files.map((file) => ({ path: file.path, size: file.source.length })),
-    files,
-    graph,
-    bytes,
-    accessedAt: Date.now(),
-  });
+  try {
+    await cache.put({
+      owner: loaded.owner,
+      repo: loaded.repo,
+      sha: loaded.sha,
+      ref: loaded.ref,
+      tree: loaded.files.map((file) => ({ path: file.path, size: file.source.length })),
+      files,
+      graph,
+      trimmed: loaded.trimmed,
+      bytes,
+      accessedAt: Date.now(),
+    });
+  } catch {
+    loaded.cacheNotice = "cache write failed";
+  }
   return graph;
 }
 

@@ -35,7 +35,8 @@ function recordedFetch(opts: {
             headers: opts.reset ? { "x-ratelimit-reset": opts.reset, "x-ratelimit-remaining": "0" } : {},
           });
         }
-        return json(fixture("happy-commit.json"));
+        const commit = fixture("happy-commit.json");
+        return json(url.includes("per_page=") ? [commit] : commit);
       }
       if (url.includes("/git/trees/")) {
         const status = opts.treeStatus ?? 200;
@@ -128,6 +129,58 @@ describe("createLoader recorded responses", () => {
     const loaded = await loader.load("acme", "demo", "main");
     expect(loaded.files[0]?.source).toContain("export const n");
     expect(calls.some((c) => c.url.includes("raw.githubusercontent.com"))).toBe(true);
+  });
+
+  it("uses 2 GitHub calls for a default-branch load", async () => {
+    const calls: Call[] = [];
+    const loader = createLoader({
+      fetch: recordedFetch({ calls }),
+      cache: createRepoCache(new IDBFactory()),
+      now: () => 1,
+    });
+    await loader.load("acme", "demo");
+    const api = calls.filter((c) => c.url.startsWith("https://api.github.com/"));
+    expect(api).toHaveLength(2);
+    expect(api[0]?.url).toContain("/commits?per_page=1");
+  });
+
+  it("skips the commits call for a full SHA and uses 1 GitHub call", async () => {
+    const calls: Call[] = [];
+    const loader = createLoader({
+      fetch: recordedFetch({ calls }),
+      cache: createRepoCache(new IDBFactory()),
+      now: () => 1,
+    });
+    await loader.load("acme", "demo", sha);
+    const api = calls.filter((c) => c.url.startsWith("https://api.github.com/"));
+    expect(api).toHaveLength(1);
+    expect(api[0]?.url).toContain("/git/trees/");
+    expect(calls.some((c) => c.url.includes("/commits"))).toBe(false);
+  });
+
+  it("maps HTTP 429 to rateLimited", async () => {
+    const calls: Call[] = [];
+    const loader = createLoader({
+      fetch: recordedFetch({ calls, commitStatus: 429, reset: "1700000000" }),
+      cache: createRepoCache(new IDBFactory()),
+      now: () => 1,
+    });
+    await expect(loader.load("acme", "demo", "main")).rejects.toMatchObject({ kind: "rateLimited" });
+  });
+
+  it("rejects a repo over the source file cap", async () => {
+    const calls: Call[] = [];
+    const tree = Array.from({ length: 801 }, (_, i) => ({
+      path: `src/f${i}.js`,
+      type: "blob",
+      size: 10,
+    }));
+    const loader = createLoader({
+      fetch: recordedFetch({ calls, tree: { sha, truncated: false, tree } }),
+      cache: createRepoCache(new IDBFactory()),
+      now: () => 1,
+    });
+    await expect(loader.load("acme", "demo", "main")).rejects.toMatchObject({ kind: "oversized" });
   });
 
   it("skips an oversized file and records a notice", async () => {

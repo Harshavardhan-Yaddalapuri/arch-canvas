@@ -1,3 +1,21 @@
+# C2.1 build log
+
+## Reviewer test change
+
+`tests/unit/verify-c2-defects.test.ts` waited 250 ms for a hung GitHub request to reject. The loader timeout is 15 s, so that wait cannot observe the timeout. The wait is 16 s and the test timeout is 20 s. The assertion that the load rejects is unchanged.
+
+## Cold ~300-file timing
+
+One cold loader run of `Automattic/mongoose` on 2026-12-19:
+
+- SHA `d98b403645b17ac98efaf4d7f1ba39a60655a3c8`
+- kept files: 323
+- trimmed files: 0
+- cold total: 22.349 s
+- date: 2026-12-19
+
+The spec target is 15 s. This run missed it. A later vuejs/core profile showed 2 GitHub calls and one jsDelivr request per kept file, with 0 raw fallbacks. The limiter is those CDN fetches at concurrency 8. CI does not call GitHub.
+
 # C2 build log
 
 ## Skill install

@@ -95,8 +95,8 @@ Database `arch-canvas`, version 1.
 
 | store | key | value | why |
 |---|---|---|---|
-| `snapshots` | `owner/repo@sha` | tree, files, graph, bytes, accessedAt, ref | one immutable commit is the cache unit |
-| `refs` | `owner/repo@ref` | sha | a repeated paste of the same branch or `HEAD` can skip GitHub |
+| `snapshots` | `owner/repo@sha` | files, trimmed, graph, bytes, accessedAt, ref, and a `tree` list of kept files | one immutable commit is the cache unit |
+| `refs` | `owner/repo@ref` | sha | fallback SHA when a branch re-resolve fails offline or rate-limited |
 
 `snapshots` has no secondary index. Eviction scans all rows and drops the lowest `accessedAt`. The byte budget is 50000000.
 

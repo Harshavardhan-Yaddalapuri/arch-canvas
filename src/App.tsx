@@ -9,13 +9,19 @@ import { graphFromLoaded } from "./loadRemote.ts";
 import { createLoader, LoaderError, type LoadProgress } from "./loader.ts";
 import { parseRepoUrl } from "./parseRepoUrl.ts";
 import { rederiveBundledGraph } from "./rederive.ts";
-import { graphToScene, type SceneElement } from "./scene.ts";
+import { graphToScene, rememberPositions, type SceneElement } from "./scene.ts";
 import type { BundledRepoId, Graph, GraphEdge, GraphNode, Layout, Manifest, ManifestRepo } from "./types.ts";
 
 type LoadState =
   | { status: "idle" }
   | { status: "loading"; label: string }
-  | { status: "ready"; label: string; graph: Graph; trimmed: { path: string; reason: string }[] }
+  | {
+      status: "ready";
+      label: string;
+      graph: Graph;
+      trimmed: { path: string; reason: string }[];
+      notice?: string;
+    }
   | { status: "error"; message: string };
 
 type RederiveState =
@@ -46,6 +52,19 @@ export function App() {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [sceneEls, setSceneEls] = useState<SceneElement[]>([]);
   const previousScene = useRef<SceneElement[]>([]);
+  const loadGen = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const apiRef = useRef<{
+    updateScene: (scene: { elements: ReturnType<typeof convertToExcalidrawElements> }) => void;
+    getSceneElements: () => readonly {
+      customData?: Record<string, unknown>;
+      x: number;
+      y: number;
+      width: number;
+      height: number;
+    }[];
+  } | null>(null);
+  const lastReady = useRef<LoadState | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,6 +87,24 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (!apiRef.current || sceneEls.length === 0) return;
+    apiRef.current.updateScene({
+      elements: convertToExcalidrawElements(
+        sceneEls.map((el) => ({
+          type: el.type,
+          id: el.id,
+          x: el.x,
+          y: el.y,
+          width: el.width,
+          height: el.height,
+          label: el.label,
+          customData: el.customData,
+        })),
+      ),
+    });
+  }, [sceneEls]);
+
+  useEffect(() => {
     if (state.status !== "ready") {
       setLayout({ nodes: {} });
       setSceneEls([]);
@@ -79,9 +116,24 @@ export function App() {
       .then((next) => {
         if (cancelled) return;
         setLayout(next);
+        const live = apiRef.current?.getSceneElements() ?? [];
+        if (live.length > 0) {
+          rememberPositions(
+            live.map((el) => ({
+              customData: { archId: typeof el.customData?.archId === "string" ? el.customData.archId : undefined },
+              x: el.x,
+              y: el.y,
+              width: el.width,
+              height: el.height,
+            })),
+          );
+        }
         const scene = graphToScene(graph, next, previousScene.current);
         previousScene.current = scene;
         setSceneEls(scene);
+        if (next.fallback) {
+          setState((prev) => (prev.status === "ready" ? { ...prev, notice: "layout fallback" } : prev));
+        }
       });
     return () => {
       cancelled = true;
@@ -89,6 +141,8 @@ export function App() {
   }, [state, collapsed]);
 
   async function openRepo(id: BundledRepoId) {
+    abortRef.current?.abort();
+    const gen = ++loadGen.current;
     setSelected(null);
     setSelectedEdge(null);
     setRederive({ status: "idle" });
@@ -97,9 +151,13 @@ export function App() {
     setState({ status: "loading", label: id });
     try {
       const graph = await loadBundledGraph(id);
+      if (gen !== loadGen.current) return;
       setCollapsed(new Set(groupIds(graph)));
-      setState({ status: "ready", label: id, graph, trimmed: [] });
+      const ready: LoadState = { status: "ready", label: id, graph, trimmed: [] };
+      lastReady.current = ready;
+      setState(ready);
     } catch (err) {
+      if (gen !== loadGen.current) return;
       setState({ status: "error", message: err instanceof Error ? err.message : String(err) });
     }
   }
@@ -110,6 +168,10 @@ export function App() {
       setState({ status: "error", message: `invalid repository URL (${parsed.error})` });
       return;
     }
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const gen = ++loadGen.current;
     setSelected(null);
     setSelectedEdge(null);
     setRederive({ status: "idle" });
@@ -121,18 +183,46 @@ export function App() {
         fetch: globalThis.fetch.bind(globalThis),
         cache,
         now: () => Date.now(),
+        signal: controller.signal,
       });
-      const loaded = await loader.load(parsed.owner, parsed.repo, parsed.ref, setProgress);
-      const graph = await graphFromLoaded(loaded, cache, setProgress);
+      const loaded = await loader.load(parsed.owner, parsed.repo, parsed.ref, (next) => {
+        if (gen === loadGen.current) setProgress(next);
+      });
+      if (gen !== loadGen.current) return;
+      let graph: Graph;
+      try {
+        graph = await graphFromLoaded(loaded, cache, setProgress);
+      } catch (err) {
+        if (gen !== loadGen.current) return;
+        setProgress(null);
+        const kept = lastReady.current;
+        if (kept && kept.status === "ready") {
+          setState({ ...kept, notice: err instanceof Error ? err.message : "parser worker crashed" });
+        } else {
+          setState({ status: "error", message: err instanceof Error ? err.message : String(err) });
+        }
+        return;
+      }
+      if (gen !== loadGen.current) return;
+      const notices = [
+        loaded.stale ? "may be stale" : "",
+        loaded.cacheNotice ?? "",
+        loaded.emptySource ? "no supported source files" : "",
+      ].filter((item) => item !== "");
       setCollapsed(new Set(groupIds(graph)));
-      setState({
+      const ready: LoadState = {
         status: "ready",
         label: `${loaded.owner}/${loaded.repo}`,
         graph,
         trimmed: loaded.trimmed,
-      });
+        notice: notices.join(". ") || undefined,
+      };
+      lastReady.current = ready;
+      setState(ready);
       setProgress(null);
     } catch (err) {
+      if (gen !== loadGen.current) return;
+      if (err instanceof LoaderError && err.kind === "aborted") return;
       setProgress(null);
       setState({ status: "error", message: formatLoadError(err) });
     }
@@ -232,6 +322,7 @@ export function App() {
           Re-derive in browser
         </button>
         <span data-testid="load-status">{state.status}</span>
+        <span data-testid="load-notice">{state.status === "ready" ? (state.notice ?? "") : ""}</span>
         <span data-testid="node-count">
           {state.status === "ready" ? String(state.graph.nodes.length) : "0"}
         </span>
@@ -277,6 +368,9 @@ export function App() {
             <Excalidraw
               key={`${state.label}:${state.graph.meta.sha}`}
               initialData={{ elements: scene }}
+              excalidrawAPI={(api) => {
+                apiRef.current = api as NonNullable<typeof apiRef.current>;
+              }}
               zenModeEnabled
               onChange={(elements, appState) => {
                 previousScene.current = elements.map((el) => ({
@@ -474,6 +568,9 @@ function formatLoadError(err: unknown): string {
     if (err.kind === "truncated") return "GitHub truncated the file tree";
     if (err.kind === "oversized") return "repository exceeds the source size cap";
     if (err.kind === "network") return `network failure: ${err.message}`;
+    if (err.kind === "timeout") return "request timed out";
+    if (err.kind === "empty") return "repository is empty";
+    if (err.kind === "aborted") return "load aborted";
     const _exhaustive: never = err.kind;
     return _exhaustive;
   }

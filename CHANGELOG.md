@@ -1,5 +1,12 @@
 # Changelog
 
+## C2.1
+
+- Expand and collapse redraw the Excalidraw scene through `updateScene`.
+- A slower earlier paste cannot replace a newer map.
+- Cache hits keep the trimmed file list. Branch opens re-resolve the SHA. Hung fetches time out. Cache write failures still draw the map.
+- Manual node moves survive collapse and expand.
+
 ## C2
 
 - Paste a public GitHub URL to load a repo. The loader resolves the ref to a SHA, lists the tree, and fetches files by SHA.
