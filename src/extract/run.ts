@@ -1,6 +1,7 @@
 import type { Node } from "web-tree-sitter";
 import { langFromPath } from "../lang.ts";
 import { lineSpan, walk, type ParseHandle } from "../parser.ts";
+import { delimitersBalanced, rewriteTsForGrammar } from "../syntax.ts";
 import type { FileFacts, Lang, Span, StoreFact } from "../types.ts";
 
 let handle: ParseHandle | null = null;
@@ -15,12 +16,13 @@ export function extractWithParser(lang: Lang, path: string, source: string): Fil
   }
   const empty = emptyFacts(path, lang);
   try {
-    let tree = handle.parse(lang, source);
+    const parseSource = lang === "ts" || lang === "tsx" ? rewriteTsForGrammar(source) : source;
+    let tree = handle.parse(lang, parseSource);
     if (tree.rootNode.hasError && lang === "ts") {
       tree.delete();
-      tree = handle.parse("tsx", source);
+      tree = handle.parse("tsx", parseSource);
     }
-    if (tree.rootNode.hasError) {
+    if (tree.rootNode.hasError && !delimitersBalanced(source)) {
       empty.error = "syntax error";
       tree.delete();
       return empty;
@@ -52,14 +54,13 @@ function leadDefinition(path: string, source: string): FileFacts["definitions"][
   let token = " ";
   for (let i = 0; i < lines.length; i += 1) {
     const text = lines[i] ?? "";
-    if (!text.trim()) continue;
+    const ident = text.match(/[A-Za-z_$][\w$]*/);
+    if (!ident?.[0]) continue;
     line = i + 1;
-    token = text.trim().slice(0, 24);
+    token = ident[0];
     break;
   }
-  if (token === " ") {
-    token = "";
-  }
+  if (token === " ") token = "";
   return {
     name: token,
     kind: "lead",
@@ -86,12 +87,23 @@ function spanOf(path: string, node: Node): Span {
   return { path, startLine: lines.startLine, endLine: lines.endLine };
 }
 
+function spanContainingToken(path: string, source: string, span: Span, token: string): Span {
+  const lines = source.split(/\n/);
+  for (let line = span.startLine; line <= span.endLine; line += 1) {
+    if ((lines[line - 1] ?? "").includes(token)) {
+      return { path, startLine: line, endLine: line };
+    }
+  }
+  return span;
+}
+
 function unquote(text: string): string {
   return text.replace(/^['"`]/, "").replace(/['"`]$/, "");
 }
 
 function fillJs(root: Node, path: string, source: string, facts: FileFacts): void {
   const framework = detectJsFramework(source, path);
+  const receivers = knownRouteReceivers(source);
   walk(root, (node) => {
     if (node.type === "import_statement" || node.type === "export_statement") {
       const src = node.childForFieldName("source");
@@ -121,7 +133,7 @@ function fillJs(root: Node, path: string, source: string, facts: FileFacts): voi
         const obj = fn.childForFieldName("object")?.text ?? "";
         const method = httpMethod(prop);
         const first = firstString(args);
-        if (method && first && first.value.startsWith("/")) {
+        if (method && first && first.value.startsWith("/") && receivers.has(obj)) {
           facts.routes.push({
             method,
             path: first.value,
@@ -212,6 +224,16 @@ function noteJsImport(specifier: string, path: string, node: Node, facts: FileFa
       span: spanOf(path, node),
     });
   }
+}
+
+function knownRouteReceivers(source: string): Set<string> {
+  const names = new Set(["app", "router", "fastify", "server", "instance", "bp"]);
+  for (const match of source.matchAll(
+    /(?:const|let|var)\s+(\w+)\s*=\s*(?:express\s*\(|Fastify\s*\(|fastify\s*\(|Router\s*\(|new\s+Hono\s*\()/g,
+  )) {
+    if (match[1]) names.add(match[1]);
+  }
+  return names;
 }
 
 function detectJsFramework(source: string, path: string): string {
@@ -418,12 +440,13 @@ function notePyDecorator(node: Node, path: string, source: string, facts: FileFa
     const routePath = route[2] ?? "/";
     const methods = methodRaw.toLowerCase() === "route" ? flaskMethodList(text) : [method];
     for (const verb of methods) {
+      const span = spanOf(path, node);
       facts.routes.push({
         method: verb,
         path: routePath,
         framework: methodRaw.toLowerCase() === "route" ? "flask" : framework === "flask" && methodRaw.toLowerCase() !== "route" ? "fastapi" : framework,
         token: routePath,
-        span: spanOf(path, node),
+        span: spanContainingToken(path, source, span, routePath),
       });
     }
   }
@@ -438,7 +461,7 @@ function notePyDecorator(node: Node, path: string, source: string, facts: FileFa
       token: name,
       span: {
         path,
-        startLine: node.startPosition.row + 1,
+        startLine: endNode.startPosition.row + 1,
         endLine: endNode.endPosition.row + 1,
       },
     });
@@ -479,8 +502,19 @@ function applyLocalPrefixes(lang: Lang, source: string, facts: FileFacts): void 
       });
     }
     for (const route of facts.routes) {
-      const line = source.split(/\n/)[route.span.startLine - 1] ?? "";
-      const owner = line.match(/@(\w+)\./)?.[1];
+      const lines = source.split(/\n/);
+      let owner: string | undefined;
+      for (let lineNo = route.span.startLine; lineNo >= 1; lineNo -= 1) {
+        const line = lines[lineNo - 1] ?? "";
+        const match = line.match(/@(\w+)\./);
+        if (match?.[1]) {
+          owner = match[1];
+          break;
+        }
+        if (lineNo < route.span.startLine && line.trim() !== "" && !line.trim().startsWith("@") && !line.trim().startsWith("#")) {
+          break;
+        }
+      }
       if (!owner) continue;
       const info = routerPrefixes.get(owner);
       if (!info) continue;

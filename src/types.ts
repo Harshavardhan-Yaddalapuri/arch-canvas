@@ -86,6 +86,8 @@ export type GraphNode = {
   groupId?: string;
   files: string[];
   evidence: Evidence[];
+  prefixUnresolved?: boolean;
+  prefixEvidence?: Evidence[];
 };
 
 export type GraphEdge = {
@@ -149,6 +151,7 @@ export type LabelEdge = {
 export type RepoLabels = {
   repo: BundledRepoId;
   sha: string;
+  files: string[];
   modules: string[];
   edges: LabelEdge[];
 };

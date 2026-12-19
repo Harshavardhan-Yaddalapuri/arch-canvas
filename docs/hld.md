@@ -67,10 +67,10 @@ flowchart LR
   UI --> BA
   BA --> Y --> S --> C
   C --> I
+  UI --> W --> X --> G --> Y
   UI -. C2 .-> L
   L -.-> GH
   L -.-> CDN
-  L -.-> W --> X --> G --> Y
 ```
 
 C1 draws committed graph JSON for first paint. The page then offers **Re-derive in browser**, which starts the parser worker, loads only the grammars for languages in that repo, and rebuilds the graph from the bundled source. The rebuilt bytes must match `graph.json`.
@@ -96,7 +96,7 @@ Ambiguity calls, simplest reading:
 
 - Labels live at `labels/<repo>.json` as the C1 brief says, not `fixtures/labels/`.
 - Citation validity requires the token on the span start line, or inside a recorded multi-line span. A span longer than 30 lines fails unless the fact is a definition.
-- Metrics precision and recall score only edges whose endpoints sit inside the labeled scope. `(from, to, kind)` is the key. `pnpm metrics` re-extracts each bundled repo from committed source in shuffled file order and compares bytes with `graph.json`.
+- Metrics precision and recall score every labeled edge, including package edges. A predicted edge counts when its evidence path is in the declared `files` list. `(from, to, kind)` is the key. `pnpm metrics` re-extracts each bundled repo from committed source in shuffled file order and compares bytes with `graph.json`.
 - `pnpm bundle` may use the network. CI does not run it.
 - Go extraction is out of C1.
 - ELK, collapse/expand, loader, BYOK, and export are out of C1.
@@ -127,4 +127,4 @@ Ambiguity calls, simplest reading:
 
 ## Done predicate
 
-C1 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c1`. Precision and recall are reported. Citation validity below 100% or a graph determinism mismatch fails CI.
+C1.2 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c1.2`. Precision and recall are reported. Citation validity below 100% or a graph determinism mismatch fails CI.

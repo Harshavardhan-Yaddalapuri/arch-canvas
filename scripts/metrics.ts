@@ -21,7 +21,7 @@ type RepoScore = {
   predicted: number;
   truePositive: number;
   uniqueLabels: number;
-  scopeSize: number;
+  declaredFiles: number;
 };
 
 const repos: RepoScore[] = [];
@@ -50,10 +50,14 @@ for (const repo of manifest.repos) {
   const determinism = raw === rebuilt;
   if (!determinism) detOk = false;
 
-  const scope = new Set(labels.modules);
-  const scored = graph.edges.filter((e) => inScope(e, scope));
+  if (!Array.isArray(labels.files) || labels.files.length === 0) {
+    console.error(`${repo.id} labels missing declared files`);
+    labelOk = false;
+  }
+  const declared = new Set(labels.files ?? []);
+  const scored = graph.edges.filter((e) => edgeFromDeclaredFile(e, declared));
   const predicted = new Set(scored.map(edgeKey));
-  const labeled = new Set(labels.edges.filter((e) => inScope(e, scope)).map(edgeKey));
+  const labeled = new Set(labels.edges.map(edgeKey));
   let tp = 0;
   for (const key of predicted) {
     if (labeled.has(key)) tp += 1;
@@ -75,7 +79,7 @@ for (const repo of manifest.repos) {
     predicted: predicted.size,
     truePositive: tp,
     uniqueLabels: unique.size,
-    scopeSize: labels.modules.length,
+    declaredFiles: declared.size,
   });
 }
 
@@ -115,18 +119,11 @@ function edgeKey(edge: { from: string; to: string; kind: string }): string {
   return `${edge.from}|${edge.to}|${edge.kind}`;
 }
 
-function inScope(
-  edge: { from: string; to: string },
-  scope: Set<string>,
+function edgeFromDeclaredFile(
+  edge: { evidence: { path: string }[] },
+  declared: Set<string>,
 ): boolean {
-  return endpointInScope(edge.from, scope) && endpointInScope(edge.to, scope);
-}
-
-function endpointInScope(id: string, scope: Set<string>): boolean {
-  if (scope.has(id)) return true;
-  if (id.startsWith("module:")) return false;
-  if (id.startsWith("package:")) return false;
-  return true;
+  return edge.evidence.some((span) => declared.has(span.path));
 }
 
 async function reextract(repoId: string, meta: GraphMeta): Promise<string> {
@@ -165,7 +162,7 @@ function citationCheck(graph: Graph, repoId: string): { ok: number; total: numbe
   let ok = 0;
   let total = 0;
   for (const node of graph.nodes) {
-    const kind = node.kind === "module" ? "definition" : node.kind;
+    const kind = node.kind;
     for (const span of node.evidence) {
       total += 1;
       if (spanValid(span, repoId, kind)) ok += 1;

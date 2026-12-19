@@ -25,7 +25,7 @@ erDiagram
 
 ## Evidence
 
-Span plus `token: string`. Citation requires `token` on `startLine`, or inside a multi-line span the extractor recorded. Spans longer than 30 lines fail unless the fact is a definition.
+Span plus `token: string`. Citation requires `token` on `startLine` as a whole token. Spans longer than 30 lines fail for every fact kind, including modules.
 
 ## FileFacts
 
@@ -35,7 +35,7 @@ Span plus `token: string`. Citation requires `token` on `startLine`, or inside a
 | lang | `ts` \| `tsx` \| `js` \| `python` |
 | imports | `{ specifier, span, token }[]` |
 | definitions | `{ name, kind, span, token }[]` |
-| routes | `{ method, path, framework, span, token }[]` |
+| routes | `{ method, path, framework, span, token, prefixUnresolved?, prefixEvidence? }[]` |
 | stores | `{ name, kind, access, span, token }[]` |
 | externals | `{ host, client, span, token }[]` |
 | queues | `{ name, kind, role, span, token }[]` |
@@ -57,8 +57,11 @@ Span plus `token: string`. Citation requires `token` on `startLine`, or inside a
 | id | string |
 | kind | `module` \| `route` \| `store` \| `external` \| `queue` \| `package` |
 | label | string |
+| groupId | optional string |
 | files | string[] |
 | evidence | Evidence[] |
+| prefixUnresolved | optional boolean |
+| prefixEvidence | optional Evidence[] |
 
 ### Edge
 
@@ -89,7 +92,7 @@ Span plus `token: string`. Citation requires `token` on `startLine`, or inside a
 
 ## Labels
 
-`labels/<repo>.json` lists `{ repo, sha, modules, edges, negatives }` where each edge is `{ from, to, kind, note }`. `modules` is the labeled scope. See `labels/README.md`.
+`labels/<repo>.json` lists `{ repo, sha, files, modules, edges, negatives }` where each edge is `{ from, to, kind, note }`. `files` is the declared source set. See `labels/README.md`.
 
 ## Metrics
 

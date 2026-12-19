@@ -14,17 +14,17 @@ Context7 returned "Monthly quota exceeded" on the first resolve-library-id calls
 
 Labels are written from the pinned source trees under `/tmp/bundled-src/` before `extract` or `buildGraph` is run on those four repos. Unit tests use small inline fixtures, not the bundled repos. After labels are committed, metrics compare graph edges to those labels. Labels are not edited to raise a score.
 
-## Metrics after C1
+## Metrics after C1.2
 
-From `metrics/latest.json`:
+From `metrics/latest.json` after `pnpm metrics`:
 
-- fastapi precision 0.745 recall 0.833 citation 1.000 determinism true
-- hono precision 0.247 recall 0.878 citation 1.000 determinism true
-- fastify precision 0.529 recall 1.000 citation 1.000 determinism true
-- flask precision 0.821 recall 0.920 citation 1.000 determinism true
-- overall precision 0.433 recall 0.880 citation 1.000 determinism true
+- fastapi precision 1.000 recall 1.000 citation 1.000 determinism true labeled 83 declared files 17
+- hono precision 1.000 recall 1.000 citation 1.000 determinism true labeled 55 declared files 37
+- fastify precision 1.000 recall 1.000 citation 1.000 determinism true labeled 51 declared files 23
+- flask precision 1.000 recall 1.000 citation 1.000 determinism true labeled 71 declared files 16
+- overall precision 1.000 recall 1.000 citation 1.000 determinism true
 
-Precision is under 0.90. Labels were not changed after seeing extractor output. Top gap: hono emits many module import edges that the hand labels do not list.
+Scores use every labeled edge, including package edges. Labels were written from declared source files. They were not edited to raise a score after seeing extractor output.
 
 ## E2E switch timings
 

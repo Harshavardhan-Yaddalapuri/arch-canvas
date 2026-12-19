@@ -22,4 +22,15 @@ describe("citationSpanValid", () => {
       ),
     ).toBe(true);
   });
+
+  it("rejects a module span longer than 30 lines", () => {
+    const lines = Array.from({ length: 40 }, (_, i) => (i === 0 ? "import x" : "x"));
+    expect(
+      citationSpanValid(
+        { path: "mod.ts", startLine: 1, endLine: 40, token: "import" },
+        lines,
+        "module",
+      ),
+    ).toBe(false);
+  });
 });

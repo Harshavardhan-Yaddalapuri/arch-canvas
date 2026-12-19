@@ -10,9 +10,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /items/{id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /api/v1/items/{id}",
       "kind": "handles",
-      "to": "route:DELETE /items/{id}",
+      "to": "route:DELETE /api/v1/items/{id}",
       "weight": 1
     },
     {
@@ -25,9 +25,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /users/me",
+      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /api/v1/users/me",
       "kind": "handles",
-      "to": "route:DELETE /users/me",
+      "to": "route:DELETE /api/v1/users/me",
       "weight": 1
     },
     {
@@ -40,9 +40,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /users/{user_id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /api/v1/users/{user_id}",
       "kind": "handles",
-      "to": "route:DELETE /users/{user_id}",
+      "to": "route:DELETE /api/v1/users/{user_id}",
       "weight": 1
     },
     {
@@ -55,9 +55,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /items/",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /api/v1/items/",
       "kind": "handles",
-      "to": "route:GET /items/",
+      "to": "route:GET /api/v1/items/",
       "weight": 1
     },
     {
@@ -70,24 +70,24 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /items/{id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /api/v1/items/{id}",
       "kind": "handles",
-      "to": "route:GET /items/{id}",
+      "to": "route:GET /api/v1/items/{id}",
       "weight": 1
     },
     {
       "evidence": [
         {
-          "endLine": 36,
+          "endLine": 33,
           "path": "backend/app/api/routes/users.py",
-          "startLine": 32,
+          "startLine": 33,
           "token": "/"
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /users/",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /api/v1/users/",
       "kind": "handles",
-      "to": "route:GET /users/",
+      "to": "route:GET /api/v1/users/",
       "weight": 1
     },
     {
@@ -100,9 +100,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /users/me",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /api/v1/users/me",
       "kind": "handles",
-      "to": "route:GET /users/me",
+      "to": "route:GET /api/v1/users/me",
       "weight": 1
     },
     {
@@ -115,9 +115,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /users/{user_id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /api/v1/users/{user_id}",
       "kind": "handles",
-      "to": "route:GET /users/{user_id}",
+      "to": "route:GET /api/v1/users/{user_id}",
       "weight": 1
     },
     {
@@ -130,9 +130,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /utils/health-check/",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /api/v1/utils/health-check/",
       "kind": "handles",
-      "to": "route:GET /utils/health-check/",
+      "to": "route:GET /api/v1/utils/health-check/",
       "weight": 1
     },
     {
@@ -145,9 +145,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /users/me",
+      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /api/v1/users/me",
       "kind": "handles",
-      "to": "route:PATCH /users/me",
+      "to": "route:PATCH /api/v1/users/me",
       "weight": 1
     },
     {
@@ -160,24 +160,24 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /users/me/password",
+      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /api/v1/users/me/password",
       "kind": "handles",
-      "to": "route:PATCH /users/me/password",
+      "to": "route:PATCH /api/v1/users/me/password",
       "weight": 1
     },
     {
       "evidence": [
         {
-          "endLine": 186,
+          "endLine": 183,
           "path": "backend/app/api/routes/users.py",
-          "startLine": 182,
+          "startLine": 183,
           "token": "/{user_id}"
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /users/{user_id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /api/v1/users/{user_id}",
       "kind": "handles",
-      "to": "route:PATCH /users/{user_id}",
+      "to": "route:PATCH /api/v1/users/{user_id}",
       "weight": 1
     },
     {
@@ -190,9 +190,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /items/",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/items/",
       "kind": "handles",
-      "to": "route:POST /items/",
+      "to": "route:POST /api/v1/items/",
       "weight": 1
     },
     {
@@ -205,9 +205,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /login/access-token",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/login/access-token",
       "kind": "handles",
-      "to": "route:POST /login/access-token",
+      "to": "route:POST /api/v1/login/access-token",
       "weight": 1
     },
     {
@@ -220,24 +220,24 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /login/test-token",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/login/test-token",
       "kind": "handles",
-      "to": "route:POST /login/test-token",
+      "to": "route:POST /api/v1/login/test-token",
       "weight": 1
     },
     {
       "evidence": [
         {
-          "endLine": 104,
+          "endLine": 101,
           "path": "backend/app/api/routes/login.py",
-          "startLine": 100,
+          "startLine": 101,
           "token": "/password-recovery-html-content/{email}"
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /password-recovery-html-content/{email}",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/password-recovery-html-content/{email}",
       "kind": "handles",
-      "to": "route:POST /password-recovery-html-content/{email}",
+      "to": "route:POST /api/v1/password-recovery-html-content/{email}",
       "weight": 1
     },
     {
@@ -250,9 +250,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /password-recovery/{email}",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/password-recovery/{email}",
       "kind": "handles",
-      "to": "route:POST /password-recovery/{email}",
+      "to": "route:POST /api/v1/password-recovery/{email}",
       "weight": 1
     },
     {
@@ -265,9 +265,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /private/users/",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/private/users/",
       "kind": "handles",
-      "to": "route:POST /private/users/",
+      "to": "route:POST /api/v1/private/users/",
       "weight": 1
     },
     {
@@ -280,24 +280,24 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /reset-password/",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/reset-password/",
       "kind": "handles",
-      "to": "route:POST /reset-password/",
+      "to": "route:POST /api/v1/reset-password/",
       "weight": 1
     },
     {
       "evidence": [
         {
-          "endLine": 56,
+          "endLine": 55,
           "path": "backend/app/api/routes/users.py",
-          "startLine": 54,
+          "startLine": 55,
           "token": "/"
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /users/",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/users/",
       "kind": "handles",
-      "to": "route:POST /users/",
+      "to": "route:POST /api/v1/users/",
       "weight": 1
     },
     {
@@ -310,24 +310,24 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /users/signup",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/users/signup",
       "kind": "handles",
-      "to": "route:POST /users/signup",
+      "to": "route:POST /api/v1/users/signup",
       "weight": 1
     },
     {
       "evidence": [
         {
-          "endLine": 15,
+          "endLine": 12,
           "path": "backend/app/api/routes/utils.py",
-          "startLine": 11,
+          "startLine": 12,
           "token": "/test-email/"
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /utils/test-email/",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /api/v1/utils/test-email/",
       "kind": "handles",
-      "to": "route:POST /utils/test-email/",
+      "to": "route:POST /api/v1/utils/test-email/",
       "weight": 1
     },
     {
@@ -340,9 +340,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PUT /items/{id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:PUT /api/v1/items/{id}",
       "kind": "handles",
-      "to": "route:PUT /items/{id}",
+      "to": "route:PUT /api/v1/items/{id}",
       "weight": 1
     },
     {
@@ -457,16 +457,7 @@
           "path": "backend/app/main.py",
           "startLine": 4,
           "token": "fastapi"
-        }
-      ],
-      "from": "module:backend/app",
-      "id": "edge:imports:module:backend/app->package:fastapi",
-      "kind": "imports",
-      "to": "package:fastapi",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 5,
           "path": "backend/app/main.py",
@@ -475,10 +466,10 @@
         }
       ],
       "from": "module:backend/app",
-      "id": "edge:imports:module:backend/app->package:fastapi.routing",
+      "id": "edge:imports:module:backend/app->package:fastapi",
       "kind": "imports",
-      "to": "package:fastapi.routing",
-      "weight": 1
+      "to": "package:fastapi",
+      "weight": 2
     },
     {
       "evidence": [
@@ -502,16 +493,7 @@
           "path": "backend/app/utils.py",
           "startLine": 8,
           "token": "jwt"
-        }
-      ],
-      "from": "module:backend/app",
-      "id": "edge:imports:module:backend/app->package:jwt",
-      "kind": "imports",
-      "to": "package:jwt",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 10,
           "path": "backend/app/utils.py",
@@ -520,10 +502,10 @@
         }
       ],
       "from": "module:backend/app",
-      "id": "edge:imports:module:backend/app->package:jwt.exceptions",
+      "id": "edge:imports:module:backend/app->package:jwt",
       "kind": "imports",
-      "to": "package:jwt.exceptions",
-      "weight": 1
+      "to": "package:jwt",
+      "weight": 2
     },
     {
       "evidence": [
@@ -634,9 +616,9 @@
         }
       ],
       "from": "module:backend/app",
-      "id": "edge:imports:module:backend/app->package:starlette.middleware.cors",
+      "id": "edge:imports:module:backend/app->package:starlette",
       "kind": "imports",
-      "to": "package:starlette.middleware.cors",
+      "to": "package:starlette",
       "weight": 1
     },
     {
@@ -714,21 +696,6 @@
     {
       "evidence": [
         {
-          "endLine": 4,
-          "path": "backend/app/alembic/env.py",
-          "startLine": 4,
-          "token": "alembic"
-        }
-      ],
-      "from": "module:backend/app/alembic",
-      "id": "edge:imports:module:backend/app/alembic->package:alembic",
-      "kind": "imports",
-      "to": "package:alembic",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
           "endLine": 2,
           "path": "backend/app/alembic/env.py",
           "startLine": 2,
@@ -736,9 +703,9 @@
         }
       ],
       "from": "module:backend/app/alembic",
-      "id": "edge:imports:module:backend/app/alembic->package:logging.config",
+      "id": "edge:imports:module:backend/app/alembic->package:logging",
       "kind": "imports",
-      "to": "package:logging.config",
+      "to": "package:logging",
       "weight": 1
     },
     {
@@ -805,9 +772,9 @@
         }
       ],
       "from": "module:backend/app/alembic/versions",
-      "id": "edge:imports:module:backend/app/alembic/versions->package:alembic",
+      "id": "edge:imports:module:backend/app/alembic/versions->module:backend/app/alembic",
       "kind": "imports",
-      "to": "package:alembic",
+      "to": "module:backend/app/alembic",
       "weight": 5
     },
     {
@@ -829,6 +796,12 @@
           "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
           "startLine": 9,
           "token": "sqlalchemy"
+        },
+        {
+          "endLine": 11,
+          "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
+          "startLine": 11,
+          "token": "sqlalchemy.dialects"
         },
         {
           "endLine": 8,
@@ -847,22 +820,7 @@
       "id": "edge:imports:module:backend/app/alembic/versions->package:sqlalchemy",
       "kind": "imports",
       "to": "package:sqlalchemy",
-      "weight": 5
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 11,
-          "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-          "startLine": 11,
-          "token": "sqlalchemy.dialects"
-        }
-      ],
-      "from": "module:backend/app/alembic/versions",
-      "id": "edge:imports:module:backend/app/alembic/versions->package:sqlalchemy.dialects",
-      "kind": "imports",
-      "to": "package:sqlalchemy.dialects",
-      "weight": 1
+      "weight": 6
     },
     {
       "evidence": [
@@ -898,9 +856,9 @@
         }
       ],
       "from": "module:backend/app/alembic/versions",
-      "id": "edge:imports:module:backend/app/alembic/versions->package:sqlmodel.sql.sqltypes",
+      "id": "edge:imports:module:backend/app/alembic/versions->package:sqlmodel",
       "kind": "imports",
-      "to": "package:sqlmodel.sql.sqltypes",
+      "to": "package:sqlmodel",
       "weight": 5
     },
     {
@@ -976,9 +934,9 @@
         }
       ],
       "from": "module:backend/app/api",
-      "id": "edge:imports:module:backend/app/api->package:collections.abc",
+      "id": "edge:imports:module:backend/app/api->package:collections",
       "kind": "imports",
-      "to": "package:collections.abc",
+      "to": "package:collections",
       "weight": 1
     },
     {
@@ -988,6 +946,12 @@
           "path": "backend/app/api/deps.py",
           "startLine": 5,
           "token": "fastapi"
+        },
+        {
+          "endLine": 6,
+          "path": "backend/app/api/deps.py",
+          "startLine": 6,
+          "token": "fastapi.security"
         },
         {
           "endLine": 1,
@@ -1000,22 +964,7 @@
       "id": "edge:imports:module:backend/app/api->package:fastapi",
       "kind": "imports",
       "to": "package:fastapi",
-      "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 6,
-          "path": "backend/app/api/deps.py",
-          "startLine": 6,
-          "token": "fastapi.security"
-        }
-      ],
-      "from": "module:backend/app/api",
-      "id": "edge:imports:module:backend/app/api->package:fastapi.security",
-      "kind": "imports",
-      "to": "package:fastapi.security",
-      "weight": 1
+      "weight": 3
     },
     {
       "evidence": [
@@ -1024,16 +973,7 @@
           "path": "backend/app/api/deps.py",
           "startLine": 4,
           "token": "jwt"
-        }
-      ],
-      "from": "module:backend/app/api",
-      "id": "edge:imports:module:backend/app/api->package:jwt",
-      "kind": "imports",
-      "to": "package:jwt",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 7,
           "path": "backend/app/api/deps.py",
@@ -1042,10 +982,10 @@
         }
       ],
       "from": "module:backend/app/api",
-      "id": "edge:imports:module:backend/app/api->package:jwt.exceptions",
+      "id": "edge:imports:module:backend/app/api->package:jwt",
       "kind": "imports",
-      "to": "package:jwt.exceptions",
-      "weight": 1
+      "to": "package:jwt",
+      "weight": 2
     },
     {
       "evidence": [
@@ -1101,6 +1041,12 @@
           "token": "app.models"
         },
         {
+          "endLine": 8,
+          "path": "backend/app/api/routes/login.py",
+          "startLine": 8,
+          "token": "app"
+        },
+        {
           "endLine": 12,
           "path": "backend/app/api/routes/login.py",
           "startLine": 12,
@@ -1117,6 +1063,12 @@
           "path": "backend/app/api/routes/private.py",
           "startLine": 8,
           "token": "app.models"
+        },
+        {
+          "endLine": 7,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 7,
+          "token": "app"
         },
         {
           "endLine": 15,
@@ -1147,7 +1099,7 @@
       "id": "edge:imports:module:backend/app/api/routes->module:backend/app",
       "kind": "imports",
       "to": "module:backend/app",
-      "weight": 8
+      "weight": 10
     },
     {
       "evidence": [
@@ -1230,27 +1182,6 @@
     {
       "evidence": [
         {
-          "endLine": 8,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 8,
-          "token": "app"
-        },
-        {
-          "endLine": 7,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 7,
-          "token": "app"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:imports:module:backend/app/api/routes->package:app",
-      "kind": "imports",
-      "to": "package:app",
-      "weight": 2
-    },
-    {
-      "evidence": [
-        {
           "endLine": 1,
           "path": "backend/app/api/routes/login.py",
           "startLine": 1,
@@ -1278,6 +1209,18 @@
           "token": "fastapi"
         },
         {
+          "endLine": 5,
+          "path": "backend/app/api/routes/login.py",
+          "startLine": 5,
+          "token": "fastapi.responses"
+        },
+        {
+          "endLine": 6,
+          "path": "backend/app/api/routes/login.py",
+          "startLine": 6,
+          "token": "fastapi.security"
+        },
+        {
           "endLine": 3,
           "path": "backend/app/api/routes/private.py",
           "startLine": 3,
@@ -1300,37 +1243,7 @@
       "id": "edge:imports:module:backend/app/api/routes->package:fastapi",
       "kind": "imports",
       "to": "package:fastapi",
-      "weight": 5
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 5,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 5,
-          "token": "fastapi.responses"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:imports:module:backend/app/api/routes->package:fastapi.responses",
-      "kind": "imports",
-      "to": "package:fastapi.responses",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 6,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 6,
-          "token": "fastapi.security"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:imports:module:backend/app/api/routes->package:fastapi.security",
-      "kind": "imports",
-      "to": "package:fastapi.security",
-      "weight": 1
+      "weight": 7
     },
     {
       "evidence": [
@@ -1339,16 +1252,7 @@
           "path": "backend/app/api/routes/private.py",
           "startLine": 4,
           "token": "pydantic"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:imports:module:backend/app/api/routes->package:pydantic",
-      "kind": "imports",
-      "to": "package:pydantic",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 2,
           "path": "backend/app/api/routes/utils.py",
@@ -1357,10 +1261,10 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:imports:module:backend/app/api/routes->package:pydantic.networks",
+      "id": "edge:imports:module:backend/app/api/routes->package:pydantic",
       "kind": "imports",
-      "to": "package:pydantic.networks",
-      "weight": 1
+      "to": "package:pydantic",
+      "weight": 2
     },
     {
       "evidence": [
@@ -1440,6 +1344,12 @@
     {
       "evidence": [
         {
+          "endLine": 3,
+          "path": "backend/app/core/db.py",
+          "startLine": 3,
+          "token": "app"
+        },
+        {
           "endLine": 5,
           "path": "backend/app/core/db.py",
           "startLine": 5,
@@ -1450,22 +1360,7 @@
       "id": "edge:imports:module:backend/app/core->module:backend/app",
       "kind": "imports",
       "to": "module:backend/app",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 3,
-          "path": "backend/app/core/db.py",
-          "startLine": 3,
-          "token": "app"
-        }
-      ],
-      "from": "module:backend/app/core",
-      "id": "edge:imports:module:backend/app/core->package:app",
-      "kind": "imports",
-      "to": "package:app",
-      "weight": 1
+      "weight": 2
     },
     {
       "evidence": [
@@ -1504,31 +1399,13 @@
           "path": "backend/app/core/security.py",
           "startLine": 5,
           "token": "pwdlib"
-        }
-      ],
-      "from": "module:backend/app/core",
-      "id": "edge:imports:module:backend/app/core->package:pwdlib",
-      "kind": "imports",
-      "to": "package:pwdlib",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 6,
           "path": "backend/app/core/security.py",
           "startLine": 6,
           "token": "pwdlib.hashers.argon2"
-        }
-      ],
-      "from": "module:backend/app/core",
-      "id": "edge:imports:module:backend/app/core->package:pwdlib.hashers.argon2",
-      "kind": "imports",
-      "to": "package:pwdlib.hashers.argon2",
-      "weight": 1
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 7,
           "path": "backend/app/core/security.py",
@@ -1537,10 +1414,10 @@
         }
       ],
       "from": "module:backend/app/core",
-      "id": "edge:imports:module:backend/app/core->package:pwdlib.hashers.bcrypt",
+      "id": "edge:imports:module:backend/app/core->package:pwdlib",
       "kind": "imports",
-      "to": "package:pwdlib.hashers.bcrypt",
-      "weight": 1
+      "to": "package:pwdlib",
+      "weight": 3
     },
     {
       "evidence": [
@@ -5369,174 +5246,6 @@
       "kind": "imports",
       "to": "package:typing",
       "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 93,
-          "path": "backend/app/models.py",
-          "startLine": 87,
-          "token": "Item"
-        }
-      ],
-      "from": "module:backend/app",
-      "id": "edge:writes:module:backend/app->store:Item",
-      "kind": "writes",
-      "to": "store:Item",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 55,
-          "path": "backend/app/models.py",
-          "startLine": 51,
-          "token": "User"
-        }
-      ],
-      "from": "module:backend/app",
-      "id": "edge:writes:module:backend/app->store:User",
-      "kind": "writes",
-      "to": "store:User",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 4,
-          "path": "backend/app/crud.py",
-          "startLine": 4,
-          "token": "sqlmodel"
-        },
-        {
-          "endLine": 3,
-          "path": "backend/app/initial_data.py",
-          "startLine": 3,
-          "token": "sqlmodel"
-        },
-        {
-          "endLine": 5,
-          "path": "backend/app/models.py",
-          "startLine": 5,
-          "token": "sqlmodel"
-        }
-      ],
-      "from": "module:backend/app",
-      "id": "edge:writes:module:backend/app->store:sqlalchemy",
-      "kind": "writes",
-      "to": "store:sqlalchemy",
-      "weight": 3
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 5,
-          "path": "backend/app/alembic/env.py",
-          "startLine": 5,
-          "token": "sqlalchemy"
-        }
-      ],
-      "from": "module:backend/app/alembic",
-      "id": "edge:writes:module:backend/app/alembic->store:sqlalchemy",
-      "kind": "writes",
-      "to": "store:sqlalchemy",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 9,
-          "path": "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
-          "startLine": 9,
-          "token": "sqlalchemy"
-        },
-        {
-          "endLine": 9,
-          "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
-          "startLine": 9,
-          "token": "sqlalchemy"
-        },
-        {
-          "endLine": 9,
-          "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-          "startLine": 9,
-          "token": "sqlalchemy"
-        },
-        {
-          "endLine": 11,
-          "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-          "startLine": 11,
-          "token": "sqlalchemy.dialects"
-        },
-        {
-          "endLine": 8,
-          "path": "backend/app/alembic/versions/e2412789c190_initialize_models.py",
-          "startLine": 8,
-          "token": "sqlalchemy"
-        },
-        {
-          "endLine": 9,
-          "path": "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py",
-          "startLine": 9,
-          "token": "sqlalchemy"
-        }
-      ],
-      "from": "module:backend/app/alembic/versions",
-      "id": "edge:writes:module:backend/app/alembic/versions->store:sqlalchemy",
-      "kind": "writes",
-      "to": "store:sqlalchemy",
-      "weight": 6
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 9,
-          "path": "backend/app/api/deps.py",
-          "startLine": 9,
-          "token": "sqlmodel"
-        }
-      ],
-      "from": "module:backend/app/api",
-      "id": "edge:writes:module:backend/app/api->store:sqlalchemy",
-      "kind": "writes",
-      "to": "store:sqlalchemy",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 5,
-          "path": "backend/app/api/routes/items.py",
-          "startLine": 5,
-          "token": "sqlmodel"
-        },
-        {
-          "endLine": 5,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 5,
-          "token": "sqlmodel"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:writes:module:backend/app/api/routes->store:sqlalchemy",
-      "kind": "writes",
-      "to": "store:sqlalchemy",
-      "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 1,
-          "path": "backend/app/core/db.py",
-          "startLine": 1,
-          "token": "sqlmodel"
-        }
-      ],
-      "from": "module:backend/app/core",
-      "id": "edge:writes:module:backend/app/core->store:sqlalchemy",
-      "kind": "writes",
-      "to": "store:sqlalchemy",
-      "weight": 1
     }
   ],
   "errors": [],
@@ -5554,31 +5263,31 @@
           "endLine": 1,
           "path": "backend/app/crud.py",
           "startLine": 1,
-          "token": "import uuid"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "backend/app/initial_data.py",
           "startLine": 1,
-          "token": "import logging"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "backend/app/main.py",
           "startLine": 1,
-          "token": "from pathlib import Path"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "backend/app/models.py",
           "startLine": 1,
-          "token": "import uuid"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "backend/app/utils.py",
           "startLine": 1,
-          "token": "import logging"
+          "token": "import"
         }
       ],
       "files": [
@@ -5598,7 +5307,7 @@
           "endLine": 1,
           "path": "backend/app/alembic/env.py",
           "startLine": 1,
-          "token": "import os"
+          "token": "import"
         }
       ],
       "files": [
@@ -5614,31 +5323,31 @@
           "endLine": 1,
           "path": "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
           "startLine": 1,
-          "token": "\"\"\"Add cascade delete re"
+          "token": "Add"
         },
         {
           "endLine": 1,
           "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
           "startLine": 1,
-          "token": "\"\"\"Add max length for st"
+          "token": "Add"
         },
         {
           "endLine": 1,
           "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
           "startLine": 1,
-          "token": "\"\"\"Edit replace id integ"
+          "token": "Edit"
         },
         {
           "endLine": 1,
           "path": "backend/app/alembic/versions/e2412789c190_initialize_models.py",
           "startLine": 1,
-          "token": "\"\"\"Initialize models"
+          "token": "Initialize"
         },
         {
           "endLine": 1,
           "path": "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py",
           "startLine": 1,
-          "token": "\"\"\"Add created_at to Use"
+          "token": "Add"
         }
       ],
       "files": [
@@ -5658,13 +5367,13 @@
           "endLine": 1,
           "path": "backend/app/api/deps.py",
           "startLine": 1,
-          "token": "from collections.abc imp"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "backend/app/api/main.py",
           "startLine": 1,
-          "token": "from fastapi import APIR"
+          "token": "from"
         }
       ],
       "files": [
@@ -5681,31 +5390,31 @@
           "endLine": 1,
           "path": "backend/app/api/routes/items.py",
           "startLine": 1,
-          "token": "import uuid"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "backend/app/api/routes/login.py",
           "startLine": 1,
-          "token": "from datetime import tim"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "backend/app/api/routes/private.py",
           "startLine": 1,
-          "token": "from typing import Any"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "backend/app/api/routes/users.py",
           "startLine": 1,
-          "token": "import uuid"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "backend/app/api/routes/utils.py",
           "startLine": 1,
-          "token": "from fastapi import APIR"
+          "token": "from"
         }
       ],
       "files": [
@@ -5725,19 +5434,19 @@
           "endLine": 1,
           "path": "backend/app/core/config.py",
           "startLine": 1,
-          "token": "import warnings"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "backend/app/core/db.py",
           "startLine": 1,
-          "token": "from sqlmodel import Ses"
+          "token": "from"
         },
         {
           "endLine": 1,
           "path": "backend/app/core/security.py",
           "startLine": 1,
-          "token": "from datetime import UTC"
+          "token": "from"
         }
       ],
       "files": [
@@ -5755,19 +5464,19 @@
           "endLine": 1,
           "path": "frontend/openapi-ts.config.ts",
           "startLine": 1,
-          "token": "import { defineConfig } "
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/playwright.config.ts",
           "startLine": 1,
-          "token": "import { defineConfig, d"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/vite.config.ts",
           "startLine": 1,
-          "token": "import path from \"node:p"
+          "token": "import"
         }
       ],
       "files": [
@@ -5785,25 +5494,25 @@
           "endLine": 1,
           "path": "frontend/src/main.tsx",
           "startLine": 1,
-          "token": "import {"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routeTree.gen.ts",
           "startLine": 1,
-          "token": "/* eslint-disable */"
+          "token": "eslint"
         },
         {
           "endLine": 1,
           "path": "frontend/src/utils.ts",
           "startLine": 1,
-          "token": "import { AxiosError } fr"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/vite-env.d.ts",
           "startLine": 1,
-          "token": "/// <reference types=\"vi"
+          "token": "reference"
         }
       ],
       "files": [
@@ -5822,25 +5531,25 @@
           "endLine": 1,
           "path": "frontend/src/client/client.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/index.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/sdk.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/types.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         }
       ],
       "files": [
@@ -5859,25 +5568,25 @@
           "endLine": 1,
           "path": "frontend/src/client/client/client.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/client/index.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/client/types.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/client/utils.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         }
       ],
       "files": [
@@ -5896,49 +5605,49 @@
           "endLine": 1,
           "path": "frontend/src/client/core/auth.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/core/bodySerializer.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/core/params.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/core/pathSerializer.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/core/queryKeySerializer.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/core/serverSentEvents.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/core/types.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         },
         {
           "endLine": 1,
           "path": "frontend/src/client/core/utils.gen.ts",
           "startLine": 1,
-          "token": "// This file is auto-gen"
+          "token": "This"
         }
       ],
       "files": [
@@ -5961,7 +5670,7 @@
           "endLine": 1,
           "path": "frontend/src/components/theme-provider.tsx",
           "startLine": 1,
-          "token": "import {"
+          "token": "import"
         }
       ],
       "files": [
@@ -5977,31 +5686,31 @@
           "endLine": 1,
           "path": "frontend/src/components/Admin/AddUser.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Admin/DeleteUser.tsx",
           "startLine": 1,
-          "token": "import { useMutation, us"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Admin/EditUser.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Admin/UserActionsMenu.tsx",
           "startLine": 1,
-          "token": "import { EllipsisVertica"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Admin/columns.tsx",
           "startLine": 1,
-          "token": "import type { ColumnDef "
+          "token": "import"
         }
       ],
       "files": [
@@ -6021,43 +5730,43 @@
           "endLine": 1,
           "path": "frontend/src/components/Common/Appearance.tsx",
           "startLine": 1,
-          "token": "import { Monitor, Moon, "
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Common/AuthLayout.tsx",
           "startLine": 1,
-          "token": "import { Appearance } fr"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Common/DataTable.tsx",
           "startLine": 1,
-          "token": "import {"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Common/ErrorComponent.tsx",
           "startLine": 1,
-          "token": "import { Link } from \"@t"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Common/Footer.tsx",
           "startLine": 1,
-          "token": "import { FaGithub, FaLin"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Common/Logo.tsx",
           "startLine": 1,
-          "token": "import { Link } from \"@t"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Common/NotFound.tsx",
           "startLine": 1,
-          "token": "import { Link } from \"@t"
+          "token": "import"
         }
       ],
       "files": [
@@ -6079,31 +5788,31 @@
           "endLine": 1,
           "path": "frontend/src/components/Items/AddItem.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Items/DeleteItem.tsx",
           "startLine": 1,
-          "token": "import { useMutation, us"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Items/EditItem.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Items/ItemActionsMenu.tsx",
           "startLine": 1,
-          "token": "import { EllipsisVertica"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Items/columns.tsx",
           "startLine": 1,
-          "token": "import type { ColumnDef "
+          "token": "import"
         }
       ],
       "files": [
@@ -6123,13 +5832,13 @@
           "endLine": 1,
           "path": "frontend/src/components/Pending/PendingItems.tsx",
           "startLine": 1,
-          "token": "import { Skeleton } from"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Pending/PendingUsers.tsx",
           "startLine": 1,
-          "token": "import { Skeleton } from"
+          "token": "import"
         }
       ],
       "files": [
@@ -6146,19 +5855,19 @@
           "endLine": 1,
           "path": "frontend/src/components/Sidebar/AppSidebar.tsx",
           "startLine": 1,
-          "token": "import { Briefcase, Home"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Sidebar/Main.tsx",
           "startLine": 1,
-          "token": "import { Link as RouterL"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/Sidebar/User.tsx",
           "startLine": 1,
-          "token": "import { Link as RouterL"
+          "token": "import"
         }
       ],
       "files": [
@@ -6176,25 +5885,25 @@
           "endLine": 1,
           "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/UserSettings/DeleteAccount.tsx",
           "startLine": 1,
-          "token": "import DeleteConfirmatio"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
           "startLine": 1,
-          "token": "import { useMutation, us"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/UserSettings/UserInformation.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         }
       ],
       "files": [
@@ -6213,145 +5922,145 @@
           "endLine": 1,
           "path": "frontend/src/components/ui/alert.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/avatar.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/badge.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/button-group.tsx",
           "startLine": 1,
-          "token": "import { Slot } from \"@r"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/button.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/card.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/checkbox.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/dialog.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/dropdown-menu.tsx",
           "startLine": 1,
-          "token": "\"use client\""
+          "token": "use"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/form.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/input.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/label.tsx",
           "startLine": 1,
-          "token": "\"use client\""
+          "token": "use"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/loading-button.tsx",
           "startLine": 1,
-          "token": "import { Slot, Slottable"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/pagination.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/password-input.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/select.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/separator.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/sheet.tsx",
           "startLine": 1,
-          "token": "\"use client\""
+          "token": "use"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/sidebar.tsx",
           "startLine": 1,
-          "token": "import { Slot } from \"@r"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/skeleton.tsx",
           "startLine": 1,
-          "token": "import { cn } from \"@/li"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/sonner.tsx",
           "startLine": 1,
-          "token": "\"use client\""
+          "token": "use"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/table.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/tabs.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/components/ui/tooltip.tsx",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         }
       ],
       "files": [
@@ -6390,25 +6099,25 @@
           "endLine": 1,
           "path": "frontend/src/hooks/useAuth.ts",
           "startLine": 1,
-          "token": "import { useMutation, us"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/hooks/useCopyToClipboard.ts",
           "startLine": 1,
-          "token": "// source: https://useho"
+          "token": "source"
         },
         {
           "endLine": 1,
           "path": "frontend/src/hooks/useCustomToast.ts",
           "startLine": 1,
-          "token": "import { toast } from \"s"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/hooks/useMobile.ts",
           "startLine": 1,
-          "token": "import * as React from \""
+          "token": "import"
         }
       ],
       "files": [
@@ -6427,7 +6136,7 @@
           "endLine": 1,
           "path": "frontend/src/lib/utils.ts",
           "startLine": 1,
-          "token": "import { type ClassValue"
+          "token": "import"
         }
       ],
       "files": [
@@ -6443,37 +6152,37 @@
           "endLine": 1,
           "path": "frontend/src/routes/__root.tsx",
           "startLine": 1,
-          "token": "import { ReactQueryDevto"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/_layout.tsx",
           "startLine": 1,
-          "token": "import { createFileRoute"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/login.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/recover-password.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/reset-password.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/signup.tsx",
           "startLine": 1,
-          "token": "import { zodResolver } f"
+          "token": "import"
         }
       ],
       "files": [
@@ -6494,25 +6203,25 @@
           "endLine": 1,
           "path": "frontend/src/routes/_layout/admin.tsx",
           "startLine": 1,
-          "token": "import { useSuspenseQuer"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/_layout/index.tsx",
           "startLine": 1,
-          "token": "import { createFileRoute"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/_layout/items.tsx",
           "startLine": 1,
-          "token": "import { useSuspenseQuer"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "frontend/src/routes/_layout/settings.tsx",
           "startLine": 1,
-          "token": "import { createFileRoute"
+          "token": "import"
         }
       ],
       "files": [
@@ -6531,7 +6240,7 @@
           "endLine": 1,
           "path": "hooks/post_gen_project.py",
           "startLine": 1,
-          "token": "from pathlib import Path"
+          "token": "from"
         }
       ],
       "files": [
@@ -6547,19 +6256,19 @@
           "endLine": 1,
           "path": "packages/react-email/emails/new_account.tsx",
           "startLine": 1,
-          "token": "import { Text } from \"@r"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "packages/react-email/emails/reset_password.tsx",
           "startLine": 1,
-          "token": "import { Text } from \"@r"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "packages/react-email/emails/test_email.tsx",
           "startLine": 1,
-          "token": "import { Text } from \"@r"
+          "token": "import"
         }
       ],
       "files": [
@@ -6577,31 +6286,31 @@
           "endLine": 1,
           "path": "packages/react-email/ui/Button.tsx",
           "startLine": 1,
-          "token": "import { Button } from \""
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "packages/react-email/ui/Callout.tsx",
           "startLine": 1,
-          "token": "import { Section, Text }"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "packages/react-email/ui/Heading.tsx",
           "startLine": 1,
-          "token": "import { Heading as Base"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "packages/react-email/ui/Layout.tsx",
           "startLine": 1,
-          "token": "import {"
+          "token": "import"
         },
         {
           "endLine": 1,
           "path": "packages/react-email/ui/Link.tsx",
           "startLine": 1,
-          "token": "import { Link as EmailLi"
+          "token": "import"
         }
       ],
       "files": [
@@ -6621,13 +6330,13 @@
           "endLine": 1,
           "path": "scripts/add_latest_release_date.py",
           "startLine": 1,
-          "token": "\"\"\"Check release-notes.m"
+          "token": "Check"
         },
         {
           "endLine": 1,
           "path": "scripts/prepare_release.py",
           "startLine": 1,
-          "token": "\"\"\"Prepare a release by "
+          "token": "Prepare"
         }
       ],
       "files": [
@@ -7378,87 +7087,6 @@
     {
       "evidence": [
         {
-          "endLine": 4,
-          "path": "backend/app/alembic/env.py",
-          "startLine": 4,
-          "token": "alembic"
-        },
-        {
-          "endLine": 8,
-          "path": "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
-          "startLine": 8,
-          "token": "alembic"
-        },
-        {
-          "endLine": 8,
-          "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
-          "startLine": 8,
-          "token": "alembic"
-        },
-        {
-          "endLine": 8,
-          "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-          "startLine": 8,
-          "token": "alembic"
-        },
-        {
-          "endLine": 10,
-          "path": "backend/app/alembic/versions/e2412789c190_initialize_models.py",
-          "startLine": 10,
-          "token": "alembic"
-        },
-        {
-          "endLine": 8,
-          "path": "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py",
-          "startLine": 8,
-          "token": "alembic"
-        }
-      ],
-      "files": [
-        "backend/app/alembic/env.py",
-        "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
-        "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
-        "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-        "backend/app/alembic/versions/e2412789c190_initialize_models.py",
-        "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py"
-      ],
-      "id": "package:alembic",
-      "kind": "package",
-      "label": "alembic"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 8,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 8,
-          "token": "app"
-        },
-        {
-          "endLine": 7,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 7,
-          "token": "app"
-        },
-        {
-          "endLine": 3,
-          "path": "backend/app/core/db.py",
-          "startLine": 3,
-          "token": "app"
-        }
-      ],
-      "files": [
-        "backend/app/api/routes/login.py",
-        "backend/app/api/routes/users.py",
-        "backend/app/core/db.py"
-      ],
-      "id": "package:app",
-      "kind": "package",
-      "label": "app"
-    },
-    {
-      "evidence": [
-        {
           "endLine": 3,
           "path": "frontend/src/client/client/client.gen.ts",
           "startLine": 3,
@@ -7578,9 +7206,9 @@
       "files": [
         "backend/app/api/deps.py"
       ],
-      "id": "package:collections.abc",
+      "id": "package:collections",
       "kind": "package",
-      "label": "collections.abc"
+      "label": "collections"
     },
     {
       "evidence": [
@@ -7690,6 +7318,12 @@
           "token": "fastapi"
         },
         {
+          "endLine": 6,
+          "path": "backend/app/api/deps.py",
+          "startLine": 6,
+          "token": "fastapi.security"
+        },
+        {
           "endLine": 1,
           "path": "backend/app/api/main.py",
           "startLine": 1,
@@ -7706,6 +7340,18 @@
           "path": "backend/app/api/routes/login.py",
           "startLine": 4,
           "token": "fastapi"
+        },
+        {
+          "endLine": 5,
+          "path": "backend/app/api/routes/login.py",
+          "startLine": 5,
+          "token": "fastapi.responses"
+        },
+        {
+          "endLine": 6,
+          "path": "backend/app/api/routes/login.py",
+          "startLine": 6,
+          "token": "fastapi.security"
         },
         {
           "endLine": 3,
@@ -7730,6 +7376,12 @@
           "path": "backend/app/main.py",
           "startLine": 4,
           "token": "fastapi"
+        },
+        {
+          "endLine": 5,
+          "path": "backend/app/main.py",
+          "startLine": 5,
+          "token": "fastapi.routing"
         }
       ],
       "files": [
@@ -7745,61 +7397,6 @@
       "id": "package:fastapi",
       "kind": "package",
       "label": "fastapi"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 5,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 5,
-          "token": "fastapi.responses"
-        }
-      ],
-      "files": [
-        "backend/app/api/routes/login.py"
-      ],
-      "id": "package:fastapi.responses",
-      "kind": "package",
-      "label": "fastapi.responses"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 5,
-          "path": "backend/app/main.py",
-          "startLine": 5,
-          "token": "fastapi.routing"
-        }
-      ],
-      "files": [
-        "backend/app/main.py"
-      ],
-      "id": "package:fastapi.routing",
-      "kind": "package",
-      "label": "fastapi.routing"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 6,
-          "path": "backend/app/api/deps.py",
-          "startLine": 6,
-          "token": "fastapi.security"
-        },
-        {
-          "endLine": 6,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 6,
-          "token": "fastapi.security"
-        }
-      ],
-      "files": [
-        "backend/app/api/deps.py",
-        "backend/app/api/routes/login.py"
-      ],
-      "id": "package:fastapi.security",
-      "kind": "package",
-      "label": "fastapi.security"
     },
     {
       "evidence": [
@@ -7826,6 +7423,12 @@
           "token": "jwt"
         },
         {
+          "endLine": 7,
+          "path": "backend/app/api/deps.py",
+          "startLine": 7,
+          "token": "jwt.exceptions"
+        },
+        {
           "endLine": 4,
           "path": "backend/app/core/security.py",
           "startLine": 4,
@@ -7836,6 +7439,12 @@
           "path": "backend/app/utils.py",
           "startLine": 8,
           "token": "jwt"
+        },
+        {
+          "endLine": 10,
+          "path": "backend/app/utils.py",
+          "startLine": 10,
+          "token": "jwt.exceptions"
         }
       ],
       "files": [
@@ -7850,28 +7459,11 @@
     {
       "evidence": [
         {
-          "endLine": 7,
-          "path": "backend/app/api/deps.py",
-          "startLine": 7,
-          "token": "jwt.exceptions"
+          "endLine": 2,
+          "path": "backend/app/alembic/env.py",
+          "startLine": 2,
+          "token": "logging.config"
         },
-        {
-          "endLine": 10,
-          "path": "backend/app/utils.py",
-          "startLine": 10,
-          "token": "jwt.exceptions"
-        }
-      ],
-      "files": [
-        "backend/app/api/deps.py",
-        "backend/app/utils.py"
-      ],
-      "id": "package:jwt.exceptions",
-      "kind": "package",
-      "label": "jwt.exceptions"
-    },
-    {
-      "evidence": [
         {
           "endLine": 1,
           "path": "backend/app/initial_data.py",
@@ -7886,28 +7478,13 @@
         }
       ],
       "files": [
+        "backend/app/alembic/env.py",
         "backend/app/initial_data.py",
         "backend/app/utils.py"
       ],
       "id": "package:logging",
       "kind": "package",
       "label": "logging"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 2,
-          "path": "backend/app/alembic/env.py",
-          "startLine": 2,
-          "token": "logging.config"
-        }
-      ],
-      "files": [
-        "backend/app/alembic/env.py"
-      ],
-      "id": "package:logging.config",
-      "kind": "package",
-      "label": "logging.config"
     },
     {
       "evidence": [
@@ -8169,33 +7746,13 @@
           "path": "backend/app/core/security.py",
           "startLine": 5,
           "token": "pwdlib"
-        }
-      ],
-      "files": [
-        "backend/app/core/security.py"
-      ],
-      "id": "package:pwdlib",
-      "kind": "package",
-      "label": "pwdlib"
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 6,
           "path": "backend/app/core/security.py",
           "startLine": 6,
           "token": "pwdlib.hashers.argon2"
-        }
-      ],
-      "files": [
-        "backend/app/core/security.py"
-      ],
-      "id": "package:pwdlib.hashers.argon2",
-      "kind": "package",
-      "label": "pwdlib.hashers.argon2"
-    },
-    {
-      "evidence": [
+        },
         {
           "endLine": 7,
           "path": "backend/app/core/security.py",
@@ -8206,9 +7763,9 @@
       "files": [
         "backend/app/core/security.py"
       ],
-      "id": "package:pwdlib.hashers.bcrypt",
+      "id": "package:pwdlib",
       "kind": "package",
-      "label": "pwdlib.hashers.bcrypt"
+      "label": "pwdlib"
     },
     {
       "evidence": [
@@ -8223,6 +7780,12 @@
           "path": "backend/app/api/routes/private.py",
           "startLine": 4,
           "token": "pydantic"
+        },
+        {
+          "endLine": 2,
+          "path": "backend/app/api/routes/utils.py",
+          "startLine": 2,
+          "token": "pydantic.networks"
         },
         {
           "endLine": 4,
@@ -8240,28 +7803,13 @@
       "files": [
         "backend/app/api/deps.py",
         "backend/app/api/routes/private.py",
+        "backend/app/api/routes/utils.py",
         "backend/app/core/config.py",
         "backend/app/models.py"
       ],
       "id": "package:pydantic",
       "kind": "package",
       "label": "pydantic"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 2,
-          "path": "backend/app/api/routes/utils.py",
-          "startLine": 2,
-          "token": "pydantic.networks"
-        }
-      ],
-      "files": [
-        "backend/app/api/routes/utils.py"
-      ],
-      "id": "package:pydantic.networks",
-      "kind": "package",
-      "label": "pydantic.networks"
     },
     {
       "evidence": [
@@ -8767,6 +8315,12 @@
           "token": "sqlalchemy"
         },
         {
+          "endLine": 11,
+          "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
+          "startLine": 11,
+          "token": "sqlalchemy.dialects"
+        },
+        {
           "endLine": 8,
           "path": "backend/app/alembic/versions/e2412789c190_initialize_models.py",
           "startLine": 8,
@@ -8794,21 +8348,35 @@
     {
       "evidence": [
         {
-          "endLine": 11,
+          "endLine": 10,
+          "path": "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
+          "startLine": 10,
+          "token": "sqlmodel.sql.sqltypes"
+        },
+        {
+          "endLine": 10,
+          "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
+          "startLine": 10,
+          "token": "sqlmodel.sql.sqltypes"
+        },
+        {
+          "endLine": 10,
           "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-          "startLine": 11,
-          "token": "sqlalchemy.dialects"
-        }
-      ],
-      "files": [
-        "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py"
-      ],
-      "id": "package:sqlalchemy.dialects",
-      "kind": "package",
-      "label": "sqlalchemy.dialects"
-    },
-    {
-      "evidence": [
+          "startLine": 10,
+          "token": "sqlmodel.sql.sqltypes"
+        },
+        {
+          "endLine": 9,
+          "path": "backend/app/alembic/versions/e2412789c190_initialize_models.py",
+          "startLine": 9,
+          "token": "sqlmodel.sql.sqltypes"
+        },
+        {
+          "endLine": 10,
+          "path": "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py",
+          "startLine": 10,
+          "token": "sqlmodel.sql.sqltypes"
+        },
         {
           "endLine": 9,
           "path": "backend/app/api/deps.py",
@@ -8853,6 +8421,11 @@
         }
       ],
       "files": [
+        "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
+        "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
+        "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
+        "backend/app/alembic/versions/e2412789c190_initialize_models.py",
+        "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py",
         "backend/app/api/deps.py",
         "backend/app/api/routes/items.py",
         "backend/app/api/routes/users.py",
@@ -8868,50 +8441,6 @@
     {
       "evidence": [
         {
-          "endLine": 10,
-          "path": "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
-          "startLine": 10,
-          "token": "sqlmodel.sql.sqltypes"
-        },
-        {
-          "endLine": 10,
-          "path": "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
-          "startLine": 10,
-          "token": "sqlmodel.sql.sqltypes"
-        },
-        {
-          "endLine": 10,
-          "path": "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-          "startLine": 10,
-          "token": "sqlmodel.sql.sqltypes"
-        },
-        {
-          "endLine": 9,
-          "path": "backend/app/alembic/versions/e2412789c190_initialize_models.py",
-          "startLine": 9,
-          "token": "sqlmodel.sql.sqltypes"
-        },
-        {
-          "endLine": 10,
-          "path": "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py",
-          "startLine": 10,
-          "token": "sqlmodel.sql.sqltypes"
-        }
-      ],
-      "files": [
-        "backend/app/alembic/versions/1a31ce608336_add_cascade_delete_relationships.py",
-        "backend/app/alembic/versions/9c0a54914c78_add_max_length_for_string_varchar_.py",
-        "backend/app/alembic/versions/d98dd8ec85a3_edit_replace_id_integers_in_all_models_.py",
-        "backend/app/alembic/versions/e2412789c190_initialize_models.py",
-        "backend/app/alembic/versions/fe56fa70289e_add_created_at_to_user_and_item.py"
-      ],
-      "id": "package:sqlmodel.sql.sqltypes",
-      "kind": "package",
-      "label": "sqlmodel.sql.sqltypes"
-    },
-    {
-      "evidence": [
-        {
           "endLine": 6,
           "path": "backend/app/main.py",
           "startLine": 6,
@@ -8921,9 +8450,9 @@
       "files": [
         "backend/app/main.py"
       ],
-      "id": "package:starlette.middleware.cors",
+      "id": "package:starlette",
       "kind": "package",
-      "label": "starlette.middleware.cors"
+      "label": "starlette"
     },
     {
       "evidence": [
@@ -9212,9 +8741,9 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:DELETE /items/{id}",
+      "id": "route:DELETE /api/v1/items/{id}",
       "kind": "route",
-      "label": "DELETE /items/{id}"
+      "label": "DELETE /api/v1/items/{id}"
     },
     {
       "evidence": [
@@ -9228,9 +8757,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:DELETE /users/me",
+      "id": "route:DELETE /api/v1/users/me",
       "kind": "route",
-      "label": "DELETE /users/me"
+      "label": "DELETE /api/v1/users/me"
     },
     {
       "evidence": [
@@ -9244,9 +8773,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:DELETE /users/{user_id}",
+      "id": "route:DELETE /api/v1/users/{user_id}",
       "kind": "route",
-      "label": "DELETE /users/{user_id}"
+      "label": "DELETE /api/v1/users/{user_id}"
     },
     {
       "evidence": [
@@ -9260,9 +8789,9 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:GET /items/",
+      "id": "route:GET /api/v1/items/",
       "kind": "route",
-      "label": "GET /items/"
+      "label": "GET /api/v1/items/"
     },
     {
       "evidence": [
@@ -9276,25 +8805,25 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:GET /items/{id}",
+      "id": "route:GET /api/v1/items/{id}",
       "kind": "route",
-      "label": "GET /items/{id}"
+      "label": "GET /api/v1/items/{id}"
     },
     {
       "evidence": [
         {
-          "endLine": 36,
+          "endLine": 33,
           "path": "backend/app/api/routes/users.py",
-          "startLine": 32,
+          "startLine": 33,
           "token": "/"
         }
       ],
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:GET /users/",
+      "id": "route:GET /api/v1/users/",
       "kind": "route",
-      "label": "GET /users/"
+      "label": "GET /api/v1/users/"
     },
     {
       "evidence": [
@@ -9308,9 +8837,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:GET /users/me",
+      "id": "route:GET /api/v1/users/me",
       "kind": "route",
-      "label": "GET /users/me"
+      "label": "GET /api/v1/users/me"
     },
     {
       "evidence": [
@@ -9324,9 +8853,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:GET /users/{user_id}",
+      "id": "route:GET /api/v1/users/{user_id}",
       "kind": "route",
-      "label": "GET /users/{user_id}"
+      "label": "GET /api/v1/users/{user_id}"
     },
     {
       "evidence": [
@@ -9340,9 +8869,9 @@
       "files": [
         "backend/app/api/routes/utils.py"
       ],
-      "id": "route:GET /utils/health-check/",
+      "id": "route:GET /api/v1/utils/health-check/",
       "kind": "route",
-      "label": "GET /utils/health-check/"
+      "label": "GET /api/v1/utils/health-check/"
     },
     {
       "evidence": [
@@ -9356,9 +8885,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:PATCH /users/me",
+      "id": "route:PATCH /api/v1/users/me",
       "kind": "route",
-      "label": "PATCH /users/me"
+      "label": "PATCH /api/v1/users/me"
     },
     {
       "evidence": [
@@ -9372,25 +8901,25 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:PATCH /users/me/password",
+      "id": "route:PATCH /api/v1/users/me/password",
       "kind": "route",
-      "label": "PATCH /users/me/password"
+      "label": "PATCH /api/v1/users/me/password"
     },
     {
       "evidence": [
         {
-          "endLine": 186,
+          "endLine": 183,
           "path": "backend/app/api/routes/users.py",
-          "startLine": 182,
+          "startLine": 183,
           "token": "/{user_id}"
         }
       ],
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:PATCH /users/{user_id}",
+      "id": "route:PATCH /api/v1/users/{user_id}",
       "kind": "route",
-      "label": "PATCH /users/{user_id}"
+      "label": "PATCH /api/v1/users/{user_id}"
     },
     {
       "evidence": [
@@ -9404,9 +8933,9 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:POST /items/",
+      "id": "route:POST /api/v1/items/",
       "kind": "route",
-      "label": "POST /items/"
+      "label": "POST /api/v1/items/"
     },
     {
       "evidence": [
@@ -9420,9 +8949,9 @@
       "files": [
         "backend/app/api/routes/login.py"
       ],
-      "id": "route:POST /login/access-token",
+      "id": "route:POST /api/v1/login/access-token",
       "kind": "route",
-      "label": "POST /login/access-token"
+      "label": "POST /api/v1/login/access-token"
     },
     {
       "evidence": [
@@ -9436,25 +8965,25 @@
       "files": [
         "backend/app/api/routes/login.py"
       ],
-      "id": "route:POST /login/test-token",
+      "id": "route:POST /api/v1/login/test-token",
       "kind": "route",
-      "label": "POST /login/test-token"
+      "label": "POST /api/v1/login/test-token"
     },
     {
       "evidence": [
         {
-          "endLine": 104,
+          "endLine": 101,
           "path": "backend/app/api/routes/login.py",
-          "startLine": 100,
+          "startLine": 101,
           "token": "/password-recovery-html-content/{email}"
         }
       ],
       "files": [
         "backend/app/api/routes/login.py"
       ],
-      "id": "route:POST /password-recovery-html-content/{email}",
+      "id": "route:POST /api/v1/password-recovery-html-content/{email}",
       "kind": "route",
-      "label": "POST /password-recovery-html-content/{email}"
+      "label": "POST /api/v1/password-recovery-html-content/{email}"
     },
     {
       "evidence": [
@@ -9468,9 +8997,9 @@
       "files": [
         "backend/app/api/routes/login.py"
       ],
-      "id": "route:POST /password-recovery/{email}",
+      "id": "route:POST /api/v1/password-recovery/{email}",
       "kind": "route",
-      "label": "POST /password-recovery/{email}"
+      "label": "POST /api/v1/password-recovery/{email}"
     },
     {
       "evidence": [
@@ -9484,9 +9013,9 @@
       "files": [
         "backend/app/api/routes/private.py"
       ],
-      "id": "route:POST /private/users/",
+      "id": "route:POST /api/v1/private/users/",
       "kind": "route",
-      "label": "POST /private/users/"
+      "label": "POST /api/v1/private/users/"
     },
     {
       "evidence": [
@@ -9500,25 +9029,25 @@
       "files": [
         "backend/app/api/routes/login.py"
       ],
-      "id": "route:POST /reset-password/",
+      "id": "route:POST /api/v1/reset-password/",
       "kind": "route",
-      "label": "POST /reset-password/"
+      "label": "POST /api/v1/reset-password/"
     },
     {
       "evidence": [
         {
-          "endLine": 56,
+          "endLine": 55,
           "path": "backend/app/api/routes/users.py",
-          "startLine": 54,
+          "startLine": 55,
           "token": "/"
         }
       ],
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:POST /users/",
+      "id": "route:POST /api/v1/users/",
       "kind": "route",
-      "label": "POST /users/"
+      "label": "POST /api/v1/users/"
     },
     {
       "evidence": [
@@ -9532,25 +9061,25 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:POST /users/signup",
+      "id": "route:POST /api/v1/users/signup",
       "kind": "route",
-      "label": "POST /users/signup"
+      "label": "POST /api/v1/users/signup"
     },
     {
       "evidence": [
         {
-          "endLine": 15,
+          "endLine": 12,
           "path": "backend/app/api/routes/utils.py",
-          "startLine": 11,
+          "startLine": 12,
           "token": "/test-email/"
         }
       ],
       "files": [
         "backend/app/api/routes/utils.py"
       ],
-      "id": "route:POST /utils/test-email/",
+      "id": "route:POST /api/v1/utils/test-email/",
       "kind": "route",
-      "label": "POST /utils/test-email/"
+      "label": "POST /api/v1/utils/test-email/"
     },
     {
       "evidence": [
@@ -9564,9 +9093,9 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:PUT /items/{id}",
+      "id": "route:PUT /api/v1/items/{id}",
       "kind": "route",
-      "label": "PUT /items/{id}"
+      "label": "PUT /api/v1/items/{id}"
     },
     {
       "evidence": [

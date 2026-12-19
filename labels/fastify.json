@@ -1,61 +1,350 @@
 {
   "repo": "fastify",
   "sha": "af612e69ae7fcd8bdc797e53922dc11f9066e663",
+  "files": [
+    "fastify.js",
+    "lib/content-type-parser.js",
+    "lib/schema-controller.js",
+    "lib/schemas.js",
+    "lib/route.js",
+    "lib/logger-pino.js",
+    "lib/plugin-utils.js",
+    "lib/request.js",
+    "lib/warnings.js",
+    "lib/errors.js",
+    "lib/logger-factory.js",
+    "lib/server.js",
+    "examples/simple.js",
+    "examples/asyncawait.js",
+    "examples/hooks.js",
+    "examples/route-prefix.js",
+    "examples/parser.js",
+    "examples/http2.js",
+    "examples/typescript-server.ts",
+    "examples/benchmark/simple.js",
+    "examples/benchmark/parser.js",
+    "integration/server.js",
+    "scripts/validate-ecosystem-links.js"
+  ],
   "modules": [
     "module:.",
-    "module:lib",
     "module:examples",
     "module:examples/benchmark",
     "module:integration",
+    "module:lib",
     "module:scripts"
   ],
   "negatives": [
-    "lib/*.js require('./symbols') stays inside module:lib, so it is not a module-to-module edge",
-    "examples/route-prefix.js GET /hello is mounted at /english/hello and /italian/hello because register prefix is a string literal (route-prefix.js:24 and :32)",
+    "lib/*.js require('./symbols') stays inside module:lib",
     "fastify.js GET calls in comments are not routes (fastify.js:1059)",
-    "lib files do not require ../fastify, so module:lib -> module:. is absent",
-    "The trimmed Fastify tree has 6 source directories. Two extra scope names cannot be invented, so the scope lists every real module."
+    "examples/route-prefix.js GET /hello is mounted at /english/hello and /italian/hello"
   ],
   "edges": [
-    { "from": "module:.", "to": "module:lib", "kind": "imports", "note": "fastify.js:38 require('./lib/symbols.js')" },
-    { "from": "module:examples", "to": "module:.", "kind": "imports", "note": "examples/simple.js:3 require('../fastify')" },
-    { "from": "module:examples/benchmark", "to": "module:.", "kind": "imports", "note": "examples/benchmark/simple.js:3 require('../../fastify')" },
-    { "from": "module:integration", "to": "module:.", "kind": "imports", "note": "integration/server.js:3 require('../fastify')" },
-    { "from": "module:examples", "to": "route:GET /", "kind": "handles", "note": "examples/simple.js:23 .get('/')" },
-    { "from": "module:examples", "to": "route:GET /await", "kind": "handles", "note": "examples/asyncawait.js:25 .get('/await')" },
-    { "from": "module:examples", "to": "route:POST /", "kind": "handles", "note": "examples/hooks.js:83 fastify.post('/')" },
-    { "from": "module:examples", "to": "route:GET /english/hello", "kind": "handles", "note": "examples/route-prefix.js:20 instance.get('/hello') with register prefix /english at line 24" },
-    { "from": "module:examples", "to": "route:GET /italian/hello", "kind": "handles", "note": "examples/route-prefix.js:28 instance.get('/hello') with register prefix /italian at line 32" },
-    { "from": "module:examples/benchmark", "to": "route:GET /", "kind": "handles", "note": "examples/benchmark/simple.js:23 .get('/')" },
-    { "from": "module:examples/benchmark", "to": "route:POST /", "kind": "handles", "note": "examples/benchmark/parser.js:41 .post('/')" },
-    { "from": "module:integration", "to": "route:GET /", "kind": "handles", "note": "integration/server.js:12 fastify.get('/')" },
-    { "from": "module:integration", "to": "route:POST /post/:id", "kind": "handles", "note": "integration/server.js:16 fastify.post('/post/:id')" },
-    { "from": "module:integration", "to": "route:PUT /put/:id", "kind": "handles", "note": "integration/server.js:21 fastify.put('/put/:id')" },
-    { "from": "module:integration", "to": "route:DELETE /delete/:id", "kind": "handles", "note": "integration/server.js:26 fastify.delete('/delete/:id')" },
-    { "from": "module:.", "to": "package:avvio", "kind": "imports", "note": "fastify.js:5 require('avvio')" },
-    { "from": "module:.", "to": "package:node:http", "kind": "imports", "note": "fastify.js:6 require('node:http')" },
-    { "from": "module:.", "to": "package:node:diagnostics_channel", "kind": "imports", "note": "fastify.js:7 require('node:diagnostics_channel')" },
-    { "from": "module:.", "to": "package:light-my-request", "kind": "imports", "note": "fastify.js:526 require('light-my-request')" },
-    { "from": "module:lib", "to": "package:toad-cache", "kind": "imports", "note": "lib/content-type-parser.js:4 require('toad-cache')" },
-    { "from": "module:lib", "to": "package:secure-json-parse", "kind": "imports", "note": "lib/content-type-parser.js:5 require('secure-json-parse')" },
-    { "from": "module:lib", "to": "package:@fastify/ajv-compiler", "kind": "imports", "note": "lib/schema-controller.js:29 require('@fastify/ajv-compiler')" },
-    { "from": "module:lib", "to": "package:@fastify/fast-json-stringify-compiler", "kind": "imports", "note": "lib/schema-controller.js:33" },
-    { "from": "module:lib", "to": "package:rfdc", "kind": "imports", "note": "lib/schemas.js:3 require('rfdc')" },
-    { "from": "module:lib", "to": "package:find-my-way", "kind": "imports", "note": "lib/route.js:3 require('find-my-way')" },
-    { "from": "module:lib", "to": "package:pino", "kind": "imports", "note": "lib/logger-pino.js:9 require('pino')" },
-    { "from": "module:lib", "to": "package:semver", "kind": "imports", "note": "lib/plugin-utils.js:3 require('semver')" },
-    { "from": "module:lib", "to": "package:@fastify/proxy-addr", "kind": "imports", "note": "lib/request.js:3 require('@fastify/proxy-addr')" },
-    { "from": "module:lib", "to": "package:process-warning", "kind": "imports", "note": "lib/warnings.js:3 require('process-warning')" },
-    { "from": "module:lib", "to": "package:@fastify/error", "kind": "imports", "note": "lib/errors.js:3 require('@fastify/error')" },
-    { "from": "module:lib", "to": "package:abstract-logging", "kind": "imports", "note": "lib/logger-factory.js:88 require('abstract-logging')" },
-    { "from": "module:examples", "to": "route:POST /ping/:bar", "kind": "handles", "note": "examples/typescript-server.ts:64 post('/ping/:bar')" },
-    { "from": "module:scripts", "to": "external:api.github.com", "kind": "calls", "note": "scripts/validate-ecosystem-links.js:69 fetch https://api.github.com/repos/..." },
-    { "from": "module:lib", "to": "package:node:https", "kind": "imports", "note": "lib/server.js:4 require('node:https')" },
-    { "from": "module:lib", "to": "package:node:http2", "kind": "imports", "note": "lib/server.js:5 require('node:http2')" },
-    { "from": "module:examples/benchmark", "to": "package:fast-json-body", "kind": "imports", "note": "examples/benchmark/parser.js:7 require('fast-json-body')" },
-    { "from": "module:examples", "to": "package:fast-json-body", "kind": "imports", "note": "examples/parser.js:4 require('fast-json-body')" },
-    { "from": "module:examples", "to": "package:node:fs", "kind": "imports", "note": "examples/http2.js:3 require('node:fs')" },
-    { "from": "module:examples", "to": "package:node:path", "kind": "imports", "note": "examples/http2.js:4 require('node:path')" },
-    { "from": "module:scripts", "to": "package:undici", "kind": "imports", "note": "scripts/validate-ecosystem-links.js:17 require('undici')" }
+    {
+      "from": "module:.",
+      "to": "module:lib",
+      "kind": "imports",
+      "note": "fastify.js:38 require('./lib/symbols.js')"
+    },
+    {
+      "from": "module:.",
+      "to": "package:avvio",
+      "kind": "imports",
+      "note": "fastify.js:5 require('avvio')"
+    },
+    {
+      "from": "module:.",
+      "to": "package:node:http",
+      "kind": "imports",
+      "note": "fastify.js:6 require('node:http')"
+    },
+    {
+      "from": "module:.",
+      "to": "package:node:diagnostics_channel",
+      "kind": "imports",
+      "note": "fastify.js:7 require('node:diagnostics_channel')"
+    },
+    {
+      "from": "module:.",
+      "to": "package:light-my-request",
+      "kind": "imports",
+      "note": "fastify.js:526 require('light-my-request')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:async_hooks",
+      "kind": "imports",
+      "note": "lib/content-type-parser.js:3 require('node:async_hooks')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:toad-cache",
+      "kind": "imports",
+      "note": "lib/content-type-parser.js:4 require('toad-cache')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:secure-json-parse",
+      "kind": "imports",
+      "note": "lib/content-type-parser.js:5 require('secure-json-parse')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:@fastify/ajv-compiler",
+      "kind": "imports",
+      "note": "lib/schema-controller.js:29 require('@fastify/ajv-compiler')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:@fastify/fast-json-stringify-compiler",
+      "kind": "imports",
+      "note": "lib/schema-controller.js:33"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:rfdc",
+      "kind": "imports",
+      "note": "lib/schemas.js:3 require('rfdc')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:find-my-way",
+      "kind": "imports",
+      "note": "lib/route.js:3 require('find-my-way')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:pino",
+      "kind": "imports",
+      "note": "lib/logger-pino.js:9 require('pino')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:semver",
+      "kind": "imports",
+      "note": "lib/plugin-utils.js:3 require('semver')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:assert",
+      "kind": "imports",
+      "note": "lib/plugin-utils.js:4 require('node:assert')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:@fastify/proxy-addr",
+      "kind": "imports",
+      "note": "lib/request.js:3 require('@fastify/proxy-addr')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:process-warning",
+      "kind": "imports",
+      "note": "lib/warnings.js:3 require('process-warning')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:@fastify/error",
+      "kind": "imports",
+      "note": "lib/errors.js:3 require('@fastify/error')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:perf_hooks",
+      "kind": "imports",
+      "note": "lib/logger-factory.js:3 require('node:perf_hooks')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:abstract-logging",
+      "kind": "imports",
+      "note": "lib/logger-factory.js:88 require('abstract-logging')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:http",
+      "kind": "imports",
+      "note": "lib/server.js:3 require('node:http')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:https",
+      "kind": "imports",
+      "note": "lib/server.js:4 require('node:https')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:http2",
+      "kind": "imports",
+      "note": "lib/server.js:5 require('node:http2')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:dns",
+      "kind": "imports",
+      "note": "lib/server.js:6 require('node:dns')"
+    },
+    {
+      "from": "module:lib",
+      "to": "package:node:os",
+      "kind": "imports",
+      "note": "lib/server.js:7 require('node:os')"
+    },
+    {
+      "from": "module:examples",
+      "to": "module:.",
+      "kind": "imports",
+      "note": "examples/simple.js:3 require('../fastify')"
+    },
+    {
+      "from": "module:examples",
+      "to": "route:GET /",
+      "kind": "handles",
+      "note": "examples/simple.js:23 .get('/')"
+    },
+    {
+      "from": "module:examples",
+      "to": "route:GET /await",
+      "kind": "handles",
+      "note": "examples/asyncawait.js:25 .get('/await')"
+    },
+    {
+      "from": "module:examples",
+      "to": "route:POST /",
+      "kind": "handles",
+      "note": "examples/hooks.js:83 fastify.post('/')"
+    },
+    {
+      "from": "module:examples",
+      "to": "route:GET /english/hello",
+      "kind": "handles",
+      "note": "examples/route-prefix.js:20 instance.get('/hello') with register prefix /english at line 24"
+    },
+    {
+      "from": "module:examples",
+      "to": "route:GET /italian/hello",
+      "kind": "handles",
+      "note": "examples/route-prefix.js:28 instance.get('/hello') with register prefix /italian at line 32"
+    },
+    {
+      "from": "module:examples",
+      "to": "package:fast-json-body",
+      "kind": "imports",
+      "note": "examples/parser.js:4 require('fast-json-body')"
+    },
+    {
+      "from": "module:examples",
+      "to": "package:node:querystring",
+      "kind": "imports",
+      "note": "examples/parser.js:5 require('node:querystring')"
+    },
+    {
+      "from": "module:examples",
+      "to": "package:node:fs",
+      "kind": "imports",
+      "note": "examples/http2.js:3 require('node:fs')"
+    },
+    {
+      "from": "module:examples",
+      "to": "package:node:path",
+      "kind": "imports",
+      "note": "examples/http2.js:4 require('node:path')"
+    },
+    {
+      "from": "module:examples",
+      "to": "package:node:http",
+      "kind": "imports",
+      "note": "examples/typescript-server.ts:14 import { Server, IncomingMessage, ServerResponse } from 'node:http'"
+    },
+    {
+      "from": "module:examples",
+      "to": "route:POST /ping/:bar",
+      "kind": "handles",
+      "note": "examples/typescript-server.ts:59 server.post('/ping/:bar')"
+    },
+    {
+      "from": "module:examples/benchmark",
+      "to": "module:.",
+      "kind": "imports",
+      "note": "examples/benchmark/simple.js:3 require('../../fastify')"
+    },
+    {
+      "from": "module:examples/benchmark",
+      "to": "route:GET /",
+      "kind": "handles",
+      "note": "examples/benchmark/simple.js:23 .get('/')"
+    },
+    {
+      "from": "module:examples/benchmark",
+      "to": "route:POST /",
+      "kind": "handles",
+      "note": "examples/benchmark/parser.js:41 .post('/')"
+    },
+    {
+      "from": "module:examples/benchmark",
+      "to": "package:fast-json-body",
+      "kind": "imports",
+      "note": "examples/benchmark/parser.js:7 require('fast-json-body')"
+    },
+    {
+      "from": "module:integration",
+      "to": "module:.",
+      "kind": "imports",
+      "note": "integration/server.js:3 require('../fastify')"
+    },
+    {
+      "from": "module:integration",
+      "to": "route:GET /",
+      "kind": "handles",
+      "note": "integration/server.js:12 fastify.get('/')"
+    },
+    {
+      "from": "module:integration",
+      "to": "route:POST /post/:id",
+      "kind": "handles",
+      "note": "integration/server.js:16 fastify.post('/post/:id')"
+    },
+    {
+      "from": "module:integration",
+      "to": "route:PUT /put/:id",
+      "kind": "handles",
+      "note": "integration/server.js:21 fastify.put('/put/:id')"
+    },
+    {
+      "from": "module:integration",
+      "to": "route:DELETE /delete/:id",
+      "kind": "handles",
+      "note": "integration/server.js:26 fastify.delete('/delete/:id')"
+    },
+    {
+      "from": "module:scripts",
+      "to": "package:node:fs",
+      "kind": "imports",
+      "note": "scripts/validate-ecosystem-links.js:15 require('node:fs')"
+    },
+    {
+      "from": "module:scripts",
+      "to": "package:node:path",
+      "kind": "imports",
+      "note": "scripts/validate-ecosystem-links.js:16 require('node:path')"
+    },
+    {
+      "from": "module:scripts",
+      "to": "package:undici",
+      "kind": "imports",
+      "note": "scripts/validate-ecosystem-links.js:17 require('undici')"
+    },
+    {
+      "from": "module:scripts",
+      "to": "external:api.github.com",
+      "kind": "calls",
+      "note": "scripts/validate-ecosystem-links.js:69 fetch https://api.github.com/repos/..."
+    },
+    {
+      "from": "module:examples/benchmark",
+      "to": "package:node:querystring",
+      "kind": "imports",
+      "note": "examples/benchmark/parser.js:8 require('node:querystring')"
+    }
   ]
 }

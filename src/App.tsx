@@ -6,7 +6,7 @@ import { layoutGraph } from "./layout.ts";
 import { loadBundledGraph, loadManifest } from "./loadBundled.ts";
 import { rederiveBundledGraph } from "./rederive.ts";
 import { graphToSkeletons } from "./skeletons.ts";
-import type { BundledRepoId, Graph, GraphNode, Manifest, ManifestRepo } from "./types.ts";
+import type { BundledRepoId, Graph, GraphEdge, GraphNode, Manifest, ManifestRepo } from "./types.ts";
 
 type LoadState =
   | { status: "idle" }
@@ -30,6 +30,7 @@ export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [state, setState] = useState<LoadState>({ status: "idle" });
   const [selected, setSelected] = useState<GraphNode | null>(null);
+  const [selectedEdge, setSelectedEdge] = useState<GraphEdge | null>(null);
   const [rederive, setRederive] = useState<RederiveState>({ status: "idle" });
 
   useEffect(() => {
@@ -49,15 +50,12 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const worker = new Worker(new URL("./worker/parser.worker.ts", import.meta.url), { type: "module" });
     void openRepo("fastapi");
-    return () => {
-      worker.terminate();
-    };
   }, []);
 
   async function openRepo(id: BundledRepoId) {
     setSelected(null);
+    setSelectedEdge(null);
     setRederive({ status: "idle" });
     setState({ status: "loading", repo: id });
     try {
@@ -165,7 +163,10 @@ export function App() {
                 const archId = element?.customData?.archId;
                 if (typeof archId !== "string") return;
                 const node = state.graph.nodes.find((n) => n.id === archId);
-                if (node) setSelected(node);
+                if (node) {
+                  setSelected(node);
+                  setSelectedEdge(null);
+                }
               }}
             />
           ) : (
@@ -183,7 +184,10 @@ export function App() {
                     data-testid={`canvas-hit-${node.id}`}
                     aria-label={`inspect ${node.label}`}
                     style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
-                    onClick={() => setSelected(node)}
+                    onClick={() => {
+                      setSelected(node);
+                      setSelectedEdge(null);
+                    }}
                   />
                 );
               })
@@ -195,7 +199,15 @@ export function App() {
             <NodeList
               graph={state.graph}
               selected={selected}
-              onSelect={setSelected}
+              selectedEdge={selectedEdge}
+              onSelect={(node) => {
+                setSelected(node);
+                setSelectedEdge(null);
+              }}
+              onSelectEdge={(edge) => {
+                setSelectedEdge(edge);
+                setSelected(null);
+              }}
             />
           ) : null}
         </aside>
@@ -208,16 +220,23 @@ export function App() {
 function NodeList(props: {
   graph: Graph;
   selected: GraphNode | null;
+  selectedEdge: GraphEdge | null;
   onSelect: (node: GraphNode) => void;
+  onSelectEdge: (edge: GraphEdge) => void;
 }) {
   const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
   const nodes = props.graph.nodes.filter((node) => {
     const hay = `${node.id} ${node.label} ${node.kind}`.toLowerCase();
-    return hay.includes(query.trim().toLowerCase());
+    return hay.includes(needle);
+  });
+  const edges = props.graph.edges.filter((edge) => {
+    const hay = `${edge.id} ${edge.from} ${edge.to} ${edge.kind}`.toLowerCase();
+    return hay.includes(needle);
   });
   return (
     <div>
-      <p>Click a node id to inspect evidence.</p>
+      <p>Click a node or edge to inspect evidence.</p>
       <input
         aria-label="filter nodes"
         data-testid="node-filter"
@@ -234,12 +253,45 @@ function NodeList(props: {
           </li>
         ))}
       </ul>
+      <ul data-testid="edge-list">
+        {edges.map((edge) => (
+          <li key={edge.id}>
+            <button
+              type="button"
+              data-testid={`edge-${edge.id}`}
+              onClick={() => props.onSelectEdge(edge)}
+            >
+              {edge.kind}: {edge.from} {"->"} {edge.to}
+            </button>
+          </li>
+        ))}
+      </ul>
       {props.selected ? (
         <div data-testid="evidence-list">
           <h3>
             {props.selected.kind}: {props.selected.label}
           </h3>
+          {props.selected.prefixUnresolved ? (
+            <p data-testid="prefix-unresolved">prefixUnresolved</p>
+          ) : null}
           {props.selected.evidence.map((ev) => (
+            <a
+              key={`${ev.path}:${ev.startLine}:${ev.token}`}
+              href={githubBlobUrl(props.graph.meta, ev)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {ev.path}:{ev.startLine}-{ev.endLine}
+            </a>
+          ))}
+        </div>
+      ) : null}
+      {props.selectedEdge ? (
+        <div data-testid="evidence-list">
+          <h3>
+            {props.selectedEdge.kind}: {props.selectedEdge.from} {"->"} {props.selectedEdge.to}
+          </h3>
+          {props.selectedEdge.evidence.map((ev) => (
             <a
               key={`${ev.path}:${ev.startLine}:${ev.token}`}
               href={githubBlobUrl(props.graph.meta, ev)}
