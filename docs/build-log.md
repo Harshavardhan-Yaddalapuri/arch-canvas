@@ -1,3 +1,14 @@
+# C3.2 build log
+
+## Measurements
+
+- Default `pnpm build` `dist/` 8961805 bytes on 2026-12-19.
+- `NODE_ENV=test pnpm build` `dist/` 9156245 bytes on 2026-12-19.
+- Lighthouse 12.8.2 mobile against `vite preview` `http://127.0.0.1:4173` on 2026-12-19: performance 89, 89, 99, 90, 90, 99. Accessibility 100. Best practices 100.
+- Preview `read_span` sample for `backend/app/api/routes/login.py` starts with `from datetime import timedelta`.
+- Bundled fastapi re-derive status on preview: `match`.
+- Mock trace eval: 20/20 exact. Real model accuracy was not measured.
+
 # C3 build log
 
 ## Skill install

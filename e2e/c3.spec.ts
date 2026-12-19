@@ -112,6 +112,8 @@ test("csp meta is present and first paint has no csp violations", async ({ page 
   });
   await page.goto("/");
   const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute("content");
+  const preview = await page.request.get("/");
+  expect(preview.headers()["content-security-policy"]).toBe(csp);
   expect(csp).toContain("https://api.github.com");
   expect(csp).toContain("https://api.openai.com");
   expect(csp).toContain("http://localhost:");
@@ -192,6 +194,83 @@ test("export then reopen restores the scene and inspector mapping", async ({ pag
   await expect(page.locator("[data-testid^='canvas-hit-']").first()).toBeVisible();
   await page.getByTestId("node-list").locator("button").first().click();
   await expect(page.getByTestId("evidence-list")).toBeVisible();
+});
+
+test("importing another repo clears the previous source cache", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("load-status")).toHaveText("ready");
+  await page.getByLabel("bundled repo").selectOption("flask");
+  await expect(page.getByTestId("load-status")).toHaveText("ready");
+  await expect(page.locator("[data-testid^='canvas-hit-']").first()).toBeVisible();
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByTestId("export-scene").click();
+  const download = await downloadPromise;
+  const flaskFile = await download.path();
+  expect(flaskFile).toBeTruthy();
+
+  await page.getByLabel("bundled repo").selectOption("fastapi");
+  await expect(page.getByTestId("load-status")).toHaveText("ready");
+  await saveFakeKey(page);
+
+  let toolContent = "";
+  let calls = 0;
+  await page.route("https://api.openai.com/**", async (route) => {
+    calls += 1;
+    const body = JSON.parse(route.request().postData() || "{}") as {
+      messages?: { role?: string; content?: string }[];
+    };
+    if (calls % 2 === 1) {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          choices: [
+            {
+              message: {
+                role: "assistant",
+                tool_calls: [
+                  {
+                    id: `r${calls}`,
+                    type: "function",
+                    function: {
+                      name: "read_span",
+                      arguments: JSON.stringify({
+                        path: "backend/app/api/routes/login.py",
+                        start: 1,
+                        end: 1,
+                      }),
+                    },
+                  },
+                ],
+              },
+            },
+          ],
+        }),
+      });
+      return;
+    }
+    const tool = (body.messages ?? []).find((message) => message.role === "tool");
+    toolContent = tool?.content ?? "";
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        choices: [{ message: { role: "assistant", content: "{\"path\":[]}" } }],
+      }),
+    });
+  });
+
+  await page.getByTestId("trace-question").fill("read login source");
+  await page.getByTestId("trace-run").click();
+  await expect.poll(() => toolContent, { timeout: 15000 }).toContain("from datetime import timedelta");
+
+  toolContent = "";
+  await page.getByTestId("import-scene").setInputFiles(flaskFile as string);
+  await expect(page.getByTestId("load-status")).toHaveText("ready");
+  await page.getByTestId("trace-run").click();
+  await expect.poll(() => toolContent, { timeout: 15000 }).not.toBe("");
+  expect(toolContent).not.toContain("from datetime import timedelta");
+  expect(toolContent).toContain("unknown path");
 });
 
 test("bundled fastapi still makes 0 unmocked network requests", async ({ page }) => {

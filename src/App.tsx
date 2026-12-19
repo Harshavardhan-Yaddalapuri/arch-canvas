@@ -53,6 +53,20 @@ function isRepoId(value: string): value is BundledRepoId {
   return value === "fastapi" || value === "hono" || value === "fastify" || value === "flask";
 }
 
+function bundledIdForState(
+  state: Extract<LoadState, { status: "ready" }>,
+  manifest: Manifest | null,
+): BundledRepoId | undefined {
+  if (isRepoId(state.label)) return state.label;
+  if (!manifest) return undefined;
+  return manifest.repos.find(
+    (repo) =>
+      repo.owner === state.graph.meta.owner &&
+      repo.repo === state.graph.meta.repo &&
+      repo.sha === state.graph.meta.sha,
+  )?.id;
+}
+
 function browserCache(): RepoCache {
   return createRepoCache(indexedDB);
 }
@@ -373,8 +387,9 @@ export function App() {
   async function ensureSources(): Promise<SourceCache> {
     if (state.status !== "ready") return {};
     if (Object.keys(state.files).length > 0) return state.files;
-    if (!isRepoId(state.label)) return state.files;
-    const loaded = await loadBundledSources(state.label);
+    const bundledId = bundledIdForState(state, manifest);
+    if (!bundledId) return state.files;
+    const loaded = await loadBundledSources(bundledId);
     const files: SourceCache = {};
     for (const file of loaded) files[file.path] = file.source;
     setState((prev) => (prev.status === "ready" ? { ...prev, files } : prev));
@@ -470,7 +485,7 @@ export function App() {
           label: `${restored.graph.meta.owner}/${restored.graph.meta.repo}`,
           graph: restored.graph,
           trimmed: [],
-          files: state.status === "ready" ? state.files : {},
+          files: {},
         };
         lastReady.current = ready;
         setState(ready);

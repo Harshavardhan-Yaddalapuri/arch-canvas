@@ -95,7 +95,7 @@ for (const repo of REPOS) {
     await openRepo(page, repo);
     const start = Date.now();
     await page.getByTestId("rederive").click();
-    await expect(page.getByTestId("rederive-status")).toContainText("match", { timeout: 20000 });
+    await expect(page.getByTestId("rederive-status")).toHaveText(/^match /, { timeout: 20000 });
     const elapsed = Date.now() - start;
     console.log(`rederive ${repo} ${elapsed}ms`);
     expect([...wasmHosts]).toEqual(["http://127.0.0.1:4173"]);

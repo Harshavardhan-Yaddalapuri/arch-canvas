@@ -1,6 +1,6 @@
-# arch-canvas C3.1 high-level design
+# arch-canvas C3.2 high-level design
 
-This is the C3.1 plan. C3 covers spec milestone M4: BYOK trace a flow, `.excalidraw` export and reopen, metrics in the README, and a local Lighthouse run. C3.1 fixes the review defects in the Anthropic tool-result shape, `find_paths` cycle bounds, path-chain checks, mock eval, import errors, and CSP headers. C1 and C2 already ship bundled maps, the parser, the graph builder, public URL loading, ELK layout, and the inspector.
+This is the C3.2 plan. C3 covers spec milestone M4: BYOK trace a flow, `.excalidraw` export and reopen, metrics in the README, and a local Lighthouse run. C3.2 fixes bundled source loading on SPA hosts, dist prune under `NODE_ENV=test`, import source-cache reuse, and the preview CSP header. C1 and C2 already ship bundled maps, the parser, the graph builder, public URL loading, ELK layout, and the inspector.
 
 ## Problem and users
 
@@ -88,13 +88,18 @@ Bundled maps and pasted URLs still draw with 0 model calls. Trace starts only af
 | Loop | `runTrace` with injected provider and tools | UI-owned turn loop |
 | Path filter | Pure `validatePath` | Trust model edge ids |
 | Export | `exportScene` / `importScene` over Excalidraw JSON | PNG or Mermaid in this milestone |
-| CSP | Meta tag plus `vercel.json` and `public/_headers` | Header-only CSP, because a static preview still needs the meta tag |
+| CSP | Meta tag, `vercel.json`, `public/_headers`, and `vite preview` headers | Header-only CSP, because a static file open still needs the meta tag |
 | Skills | `.agents/` gitignored | Commit skill libraries |
 
 Ambiguity calls, simplest reading:
 
-- CSP ships as a meta tag in `index.html`, as a `Content-Security-Policy` header in `vercel.json`, and as the same header in `public/_headers`. The three strings match. `connect-src` allows `'self'`, `https://api.github.com`, `https://cdn.jsdelivr.net`, `https://raw.githubusercontent.com`, `https://openrouter.ai`, `https://api.openai.com`, `https://api.anthropic.com`, `http://localhost:*`, `http://127.0.0.1:*`, `https://localhost:*`, and `https://127.0.0.1:*`. `font-src` allows `'self'`, `data:`, and `https://esm.sh` because Excalidraw falls back to that host for Xiaolai, and shipping Xiaolai would push `dist/` over 10 MB.
-- Production HTML loads the hashed module from `/assets/`. There is no `/boot.js`. `script-src 'self'` holds because the page has no inline script. `style-src` keeps `'unsafe-inline'` because Excalidraw injects style tags. `worker-src` allows `'self'` and `blob:`. `script-src` also allows `'wasm-unsafe-eval'` for tree-sitter.
+- CSP ships as a meta tag in `index.html`, as a `Content-Security-Policy` header in `vercel.json`, as the same header in `public/_headers`, and as a `vite preview` response header. The strings match. `connect-src` allows `'self'`, `https://api.github.com`, `https://cdn.jsdelivr.net`, `https://raw.githubusercontent.com`, `https://openrouter.ai`, `https://api.openai.com`, `https://api.anthropic.com`, `http://localhost:*`, `http://127.0.0.1:*`, `https://localhost:*`, and `https://127.0.0.1:*`.
+- `style-src` keeps `'unsafe-inline'` because Excalidraw injects style tags at runtime. Removing it blocks the canvas.
+- `font-src` allows `'self'`, `data:`, and `https://esm.sh` because Excalidraw falls back to that host for Xiaolai. Shipping every Xiaolai chunk would push `dist/` over 10 MB.
+- Production HTML loads the hashed module from `/assets/`. There is no `/boot.js`. `script-src 'self'` holds because the page has no inline script. `worker-src` allows `'self'` and `blob:`. `script-src` also allows `'wasm-unsafe-eval'` for tree-sitter.
+- Bundled source loading fetches the `.gz` copy first. A 200 HTML fallback is not source. `vite preview` may decode a `.gz` response before the page reads it, so the loader accepts either gzip bytes or decoded source that is not HTML.
+- Dist prune drops the large shared chunk by the stable name pattern `chunk-XXXXXXXX-*.js` when that file is over 1 MB. The rule does not use a content hash.
+- Importing an `.excalidraw` file clears the previous source cache. A later trace reloads bundled source only when the imported graph matches a bundled repo and SHA.
 - Default models: OpenRouter `openai/gpt-4o-mini`, OpenAI `gpt-4o-mini`, Anthropic `claude-3-5-haiku-latest`, Ollama `llama3.2`.
 - Ollama needs no key. OpenRouter, OpenAI, and Anthropic refuse to start a trace with an empty key.
 - Turn cap is 8. `read_span` returns at most 40 lines and 4000 characters. `find_paths` caps `maxHops` at 8, returns at most 8 paths, and explores at most 4096 states. Each path keeps a visited set, so a path never repeats a node.
@@ -143,4 +148,4 @@ Ambiguity calls, simplest reading:
 
 ## Done predicate
 
-C3 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c3`.
+C3.2 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c3.2`.
