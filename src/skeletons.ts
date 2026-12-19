@@ -1,7 +1,15 @@
-import { convertToExcalidrawElements } from "@excalidraw/excalidraw";
 import type { Graph, Layout } from "./types.ts";
 
-type Skeleton = NonNullable<Parameters<typeof convertToExcalidrawElements>[0]>[number];
+type Skeleton = {
+  type: "rectangle" | "arrow";
+  id: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  label?: { text: string };
+  customData: { archId: string; archRole: "node" | "edge" };
+};
 
 export function graphToSkeletons(graph: Graph, layout: Layout): Skeleton[] {
   const skeletons: Skeleton[] = [];

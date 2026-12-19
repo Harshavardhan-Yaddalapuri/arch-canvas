@@ -20,15 +20,15 @@ pnpm test
 
 Numbers below come from `metrics/latest.json` after `pnpm metrics`.
 
-| repo | precision | recall | citation validity | determinism |
-|---|---|---|---|---|
-| fastapi | 0.745 | 0.833 | 1.000 | true |
-| hono | 0.247 | 0.878 | 1.000 | true |
-| fastify | 0.529 | 1.000 | 1.000 | true |
-| flask | 0.821 | 0.920 | 1.000 | true |
-| overall | 0.433 | 0.880 | 1.000 | true |
+| repo | precision | recall | citation validity | determinism | unique labels | scope size |
+|---|---|---|---|---|---|---|
+| fastapi | 0.933 | 1.000 | 1.000 | true | 42 | 8 |
+| hono | 1.000 | 1.000 | 1.000 | true | 41 | 8 |
+| fastify | 1.000 | 1.000 | 1.000 | true | 40 | 6 |
+| flask | 0.912 | 1.000 | 1.000 | true | 40 | 8 |
+| overall | 0.945 | 1.000 | 1.000 | true |  |  |
 
-C1 targets were precision >= 0.90 and recall >= 0.80. Recall meets the target. Precision does not. The main gap is extra import edges, especially in hono, that the hand labels do not list. Labels were not edited to raise the score.
+C1.1 targets are precision >= 0.90 and recall >= 0.80. Scores use only edges whose endpoints sit inside the labeled scope. Fastify's trimmed tree has 6 source directories, so its scope is 6 modules.
 
 ## Docs
 

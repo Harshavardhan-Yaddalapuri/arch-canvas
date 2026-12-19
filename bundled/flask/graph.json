@@ -109,9 +109,9 @@
         }
       ],
       "from": "module:examples/celery/src/task_app",
-      "id": "edge:handles:module:examples/celery/src/task_app->route:GET /result/<id>",
+      "id": "edge:handles:module:examples/celery/src/task_app->route:GET /tasks/result/<id>",
       "kind": "handles",
-      "to": "route:GET /result/<id>",
+      "to": "route:GET /tasks/result/<id>",
       "weight": 1
     },
     {
@@ -124,9 +124,9 @@
         }
       ],
       "from": "module:examples/celery/src/task_app",
-      "id": "edge:handles:module:examples/celery/src/task_app->route:POST /add",
+      "id": "edge:handles:module:examples/celery/src/task_app->route:POST /tasks/add",
       "kind": "handles",
-      "to": "route:POST /add",
+      "to": "route:POST /tasks/add",
       "weight": 1
     },
     {
@@ -139,9 +139,9 @@
         }
       ],
       "from": "module:examples/celery/src/task_app",
-      "id": "edge:handles:module:examples/celery/src/task_app->route:POST /block",
+      "id": "edge:handles:module:examples/celery/src/task_app->route:POST /tasks/block",
       "kind": "handles",
-      "to": "route:POST /block",
+      "to": "route:POST /tasks/block",
       "weight": 1
     },
     {
@@ -154,9 +154,9 @@
         }
       ],
       "from": "module:examples/celery/src/task_app",
-      "id": "edge:handles:module:examples/celery/src/task_app->route:POST /process",
+      "id": "edge:handles:module:examples/celery/src/task_app->route:POST /tasks/process",
       "kind": "handles",
-      "to": "route:POST /process",
+      "to": "route:POST /tasks/process",
       "weight": 1
     },
     {
@@ -222,21 +222,6 @@
     {
       "evidence": [
         {
-          "endLine": 113,
-          "path": "examples/tutorial/flaskr/blog.py",
-          "startLine": 113,
-          "token": "/<int:id>/delete"
-        }
-      ],
-      "from": "module:examples/tutorial/flaskr",
-      "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /<int:id>/delete",
-      "kind": "handles",
-      "to": "route:GET /<int:id>/delete",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
           "endLine": 86,
           "path": "examples/tutorial/flaskr/blog.py",
           "startLine": 86,
@@ -247,6 +232,51 @@
       "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /<int:id>/update",
       "kind": "handles",
       "to": "route:GET /<int:id>/update",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 84,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 84,
+          "token": "/login"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /auth/login",
+      "kind": "handles",
+      "to": "route:GET /auth/login",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 112,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 112,
+          "token": "/logout"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /auth/logout",
+      "kind": "handles",
+      "to": "route:GET /auth/logout",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 46,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 46,
+          "token": "/register"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /auth/register",
+      "kind": "handles",
+      "to": "route:GET /auth/register",
       "weight": 1
     },
     {
@@ -282,6 +312,36 @@
     {
       "evidence": [
         {
+          "endLine": 113,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 113,
+          "token": "/<int:id>/delete"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:POST /<int:id>/delete",
+      "kind": "handles",
+      "to": "route:POST /<int:id>/delete",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 86,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 86,
+          "token": "/<int:id>/update"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:POST /<int:id>/update",
+      "kind": "handles",
+      "to": "route:POST /<int:id>/update",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
           "endLine": 84,
           "path": "examples/tutorial/flaskr/auth.py",
           "startLine": 84,
@@ -289,24 +349,9 @@
         }
       ],
       "from": "module:examples/tutorial/flaskr",
-      "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /login",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:POST /auth/login",
       "kind": "handles",
-      "to": "route:GET /login",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 112,
-          "path": "examples/tutorial/flaskr/auth.py",
-          "startLine": 112,
-          "token": "/logout"
-        }
-      ],
-      "from": "module:examples/tutorial/flaskr",
-      "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /logout",
-      "kind": "handles",
-      "to": "route:GET /logout",
+      "to": "route:POST /auth/login",
       "weight": 1
     },
     {
@@ -319,9 +364,24 @@
         }
       ],
       "from": "module:examples/tutorial/flaskr",
-      "id": "edge:handles:module:examples/tutorial/flaskr->route:GET /register",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:POST /auth/register",
       "kind": "handles",
-      "to": "route:GET /register",
+      "to": "route:POST /auth/register",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 60,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 60,
+          "token": "/create"
+        }
+      ],
+      "from": "module:examples/tutorial/flaskr",
+      "id": "edge:handles:module:examples/tutorial/flaskr->route:POST /create",
+      "kind": "handles",
+      "to": "route:POST /create",
       "weight": 1
     },
     {
@@ -2011,6 +2071,18 @@
         },
         {
           "endLine": 6,
+          "path": "src/flask/json/__init__.py",
+          "startLine": 6,
+          "token": "..globals"
+        },
+        {
+          "endLine": 10,
+          "path": "src/flask/json/__init__.py",
+          "startLine": 10,
+          "token": "..wrappers"
+        },
+        {
+          "endLine": 6,
           "path": "src/flask/json/provider.py",
           "startLine": 6,
           "token": "typing"
@@ -2026,7 +2098,22 @@
       "id": "edge:imports:module:src/flask/json->module:src/flask",
       "kind": "imports",
       "to": "module:src/flask",
-      "weight": 3
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 16,
+          "path": "src/flask/json/provider.py",
+          "startLine": 16,
+          "token": "..sansio.app"
+        }
+      ],
+      "from": "module:src/flask/json",
+      "id": "edge:imports:module:src/flask/json->module:src/flask/sansio",
+      "kind": "imports",
+      "to": "module:src/flask/sansio",
+      "weight": 1
     },
     {
       "evidence": [
@@ -2208,23 +2295,134 @@
           "token": "typing"
         },
         {
+          "endLine": 21,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 21,
+          "token": ".."
+        },
+        {
+          "endLine": 22,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 22,
+          "token": "..config"
+        },
+        {
+          "endLine": 23,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 23,
+          "token": "..config"
+        },
+        {
+          "endLine": 24,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 24,
+          "token": "..ctx"
+        },
+        {
+          "endLine": 25,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 25,
+          "token": "..helpers"
+        },
+        {
+          "endLine": 26,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 26,
+          "token": "..helpers"
+        },
+        {
+          "endLine": 29,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 29,
+          "token": "..logging"
+        },
+        {
+          "endLine": 30,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 30,
+          "token": "..templating"
+        },
+        {
+          "endLine": 31,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 31,
+          "token": "..templating"
+        },
+        {
+          "endLine": 40,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 40,
+          "token": "..testing"
+        },
+        {
+          "endLine": 41,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 41,
+          "token": "..testing"
+        },
+        {
           "endLine": 4,
           "path": "src/flask/sansio/blueprints.py",
           "startLine": 4,
           "token": "typing"
         },
         {
+          "endLine": 8,
+          "path": "src/flask/sansio/blueprints.py",
+          "startLine": 8,
+          "token": ".."
+        },
+        {
           "endLine": 7,
           "path": "src/flask/sansio/scaffold.py",
           "startLine": 7,
           "token": "typing"
+        },
+        {
+          "endLine": 17,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 17,
+          "token": ".."
+        },
+        {
+          "endLine": 18,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 18,
+          "token": "..helpers"
+        },
+        {
+          "endLine": 19,
+          "path": "src/flask/sansio/scaffold.py",
+          "startLine": 19,
+          "token": "..templating"
         }
       ],
       "from": "module:src/flask/sansio",
       "id": "edge:imports:module:src/flask/sansio->module:src/flask",
       "kind": "imports",
       "to": "module:src/flask",
-      "weight": 4
+      "weight": 19
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 27,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 27,
+          "token": "..json.provider"
+        },
+        {
+          "endLine": 28,
+          "path": "src/flask/sansio/app.py",
+          "startLine": 28,
+          "token": "..json.provider"
+        }
+      ],
+      "from": "module:src/flask/sansio",
+      "id": "edge:imports:module:src/flask/sansio->module:src/flask/json",
+      "kind": "imports",
+      "to": "module:src/flask/json",
+      "weight": 2
     },
     {
       "evidence": [
@@ -2553,9 +2751,11 @@
   ],
   "errors": [],
   "meta": {
+    "nodeCap": 150,
     "owner": "pallets",
     "repo": "flask",
-    "sha": "49943b5a94413a530761350f04e896f76e8d620e"
+    "sha": "49943b5a94413a530761350f04e896f76e8d620e",
+    "skipped": []
   },
   "nodes": [
     {
@@ -4816,22 +5016,6 @@
     {
       "evidence": [
         {
-          "endLine": 113,
-          "path": "examples/tutorial/flaskr/blog.py",
-          "startLine": 113,
-          "token": "/<int:id>/delete"
-        }
-      ],
-      "files": [
-        "examples/tutorial/flaskr/blog.py"
-      ],
-      "id": "route:GET /<int:id>/delete",
-      "kind": "route",
-      "label": "GET /<int:id>/delete"
-    },
-    {
-      "evidence": [
-        {
           "endLine": 86,
           "path": "examples/tutorial/flaskr/blog.py",
           "startLine": 86,
@@ -4844,6 +5028,54 @@
       "id": "route:GET /<int:id>/update",
       "kind": "route",
       "label": "GET /<int:id>/update"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 84,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 84,
+          "token": "/login"
+        }
+      ],
+      "files": [
+        "examples/tutorial/flaskr/auth.py"
+      ],
+      "id": "route:GET /auth/login",
+      "kind": "route",
+      "label": "GET /auth/login"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 112,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 112,
+          "token": "/logout"
+        }
+      ],
+      "files": [
+        "examples/tutorial/flaskr/auth.py"
+      ],
+      "id": "route:GET /auth/logout",
+      "kind": "route",
+      "label": "GET /auth/logout"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 46,
+          "path": "examples/tutorial/flaskr/auth.py",
+          "startLine": 46,
+          "token": "/register"
+        }
+      ],
+      "files": [
+        "examples/tutorial/flaskr/auth.py"
+      ],
+      "id": "route:GET /auth/register",
+      "kind": "route",
+      "label": "GET /auth/register"
     },
     {
       "evidence": [
@@ -4880,6 +5112,70 @@
     {
       "evidence": [
         {
+          "endLine": 10,
+          "path": "examples/celery/src/task_app/views.py",
+          "startLine": 10,
+          "token": "/result/<id>"
+        }
+      ],
+      "files": [
+        "examples/celery/src/task_app/views.py"
+      ],
+      "id": "route:GET /tasks/result/<id>",
+      "kind": "route",
+      "label": "GET /tasks/result/<id>"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 113,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 113,
+          "token": "/<int:id>/delete"
+        }
+      ],
+      "files": [
+        "examples/tutorial/flaskr/blog.py"
+      ],
+      "id": "route:POST /<int:id>/delete",
+      "kind": "route",
+      "label": "POST /<int:id>/delete"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 86,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 86,
+          "token": "/<int:id>/update"
+        }
+      ],
+      "files": [
+        "examples/tutorial/flaskr/blog.py"
+      ],
+      "id": "route:POST /<int:id>/update",
+      "kind": "route",
+      "label": "POST /<int:id>/update"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 14,
+          "path": "examples/javascript/js_example/views.py",
+          "startLine": 14,
+          "token": "/add"
+        }
+      ],
+      "files": [
+        "examples/javascript/js_example/views.py"
+      ],
+      "id": "route:POST /add",
+      "kind": "route",
+      "label": "POST /add"
+    },
+    {
+      "evidence": [
+        {
           "endLine": 84,
           "path": "examples/tutorial/flaskr/auth.py",
           "startLine": 84,
@@ -4889,25 +5185,9 @@
       "files": [
         "examples/tutorial/flaskr/auth.py"
       ],
-      "id": "route:GET /login",
+      "id": "route:POST /auth/login",
       "kind": "route",
-      "label": "GET /login"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 112,
-          "path": "examples/tutorial/flaskr/auth.py",
-          "startLine": 112,
-          "token": "/logout"
-        }
-      ],
-      "files": [
-        "examples/tutorial/flaskr/auth.py"
-      ],
-      "id": "route:GET /logout",
-      "kind": "route",
-      "label": "GET /logout"
+      "label": "POST /auth/login"
     },
     {
       "evidence": [
@@ -4921,25 +5201,25 @@
       "files": [
         "examples/tutorial/flaskr/auth.py"
       ],
-      "id": "route:GET /register",
+      "id": "route:POST /auth/register",
       "kind": "route",
-      "label": "GET /register"
+      "label": "POST /auth/register"
     },
     {
       "evidence": [
         {
-          "endLine": 10,
-          "path": "examples/celery/src/task_app/views.py",
-          "startLine": 10,
-          "token": "/result/<id>"
+          "endLine": 60,
+          "path": "examples/tutorial/flaskr/blog.py",
+          "startLine": 60,
+          "token": "/create"
         }
       ],
       "files": [
-        "examples/celery/src/task_app/views.py"
+        "examples/tutorial/flaskr/blog.py"
       ],
-      "id": "route:GET /result/<id>",
+      "id": "route:POST /create",
       "kind": "route",
-      "label": "GET /result/<id>"
+      "label": "POST /create"
     },
     {
       "evidence": [
@@ -4948,21 +5228,14 @@
           "path": "examples/celery/src/task_app/views.py",
           "startLine": 21,
           "token": "/add"
-        },
-        {
-          "endLine": 14,
-          "path": "examples/javascript/js_example/views.py",
-          "startLine": 14,
-          "token": "/add"
         }
       ],
       "files": [
-        "examples/celery/src/task_app/views.py",
-        "examples/javascript/js_example/views.py"
+        "examples/celery/src/task_app/views.py"
       ],
-      "id": "route:POST /add",
+      "id": "route:POST /tasks/add",
       "kind": "route",
-      "label": "POST /add"
+      "label": "POST /tasks/add"
     },
     {
       "evidence": [
@@ -4976,9 +5249,9 @@
       "files": [
         "examples/celery/src/task_app/views.py"
       ],
-      "id": "route:POST /block",
+      "id": "route:POST /tasks/block",
       "kind": "route",
-      "label": "POST /block"
+      "label": "POST /tasks/block"
     },
     {
       "evidence": [
@@ -4992,9 +5265,9 @@
       "files": [
         "examples/celery/src/task_app/views.py"
       ],
-      "id": "route:POST /process",
+      "id": "route:POST /tasks/process",
       "kind": "route",
-      "label": "POST /process"
+      "label": "POST /tasks/process"
     }
   ]
 }

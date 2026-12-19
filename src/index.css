@@ -34,6 +34,16 @@ body,
 
 .canvas {
   min-height: 0;
+  position: relative;
+}
+
+.canvas-hit {
+  position: absolute;
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .inspector {

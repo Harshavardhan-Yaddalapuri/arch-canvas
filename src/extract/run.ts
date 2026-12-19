@@ -22,12 +22,15 @@ export function extractWithParser(lang: Lang, path: string, source: string): Fil
     }
     if (tree.rootNode.hasError) {
       empty.error = "syntax error";
+      tree.delete();
+      return empty;
     }
     if (lang === "python") {
       fillPython(tree.rootNode, path, source, empty);
     } else {
       fillJs(tree.rootNode, path, source, empty);
     }
+    applyLocalPrefixes(lang, source, empty);
     empty.definitions.push(leadDefinition(path, source));
     tree.delete();
     return empty;
@@ -134,6 +137,17 @@ function fillJs(root: Node, path: string, source: string, facts: FileFacts): voi
       if (fn.text === "fetch") {
         const first = firstString(args);
         if (first) pushExternal(facts, first.value, "fetch", path, first.node);
+      }
+      if (fn.text === "import") {
+        const first = firstString(args);
+        if (first) {
+          facts.imports.push({
+            specifier: first.value,
+            token: first.value,
+            span: spanOf(path, first.node),
+          });
+          noteJsImport(first.value, path, first.node, facts);
+        }
       }
       if (fn.text === "drizzle") {
         facts.stores.push(store("drizzle", "drizzle", "define", path, node, "drizzle"));
@@ -401,13 +415,17 @@ function notePyDecorator(node: Node, path: string, source: string, facts: FileFa
         ? "flask"
         : "fastapi"
       : "flask";
-    facts.routes.push({
-      method: methodRaw.toLowerCase() === "route" ? flaskMethods(text) : method,
-      path: route[2] ?? "/",
-      framework: methodRaw.toLowerCase() === "route" ? "flask" : framework === "flask" && methodRaw.toLowerCase() !== "route" ? "fastapi" : framework,
-      token: route[2] ?? "/",
-      span: spanOf(path, node),
-    });
+    const routePath = route[2] ?? "/";
+    const methods = methodRaw.toLowerCase() === "route" ? flaskMethodList(text) : [method];
+    for (const verb of methods) {
+      facts.routes.push({
+        method: verb,
+        path: routePath,
+        framework: methodRaw.toLowerCase() === "route" ? "flask" : framework === "flask" && methodRaw.toLowerCase() !== "route" ? "fastapi" : framework,
+        token: routePath,
+        span: spanOf(path, node),
+      });
+    }
   }
   if (/@(?:[\w.]+\.)?(?:task|shared_task)\b/.test(text) || /@job\b/.test(text)) {
     const next = node.nextNamedSibling;
@@ -428,10 +446,133 @@ function notePyDecorator(node: Node, path: string, source: string, facts: FileFa
 }
 
 function flaskMethods(text: string): string {
-  const match = text.match(/methods\s*=\s*\[([^\]]+)\]/);
-  if (!match?.[1]) return "GET";
-  const first = match[1].match(/['"]([A-Za-z]+)['"]/);
-  return (first?.[1] ?? "GET").toUpperCase();
+  return flaskMethodList(text)[0] ?? "GET";
+}
+
+function flaskMethodList(text: string): string[] {
+  const match = text.match(/methods\s*=\s*[[(]([^\])]+)[\])]/);
+  if (!match?.[1]) return ["GET"];
+  const found = [...match[1].matchAll(/['"]([A-Za-z]+)['"]/g)].map((m) => (m[1] ?? "GET").toUpperCase());
+  return found.length > 0 ? found : ["GET"];
+}
+
+function applyLocalPrefixes(lang: Lang, source: string, facts: FileFacts): void {
+  if (facts.routes.length === 0) return;
+  if (lang === "python") {
+    const routerPrefixes = new Map<string, { prefix: string; literal: boolean; line: number }>();
+    for (const match of source.matchAll(/(\w+)\s*=\s*APIRouter\(([^)]*)\)/g)) {
+      const name = match[1] ?? "";
+      const prefix = namedStringArg(match[2] ?? "", "prefix");
+      routerPrefixes.set(name, {
+        prefix: prefix ?? "",
+        literal: prefix !== null || !/\bprefix\s*=/.test(match[2] ?? ""),
+        line: lineOfIndex(source, match.index ?? 0),
+      });
+    }
+    for (const match of source.matchAll(/(\w+)\s*=\s*Blueprint\(([^)]*)\)/g)) {
+      const name = match[1] ?? "";
+      const prefix = namedStringArg(match[2] ?? "", "url_prefix");
+      routerPrefixes.set(name, {
+        prefix: prefix ?? "",
+        literal: prefix !== null || !/\burl_prefix\s*=/.test(match[2] ?? ""),
+        line: lineOfIndex(source, match.index ?? 0),
+      });
+    }
+    for (const route of facts.routes) {
+      const line = source.split(/\n/)[route.span.startLine - 1] ?? "";
+      const owner = line.match(/@(\w+)\./)?.[1];
+      if (!owner) continue;
+      const info = routerPrefixes.get(owner);
+      if (!info) continue;
+      if (!info.literal) {
+        route.prefixUnresolved = true;
+        route.prefixEvidence = [
+          { path: facts.path, startLine: info.line, endLine: info.line },
+          route.span,
+        ];
+        continue;
+      }
+      if (info.prefix) route.path = joinRoute(info.prefix, route.path);
+    }
+    return;
+  }
+
+  const registerBlocks: { start: number; end: number; prefix: string; literal: boolean; line: number }[] = [];
+  for (const match of source.matchAll(/\.register\s*\(/g)) {
+    const start = match.index ?? 0;
+    const slice = source.slice(start, start + 800);
+    const prefix = namedStringArg(slice, "prefix");
+    const hasPrefixKey = /\bprefix\s*:/.test(slice);
+    const line = lineOfIndex(source, start);
+    const fnStart = source.indexOf("{", start);
+    if (fnStart < 0) continue;
+    const fnEnd = matchingBrace(source, fnStart);
+    registerBlocks.push({
+      start: lineOfIndex(source, fnStart),
+      end: lineOfIndex(source, fnEnd),
+      prefix: prefix ?? "",
+      literal: prefix !== null || !hasPrefixKey,
+      line,
+    });
+  }
+  const useMounts: { prefix: string; line: number }[] = [];
+  for (const match of source.matchAll(/\.use\(\s*['"]([^'"]+)['"]\s*,/g)) {
+    useMounts.push({ prefix: match[1] ?? "", line: lineOfIndex(source, match.index ?? 0) });
+  }
+  const honoMounts: { prefix: string; line: number }[] = [];
+  for (const match of source.matchAll(/\.route\(\s*['"]([^'"]+)['"]\s*,/g)) {
+    honoMounts.push({ prefix: match[1] ?? "", line: lineOfIndex(source, match.index ?? 0) });
+  }
+  const base = source.match(/\.basePath\(\s*['"]([^'"]+)['"]\s*\)/);
+  for (const route of facts.routes) {
+    const block = registerBlocks.find((b) => route.span.startLine >= b.start && route.span.startLine <= b.end);
+    if (block) {
+      if (!block.literal) {
+        route.prefixUnresolved = true;
+        route.prefixEvidence = [
+          { path: facts.path, startLine: block.line, endLine: block.line },
+          route.span,
+        ];
+      } else if (block.prefix) {
+        route.path = joinRoute(block.prefix, route.path);
+      }
+    }
+    if (base?.[1]) route.path = joinRoute(base[1], route.path);
+    if (honoMounts.length === 1 && honoMounts[0]?.prefix) {
+      route.path = joinRoute(honoMounts[0].prefix, route.path);
+    }
+    if (useMounts.length === 1 && useMounts[0]?.prefix) {
+      route.path = joinRoute(useMounts[0].prefix, route.path);
+    }
+  }
+}
+
+function namedStringArg(text: string, name: string): string | null {
+  const match = text.match(new RegExp(`${name}\\s*[:=]\\s*['"]([^'"]+)['"]`));
+  return match?.[1] ?? null;
+}
+
+function joinRoute(prefix: string, path: string): string {
+  const left = prefix.endsWith("/") ? prefix.slice(0, -1) : prefix;
+  const right = path.startsWith("/") ? path : `/${path}`;
+  if (right === "/") return left ? `${left}/` : "/";
+  return `${left}${right}`;
+}
+
+function lineOfIndex(source: string, index: number): number {
+  return source.slice(0, index).split(/\n/).length;
+}
+
+function matchingBrace(source: string, openIdx: number): number {
+  let depth = 0;
+  for (let i = openIdx; i < source.length; i += 1) {
+    if (source[i] === "{") depth += 1;
+    if (source[i] === "}") {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return source.length - 1;
 }
 
 function notePyClass(node: Node, path: string, facts: FileFacts): void {

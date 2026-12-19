@@ -100,7 +100,16 @@
           "path": "examples/route-prefix.js",
           "startLine": 20,
           "token": "/hello"
-        },
+        }
+      ],
+      "from": "module:examples",
+      "id": "edge:handles:module:examples->route:GET /english/hello",
+      "kind": "handles",
+      "to": "route:GET /english/hello",
+      "weight": 1
+    },
+    {
+      "evidence": [
         {
           "endLine": 28,
           "path": "examples/route-prefix.js",
@@ -109,10 +118,10 @@
         }
       ],
       "from": "module:examples",
-      "id": "edge:handles:module:examples->route:GET /hello",
+      "id": "edge:handles:module:examples->route:GET /italian/hello",
       "kind": "handles",
-      "to": "route:GET /hello",
-      "weight": 2
+      "to": "route:GET /italian/hello",
+      "weight": 1
     },
     {
       "evidence": [
@@ -1512,9 +1521,11 @@
   ],
   "errors": [],
   "meta": {
+    "nodeCap": 150,
     "owner": "fastify",
     "repo": "fastify",
-    "sha": "af612e69ae7fcd8bdc797e53922dc11f9066e663"
+    "sha": "af612e69ae7fcd8bdc797e53922dc11f9066e663",
+    "skipped": []
   },
   "nodes": [
     {
@@ -3067,7 +3078,17 @@
           "path": "examples/route-prefix.js",
           "startLine": 20,
           "token": "/hello"
-        },
+        }
+      ],
+      "files": [
+        "examples/route-prefix.js"
+      ],
+      "id": "route:GET /english/hello",
+      "kind": "route",
+      "label": "GET /english/hello"
+    },
+    {
+      "evidence": [
         {
           "endLine": 28,
           "path": "examples/route-prefix.js",
@@ -3078,9 +3099,9 @@
       "files": [
         "examples/route-prefix.js"
       ],
-      "id": "route:GET /hello",
+      "id": "route:GET /italian/hello",
       "kind": "route",
-      "label": "GET /hello"
+      "label": "GET /italian/hello"
     },
     {
       "evidence": [

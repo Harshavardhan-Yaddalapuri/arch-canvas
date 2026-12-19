@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { graphToScene } from "../../src/scene.ts";
+import { graphToSkeletons } from "../../src/skeletons.ts";
 import { layoutGraph } from "../../src/layout.ts";
 import type { Graph } from "../../src/types.ts";
 
@@ -34,10 +34,10 @@ const graph: Graph = {
   errors: [],
 };
 
-describe("graphToScene", () => {
+describe("graphToSkeletons", () => {
   it("maps every element back to a node or edge and covers every node and edge", () => {
     const layout = layoutGraph(graph);
-    const elements = graphToScene(graph, layout);
+    const elements = graphToSkeletons(graph, layout);
     const ids = new Set(elements.map((el) => String(el.customData?.archId ?? "")));
     for (const node of graph.nodes) {
       expect(ids.has(node.id)).toBe(true);

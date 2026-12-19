@@ -84,9 +84,11 @@
   ],
   "errors": [],
   "meta": {
+    "nodeCap": 150,
     "owner": "fixture",
     "repo": "fx-express",
-    "sha": "fixture"
+    "sha": "fixture",
+    "skipped": []
   },
   "nodes": [
     {

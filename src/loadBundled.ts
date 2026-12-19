@@ -51,7 +51,33 @@ function isGraph(value: unknown): value is Graph {
   if (typeof value.meta.owner !== "string" || typeof value.meta.repo !== "string" || typeof value.meta.sha !== "string") {
     return false;
   }
-  return Array.isArray(value.nodes) && Array.isArray(value.edges) && Array.isArray(value.errors);
+  if (!Array.isArray(value.nodes) || !Array.isArray(value.edges) || !Array.isArray(value.errors)) {
+    return false;
+  }
+  return value.nodes.every(isNode) && value.edges.every(isEdge);
+}
+
+function isNode(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.id === "string" &&
+    typeof value.kind === "string" &&
+    typeof value.label === "string" &&
+    Array.isArray(value.files) &&
+    Array.isArray(value.evidence)
+  );
+}
+
+function isEdge(value: unknown): boolean {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.id === "string" &&
+    typeof value.from === "string" &&
+    typeof value.to === "string" &&
+    typeof value.kind === "string" &&
+    typeof value.weight === "number" &&
+    Array.isArray(value.evidence)
+  );
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

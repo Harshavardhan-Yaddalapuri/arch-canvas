@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, existsSync } from "node:fs";
+import { cpSync, mkdirSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,4 +29,28 @@ cpSync(join(root, "node_modules/@excalidraw/excalidraw/dist/prod/fonts"), join(p
 
 if (existsSync(join(root, "bundled"))) {
   cpSync(join(root, "bundled"), join(pub, "bundled"), { recursive: true });
+  writeBundledFileLists(join(root, "bundled"), join(pub, "bundled"));
+}
+
+function writeBundledFileLists(fromRoot, toRoot) {
+  const manifestPath = join(fromRoot, "manifest.json");
+  if (!existsSync(manifestPath)) return;
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  for (const repo of manifest.repos ?? []) {
+    const srcRoot = join(fromRoot, repo.id, "src");
+    if (!existsSync(srcRoot)) continue;
+    const files = listFiles(srcRoot).sort();
+    writeFileSync(join(toRoot, repo.id, "files.json"), `${JSON.stringify(files, null, 2)}\n`);
+  }
+}
+
+function listFiles(dir, prefix = "") {
+  const out = [];
+  for (const name of readdirSync(dir).sort()) {
+    const full = join(dir, name);
+    const rel = prefix ? `${prefix}/${name}` : name;
+    if (statSync(full).isDirectory()) out.push(...listFiles(full, rel));
+    else out.push(rel);
+  }
+  return out;
 }

@@ -14,8 +14,9 @@ This document matches the C1 code.
 | `src/parseFiles.ts` | parse a file list | `parseFiles(files, wasmDir)` |
 | `src/graph.ts` | resolve imports and emit Graph | `buildGraph(files, meta, tsconfig?)` |
 | `src/layout.ts` | deterministic grid | `layoutGraph(graph): Layout` |
-| `src/scene.ts` | Excalidraw elements with customData | `graphToScene(graph, layout)` |
-| `src/skeletons.ts` | Excalidraw skeleton conversion for the canvas | `graphToSkeletons(graph, layout)` |
+| `src/skeletons.ts` | the only scene seam used by the page | `graphToSkeletons(graph, layout)` |
+| `src/rederive.ts` | browser re-derive through the parser worker | `rederiveBundledGraph(repo)` |
+| `src/citation.ts` | tight citation check | `citationSpanValid(span, lines, factKind)` |
 | `src/worker/handle.ts` | worker protocol | `handleWorkerMessage(message, wasmDir)` |
 | `src/loadBundled.ts` | fetch committed graphs | `loadManifest()`, `loadBundledGraph(id)` |
 | `src/github.ts` | citation URLs | `githubBlobUrl(meta, evidence)` |
@@ -61,7 +62,7 @@ sequenceDiagram
   Inspector->>User: github.com blob links at pinned SHA
 ```
 
-C1 inspector uses node buttons that share the same graph ids as canvas elements. Canvas selection wiring is a C2 polish item if Excalidraw click events are needed.
+The inspector lists every node and filters by id, label, or kind. Canvas selection opens the same evidence list.
 
 ## Worker message contract
 
@@ -87,7 +88,7 @@ stateDiagram-v2
 
 - extract: `tests/unit/extract.test.ts`
 - buildGraph: `tests/unit/graph.test.ts`
-- graphToScene: `tests/unit/scene.test.ts`
+- graphToSkeletons: `tests/unit/scene.test.ts`
 - worker: `tests/integration/worker.test.ts`
 - bundle fixture: `tests/integration/bundle.test.ts`
 - page: `e2e/app.spec.ts`

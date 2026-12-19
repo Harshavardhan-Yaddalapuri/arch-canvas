@@ -1,6 +1,7 @@
 import { parseFiles } from "../src/parseFiles.ts";
 import { buildGraph } from "../src/graph.ts";
 import { isSourcePath } from "../src/lang.ts";
+import { tsconfigFromFiles } from "../src/tsconfig.ts";
 import type { Graph, GraphMeta } from "../src/types.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -15,32 +16,7 @@ export async function bundleDir(opts: {
   const files = collectSources(opts.root);
   const facts = await parseFiles(files, opts.wasmDir);
   const meta: GraphMeta = { owner: opts.owner, repo: opts.repo, sha: opts.sha };
-  return buildGraph(facts, meta, loadTsConfig(opts.root));
-}
-
-function loadTsConfig(root: string): { compilerOptions?: { baseUrl?: string; paths?: Record<string, string[]> } } | undefined {
-  for (const rel of ["tsconfig.json", "frontend/tsconfig.json"]) {
-    const full = join(root, rel);
-    try {
-      const raw = JSON.parse(readFileSync(full, "utf8")) as {
-        compilerOptions?: { baseUrl?: string; paths?: Record<string, string[]> };
-      };
-      const dir = rel.includes("/") ? rel.slice(0, rel.lastIndexOf("/")) : ".";
-      const paths = raw.compilerOptions?.paths;
-      if (!paths) continue;
-      const rewritten: Record<string, string[]> = {};
-      for (const key of Object.keys(paths)) {
-        rewritten[key] = (paths[key] ?? []).map((p) => {
-          const cleaned = p.replace(/^\.\//, "");
-          return dir === "." ? cleaned : `${dir}/${cleaned}`;
-        });
-      }
-      return { compilerOptions: { baseUrl: ".", paths: rewritten } };
-    } catch {
-      continue;
-    }
-  }
-  return undefined;
+  return buildGraph(facts, meta, tsconfigFromFiles(files));
 }
 
 export function collectSources(root: string, prefix = ""): { path: string; source: string }[] {
