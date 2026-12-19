@@ -786,36 +786,6 @@
     {
       "evidence": [
         {
-          "endLine": 13,
-          "path": "src/context.ts",
-          "startLine": 13,
-          "token": "./utils/headers"
-        },
-        {
-          "endLine": 14,
-          "path": "src/context.ts",
-          "startLine": 14,
-          "token": "./utils/html"
-        },
-        {
-          "endLine": 15,
-          "path": "src/context.ts",
-          "startLine": 15,
-          "token": "./utils/http-status"
-        },
-        {
-          "endLine": 16,
-          "path": "src/context.ts",
-          "startLine": 16,
-          "token": "./utils/mime"
-        },
-        {
-          "endLine": 17,
-          "path": "src/context.ts",
-          "startLine": 17,
-          "token": "./utils/types"
-        },
-        {
           "endLine": 28,
           "path": "src/hono-base.ts",
           "startLine": 28,
@@ -862,31 +832,13 @@
           "path": "src/request.ts",
           "startLine": 18,
           "token": "./utils/url"
-        },
-        {
-          "endLine": 9,
-          "path": "src/types.ts",
-          "startLine": 9,
-          "token": "./utils/headers"
-        },
-        {
-          "endLine": 10,
-          "path": "src/types.ts",
-          "startLine": 10,
-          "token": "./utils/http-status"
-        },
-        {
-          "endLine": 18,
-          "path": "src/types.ts",
-          "startLine": 18,
-          "token": "./utils/types"
         }
       ],
       "from": "module:src",
       "id": "edge:imports:module:src->module:src/utils",
       "kind": "imports",
       "to": "module:src/utils",
-      "weight": 16
+      "weight": 8
     },
     {
       "evidence": [
@@ -1185,96 +1137,6 @@
     {
       "evidence": [
         {
-          "endLine": 7,
-          "path": "src/helper/factory/index.ts",
-          "startLine": 7,
-          "token": "../../hono"
-        },
-        {
-          "endLine": 8,
-          "path": "src/helper/factory/index.ts",
-          "startLine": 8,
-          "token": "../../hono-base"
-        },
-        {
-          "endLine": 16,
-          "path": "src/helper/factory/index.ts",
-          "startLine": 16,
-          "token": "../../types"
-        }
-      ],
-      "from": "module:src/helper/factory",
-      "id": "edge:imports:module:src/helper/factory->module:src",
-      "kind": "imports",
-      "to": "module:src",
-      "weight": 3
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 17,
-          "path": "src/helper/factory/index.ts",
-          "startLine": 17,
-          "token": "../handler/define-handler"
-        },
-        {
-          "endLine": 18,
-          "path": "src/helper/factory/index.ts",
-          "startLine": 18,
-          "token": "../handler/define-handler"
-        },
-        {
-          "endLine": 19,
-          "path": "src/helper/factory/index.ts",
-          "startLine": 19,
-          "token": "../handler/define-middleware"
-        }
-      ],
-      "from": "module:src/helper/factory",
-      "id": "edge:imports:module:src/helper/factory->module:src/helper/handler",
-      "kind": "imports",
-      "to": "module:src/helper/handler",
-      "weight": 3
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 1,
-          "path": "src/helper/handler/compose-handlers.ts",
-          "startLine": 1,
-          "token": "../../compose"
-        },
-        {
-          "endLine": 2,
-          "path": "src/helper/handler/compose-handlers.ts",
-          "startLine": 2,
-          "token": "../../context"
-        },
-        {
-          "endLine": 12,
-          "path": "src/helper/handler/compose-handlers.ts",
-          "startLine": 12,
-          "token": "../../types"
-        },
-        {
-          "endLine": 1,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 1,
-          "token": "../../context"
-        },
-        {
-          "endLine": 2,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 2,
-          "token": "../../http-exception"
-        },
-        {
-          "endLine": 11,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 11,
-          "token": "../../types"
-        },
-        {
           "endLine": 1,
           "path": "src/helper/handler/define-middleware.ts",
           "startLine": 1,
@@ -1285,61 +1147,7 @@
       "id": "edge:imports:module:src/helper/handler->module:src",
       "kind": "imports",
       "to": "module:src",
-      "weight": 7
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 13,
-          "path": "src/helper/handler/compose-handlers.ts",
-          "startLine": 13,
-          "token": "../../utils/constants"
-        },
-        {
-          "endLine": 12,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 12,
-          "token": "../../utils/html"
-        },
-        {
-          "endLine": 13,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 13,
-          "token": "../../utils/http-status"
-        },
-        {
-          "endLine": 14,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 14,
-          "token": "../../utils/types"
-        }
-      ],
-      "from": "module:src/helper/handler",
-      "id": "edge:imports:module:src/helper/handler->module:src/utils",
-      "kind": "imports",
-      "to": "module:src/utils",
-      "weight": 4
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 15,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 15,
-          "token": "../../validator/utils"
-        },
-        {
-          "endLine": 16,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 16,
-          "token": "../../validator/validator"
-        }
-      ],
-      "from": "module:src/helper/handler",
-      "id": "edge:imports:module:src/helper/handler->module:src/validator",
-      "kind": "imports",
-      "to": "module:src/validator",
-      "weight": 2
+      "weight": 1
     },
     {
       "evidence": [
@@ -1461,18 +1269,6 @@
     {
       "evidence": [
         {
-          "endLine": 1,
-          "path": "src/helper/ssg/middleware.ts",
-          "startLine": 1,
-          "token": "../../context"
-        },
-        {
-          "endLine": 2,
-          "path": "src/helper/ssg/middleware.ts",
-          "startLine": 2,
-          "token": "../../types"
-        },
-        {
           "endLine": 2,
           "path": "src/helper/ssg/ssg.ts",
           "startLine": 2,
@@ -1507,7 +1303,7 @@
       "id": "edge:imports:module:src/helper/ssg->module:src",
       "kind": "imports",
       "to": "module:src",
-      "weight": 7
+      "weight": 5
     },
     {
       "evidence": [
@@ -1824,27 +1620,6 @@
     {
       "evidence": [
         {
-          "endLine": 11,
-          "path": "src/jsx/index.ts",
-          "startLine": 11,
-          "token": "./dom/hooks"
-        }
-      ],
-      "from": "module:src/jsx",
-      "id": "edge:imports:module:src/jsx->module:src/jsx/dom/hooks",
-      "kind": "imports",
-      "to": "module:src/jsx/dom/hooks",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 33,
-          "path": "src/jsx/index.ts",
-          "startLine": 33,
-          "token": "./hooks"
-        },
-        {
           "endLine": 8,
           "path": "src/jsx/types.ts",
           "startLine": 8,
@@ -1855,7 +1630,7 @@
       "id": "edge:imports:module:src/jsx->module:src/jsx/hooks",
       "kind": "imports",
       "to": "module:src/jsx/hooks",
-      "weight": 2
+      "weight": 1
     },
     {
       "evidence": [
@@ -2044,48 +1819,6 @@
         },
         {
           "endLine": 6,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 6,
-          "token": "../base"
-        },
-        {
-          "endLine": 7,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 7,
-          "token": "../base"
-        },
-        {
-          "endLine": 8,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 8,
-          "token": "../children"
-        },
-        {
-          "endLine": 9,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 9,
-          "token": "../constants"
-        },
-        {
-          "endLine": 10,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 10,
-          "token": "../context"
-        },
-        {
-          "endLine": 167,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 167,
-          "token": "../context"
-        },
-        {
-          "endLine": 169,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 169,
-          "token": "../types"
-        },
-        {
-          "endLine": 6,
           "path": "src/jsx/dom/jsx-dev-runtime.ts",
           "startLine": 6,
           "token": "../base"
@@ -2167,22 +1900,7 @@
       "id": "edge:imports:module:src/jsx/dom->module:src/jsx",
       "kind": "imports",
       "to": "module:src/jsx",
-      "weight": 29
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 35,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 35,
-          "token": "./hooks"
-        }
-      ],
-      "from": "module:src/jsx/dom",
-      "id": "edge:imports:module:src/jsx/dom->module:src/jsx/dom/hooks",
-      "kind": "imports",
-      "to": "module:src/jsx/dom/hooks",
-      "weight": 1
+      "weight": 22
     },
     {
       "evidence": [
@@ -2208,12 +1926,6 @@
           "token": "../hooks"
         },
         {
-          "endLine": 32,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 32,
-          "token": "../hooks"
-        },
-        {
           "endLine": 15,
           "path": "src/jsx/dom/render.ts",
           "startLine": 15,
@@ -2230,7 +1942,7 @@
       "id": "edge:imports:module:src/jsx/dom->module:src/jsx/hooks",
       "kind": "imports",
       "to": "module:src/jsx/hooks",
-      "weight": 4
+      "weight": 3
     },
     {
       "evidence": [
@@ -2402,48 +2114,6 @@
       "kind": "imports",
       "to": "module:src/jsx/intrinsic-element",
       "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 1,
-          "path": "src/jsx/hooks/index.ts",
-          "startLine": 1,
-          "token": "../base"
-        },
-        {
-          "endLine": 2,
-          "path": "src/jsx/hooks/index.ts",
-          "startLine": 2,
-          "token": "../constants"
-        }
-      ],
-      "from": "module:src/jsx/hooks",
-      "id": "edge:imports:module:src/jsx/hooks->module:src/jsx",
-      "kind": "imports",
-      "to": "module:src/jsx",
-      "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 3,
-          "path": "src/jsx/hooks/index.ts",
-          "startLine": 3,
-          "token": "../dom/render"
-        },
-        {
-          "endLine": 4,
-          "path": "src/jsx/hooks/index.ts",
-          "startLine": 4,
-          "token": "../dom/render"
-        }
-      ],
-      "from": "module:src/jsx/hooks",
-      "id": "edge:imports:module:src/jsx/hooks->module:src/jsx/dom",
-      "kind": "imports",
-      "to": "module:src/jsx/dom",
-      "weight": 2
     },
     {
       "evidence": [
@@ -4074,12 +3744,6 @@
     {
       "evidence": [
         {
-          "endLine": 6,
-          "path": "src/utils/body.ts",
-          "startLine": 6,
-          "token": "../request"
-        },
-        {
           "endLine": 1,
           "path": "src/utils/mount.ts",
           "startLine": 1,
@@ -4096,7 +3760,7 @@
       "id": "edge:imports:module:src/utils->module:src",
       "kind": "imports",
       "to": "module:src",
-      "weight": 3
+      "weight": 2
     },
     {
       "evidence": [
@@ -4283,9 +3947,22 @@
     }
   ],
   "meta": {
+    "nodeCap": 150,
     "owner": "honojs",
     "repo": "hono",
-    "sha": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6"
+    "sha": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6",
+    "skipped": [
+      "src/context.ts",
+      "src/helper/factory/index.ts",
+      "src/helper/handler/compose-handlers.ts",
+      "src/helper/handler/define-handler.ts",
+      "src/helper/ssg/middleware.ts",
+      "src/jsx/dom/index.ts",
+      "src/jsx/hooks/index.ts",
+      "src/jsx/index.ts",
+      "src/types.ts",
+      "src/utils/body.ts"
+    ]
   },
   "nodes": [
     {
@@ -4833,12 +4510,6 @@
         },
         {
           "endLine": 1,
-          "path": "src/context.ts",
-          "startLine": 1,
-          "token": "import { HonoRequest } f"
-        },
-        {
-          "endLine": 1,
           "path": "src/hono-base.ts",
           "startLine": 1,
           "token": "/**"
@@ -4872,24 +4543,16 @@
           "path": "src/router.ts",
           "startLine": 1,
           "token": "/**"
-        },
-        {
-          "endLine": 1,
-          "path": "src/types.ts",
-          "startLine": 1,
-          "token": "/**"
         }
       ],
       "files": [
         "src/compose.ts",
-        "src/context.ts",
         "src/hono-base.ts",
         "src/hono.ts",
         "src/http-exception.ts",
         "src/index.ts",
         "src/request.ts",
-        "src/router.ts",
-        "src/types.ts"
+        "src/router.ts"
       ],
       "id": "module:src",
       "kind": "module",
@@ -5060,34 +4723,6 @@
       "evidence": [
         {
           "endLine": 1,
-          "path": "src/helper/factory/index.ts",
-          "startLine": 1,
-          "token": "/**"
-        }
-      ],
-      "files": [
-        "src/helper/factory/index.ts"
-      ],
-      "id": "module:src/helper/factory",
-      "kind": "module",
-      "label": "src/helper/factory"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 1,
-          "path": "src/helper/handler/compose-handlers.ts",
-          "startLine": 1,
-          "token": "import { toError } from "
-        },
-        {
-          "endLine": 1,
-          "path": "src/helper/handler/define-handler.ts",
-          "startLine": 1,
-          "token": "import type { Context } "
-        },
-        {
-          "endLine": 1,
           "path": "src/helper/handler/define-middleware.ts",
           "startLine": 1,
           "token": "import type { Env, Handl"
@@ -5100,8 +4735,6 @@
         }
       ],
       "files": [
-        "src/helper/handler/compose-handlers.ts",
-        "src/helper/handler/define-handler.ts",
         "src/helper/handler/define-middleware.ts",
         "src/helper/handler/index.ts"
       ],
@@ -5167,12 +4800,6 @@
         },
         {
           "endLine": 1,
-          "path": "src/helper/ssg/middleware.ts",
-          "startLine": 1,
-          "token": "import type { Context } "
-        },
-        {
-          "endLine": 1,
           "path": "src/helper/ssg/plugins.ts",
           "startLine": 1,
           "token": "import { html } from '.."
@@ -5192,7 +4819,6 @@
       ],
       "files": [
         "src/helper/ssg/index.ts",
-        "src/helper/ssg/middleware.ts",
         "src/helper/ssg/plugins.ts",
         "src/helper/ssg/ssg.ts",
         "src/helper/ssg/utils.ts"
@@ -5311,12 +4937,6 @@
         },
         {
           "endLine": 1,
-          "path": "src/jsx/index.ts",
-          "startLine": 1,
-          "token": "/**"
-        },
-        {
-          "endLine": 1,
           "path": "src/jsx/intrinsic-elements.ts",
           "startLine": 1,
           "token": "/* eslint-disable @types"
@@ -5358,7 +4978,6 @@
         "src/jsx/components.ts",
         "src/jsx/constants.ts",
         "src/jsx/context.ts",
-        "src/jsx/index.ts",
         "src/jsx/intrinsic-elements.ts",
         "src/jsx/jsx-dev-runtime.ts",
         "src/jsx/jsx-runtime.ts",
@@ -5398,12 +5017,6 @@
         },
         {
           "endLine": 1,
-          "path": "src/jsx/dom/index.ts",
-          "startLine": 1,
-          "token": "/**"
-        },
-        {
-          "endLine": 1,
           "path": "src/jsx/dom/jsx-dev-runtime.ts",
           "startLine": 1,
           "token": "/**"
@@ -5438,7 +5051,6 @@
         "src/jsx/dom/components.ts",
         "src/jsx/dom/context.ts",
         "src/jsx/dom/css.ts",
-        "src/jsx/dom/index.ts",
         "src/jsx/dom/jsx-dev-runtime.ts",
         "src/jsx/dom/jsx-runtime.ts",
         "src/jsx/dom/render.ts",
@@ -5480,22 +5092,6 @@
       "id": "module:src/jsx/dom/intrinsic-element",
       "kind": "module",
       "label": "src/jsx/dom/intrinsic-element"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 1,
-          "path": "src/jsx/hooks/index.ts",
-          "startLine": 1,
-          "token": "import type { JSX } from"
-        }
-      ],
-      "files": [
-        "src/jsx/hooks/index.ts"
-      ],
-      "id": "module:src/jsx/hooks",
-      "kind": "module",
-      "label": "src/jsx/hooks"
     },
     {
       "evidence": [
@@ -6252,12 +5848,6 @@
         },
         {
           "endLine": 1,
-          "path": "src/utils/body.ts",
-          "startLine": 1,
-          "token": "/**"
-        },
-        {
-          "endLine": 1,
           "path": "src/utils/buffer.ts",
           "startLine": 1,
           "token": "/**"
@@ -6374,7 +5964,6 @@
       "files": [
         "src/utils/accept.ts",
         "src/utils/basic-auth.ts",
-        "src/utils/body.ts",
         "src/utils/buffer.ts",
         "src/utils/color.ts",
         "src/utils/compress.ts",

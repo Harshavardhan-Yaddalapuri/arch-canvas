@@ -73,7 +73,7 @@ flowchart LR
   L -.-> W --> X --> G --> Y
 ```
 
-C1 draws committed graph JSON. The worker, extractors, and builder still ship, and `pnpm bundle` runs that same code under Node to produce the committed graphs.
+C1 draws committed graph JSON for first paint. The page then offers **Re-derive in browser**, which starts the parser worker, loads only the grammars for languages in that repo, and rebuilds the graph from the bundled source. The rebuilt bytes must match `graph.json`.
 
 ## Key decisions
 
@@ -81,7 +81,7 @@ C1 draws committed graph JSON. The worker, extractors, and builder still ship, a
 |---|---|---|
 | Hosting shape | Static `dist/` only | Any server parse or API |
 | Parser | web-tree-sitter 0.27.3, wasm from the site | CDN wasm, server parse |
-| Diagram source in C1 | Prebuilt bundled graphs | Parse bundled source in the browser on every open |
+| Diagram source in C1 | Prebuilt bundled graphs for first paint, plus a browser re-derive | Parse bundled source in the browser before first paint |
 | Layout in C1 | Deterministic layered grid | ELK.js (C2). dagre unused |
 | Module grouping | Directory of the file. Root files use `.` | One node per file (too many nodes). First-segment grouping (too coarse for hono helpers) |
 | Bundle trim | Skip tests, docs, benchmarks, runtime-tests, perf-measures, build, hidden dirs, empty files, files over 1 MB. Keep flask examples | Shipping the full clone |
@@ -95,8 +95,8 @@ C1 draws committed graph JSON. The worker, extractors, and builder still ship, a
 Ambiguity calls, simplest reading:
 
 - Labels live at `labels/<repo>.json` as the C1 brief says, not `fixtures/labels/`.
-- Citation validity checks every span on bundled graph nodes and edges: the line range exists, and the cited text contains the matched token stored on the evidence.
-- Metrics precision and recall compare labeled edges to graph edges by `(from, to, kind)`.
+- Citation validity requires the token on the span start line, or inside a recorded multi-line span. A span longer than 30 lines fails unless the fact is a definition.
+- Metrics precision and recall score only edges whose endpoints sit inside the labeled scope. `(from, to, kind)` is the key. `pnpm metrics` re-extracts each bundled repo from committed source in shuffled file order and compares bytes with `graph.json`.
 - `pnpm bundle` may use the network. CI does not run it.
 - Go extraction is out of C1.
 - ELK, collapse/expand, loader, BYOK, and export are out of C1.
@@ -104,7 +104,7 @@ Ambiguity calls, simplest reading:
 ## Scaling and failure modes
 
 - Visible nodes stay at or under 150 by grouping into modules. A repo that still exceeds the cap keeps the 150 nodes with the most evidence and records the cut in the graph meta.
-- Parse errors in one file do not stop the rest. The file is skipped and listed in `graph.errors`.
+- Parse errors in one file do not stop the rest. The extractor emits no facts from that file. The path is listed in `graph.errors` and `graph.meta.skipped`.
 - Worker crash: the UI shows the error and keeps the last good map.
 - Missing bundled asset: the UI shows a load error. It does not fall back to GitHub in C1.
 - Grammar wasm 404: parse fails closed with a typed worker error.
@@ -120,7 +120,7 @@ Ambiguity calls, simplest reading:
 
 - `extract(lang, path, source): FileFacts`
 - `buildGraph(files, meta): Graph`
-- `graphToScene(graph, layout): ExcalidrawElement[]`
+- `graphToSkeletons(graph, layout)` is the only scene seam. The page converts those skeletons with Excalidraw.
 - Worker messages `{type:'parse', files}` to `{type:'facts'}` or `{type:'error'}`
 - `pnpm bundle` on a fixture dir with no network
 - Playwright against `vite preview` of `dist/`

@@ -3,21 +3,6 @@
     {
       "evidence": [
         {
-          "endLine": 132,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 132,
-          "token": "/me"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /me",
-      "kind": "handles",
-      "to": "route:DELETE /me",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
           "endLine": 99,
           "path": "backend/app/api/routes/items.py",
           "startLine": 99,
@@ -25,9 +10,24 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /{id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /items/{id}",
       "kind": "handles",
-      "to": "route:DELETE /{id}",
+      "to": "route:DELETE /items/{id}",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 132,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 132,
+          "token": "/me"
+        }
+      ],
+      "from": "module:backend/app/api/routes",
+      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /users/me",
+      "kind": "handles",
+      "to": "route:DELETE /users/me",
       "weight": 1
     },
     {
@@ -40,9 +40,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /{user_id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:DELETE /users/{user_id}",
       "kind": "handles",
-      "to": "route:DELETE /{user_id}",
+      "to": "route:DELETE /users/{user_id}",
       "weight": 1
     },
     {
@@ -52,48 +52,12 @@
           "path": "backend/app/api/routes/items.py",
           "startLine": 13,
           "token": "/"
-        },
-        {
-          "endLine": 36,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 32,
-          "token": "/"
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /items/",
       "kind": "handles",
-      "to": "route:GET /",
-      "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 29,
-          "path": "backend/app/api/routes/utils.py",
-          "startLine": 29,
-          "token": "/health-check/"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /health-check/",
-      "kind": "handles",
-      "to": "route:GET /health-check/",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 124,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 124,
-          "token": "/me"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /me",
-      "kind": "handles",
-      "to": "route:GET /me",
+      "to": "route:GET /items/",
       "weight": 1
     },
     {
@@ -106,9 +70,39 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /{id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /items/{id}",
       "kind": "handles",
-      "to": "route:GET /{id}",
+      "to": "route:GET /items/{id}",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 36,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 32,
+          "token": "/"
+        }
+      ],
+      "from": "module:backend/app/api/routes",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /users/",
+      "kind": "handles",
+      "to": "route:GET /users/",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 124,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 124,
+          "token": "/me"
+        }
+      ],
+      "from": "module:backend/app/api/routes",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /users/me",
+      "kind": "handles",
+      "to": "route:GET /users/me",
       "weight": 1
     },
     {
@@ -121,9 +115,24 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:GET /{user_id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /users/{user_id}",
       "kind": "handles",
-      "to": "route:GET /{user_id}",
+      "to": "route:GET /users/{user_id}",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 29,
+          "path": "backend/app/api/routes/utils.py",
+          "startLine": 29,
+          "token": "/health-check/"
+        }
+      ],
+      "from": "module:backend/app/api/routes",
+      "id": "edge:handles:module:backend/app/api/routes->route:GET /utils/health-check/",
+      "kind": "handles",
+      "to": "route:GET /utils/health-check/",
       "weight": 1
     },
     {
@@ -136,9 +145,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /me",
+      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /users/me",
       "kind": "handles",
-      "to": "route:PATCH /me",
+      "to": "route:PATCH /users/me",
       "weight": 1
     },
     {
@@ -151,9 +160,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /me/password",
+      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /users/me/password",
       "kind": "handles",
-      "to": "route:PATCH /me/password",
+      "to": "route:PATCH /users/me/password",
       "weight": 1
     },
     {
@@ -166,9 +175,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /{user_id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:PATCH /users/{user_id}",
       "kind": "handles",
-      "to": "route:PATCH /{user_id}",
+      "to": "route:PATCH /users/{user_id}",
       "weight": 1
     },
     {
@@ -178,19 +187,13 @@
           "path": "backend/app/api/routes/items.py",
           "startLine": 61,
           "token": "/"
-        },
-        {
-          "endLine": 56,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 54,
-          "token": "/"
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /items/",
       "kind": "handles",
-      "to": "route:POST /",
-      "weight": 2
+      "to": "route:POST /items/",
+      "weight": 1
     },
     {
       "evidence": [
@@ -255,6 +258,21 @@
     {
       "evidence": [
         {
+          "endLine": 23,
+          "path": "backend/app/api/routes/private.py",
+          "startLine": 23,
+          "token": "/users/"
+        }
+      ],
+      "from": "module:backend/app/api/routes",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /private/users/",
+      "kind": "handles",
+      "to": "route:POST /private/users/",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
           "endLine": 77,
           "path": "backend/app/api/routes/login.py",
           "startLine": 77,
@@ -270,6 +288,21 @@
     {
       "evidence": [
         {
+          "endLine": 56,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 54,
+          "token": "/"
+        }
+      ],
+      "from": "module:backend/app/api/routes",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /users/",
+      "kind": "handles",
+      "to": "route:POST /users/",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
           "endLine": 146,
           "path": "backend/app/api/routes/users.py",
           "startLine": 146,
@@ -277,9 +310,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /signup",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /users/signup",
       "kind": "handles",
-      "to": "route:POST /signup",
+      "to": "route:POST /users/signup",
       "weight": 1
     },
     {
@@ -292,24 +325,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /test-email/",
+      "id": "edge:handles:module:backend/app/api/routes->route:POST /utils/test-email/",
       "kind": "handles",
-      "to": "route:POST /test-email/",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 23,
-          "path": "backend/app/api/routes/private.py",
-          "startLine": 23,
-          "token": "/users/"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:POST /users/",
-      "kind": "handles",
-      "to": "route:POST /users/",
+      "to": "route:POST /utils/test-email/",
       "weight": 1
     },
     {
@@ -322,9 +340,9 @@
         }
       ],
       "from": "module:backend/app/api/routes",
-      "id": "edge:handles:module:backend/app/api/routes->route:PUT /{id}",
+      "id": "edge:handles:module:backend/app/api/routes->route:PUT /items/{id}",
       "kind": "handles",
-      "to": "route:PUT /{id}",
+      "to": "route:PUT /items/{id}",
       "weight": 1
     },
     {
@@ -363,6 +381,12 @@
           "token": "app.core.config"
         },
         {
+          "endLine": 12,
+          "path": "backend/app/utils.py",
+          "startLine": 12,
+          "token": "app.core"
+        },
+        {
           "endLine": 13,
           "path": "backend/app/utils.py",
           "startLine": 13,
@@ -373,22 +397,7 @@
       "id": "edge:imports:module:backend/app->module:backend/app/core",
       "kind": "imports",
       "to": "module:backend/app/core",
-      "weight": 4
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 12,
-          "path": "backend/app/utils.py",
-          "startLine": 12,
-          "token": "app.core"
-        }
-      ],
-      "from": "module:backend/app",
-      "id": "edge:imports:module:backend/app->package:app.core",
-      "kind": "imports",
-      "to": "package:app.core",
-      "weight": 1
+      "weight": 5
     },
     {
       "evidence": [
@@ -912,6 +921,27 @@
     {
       "evidence": [
         {
+          "endLine": 3,
+          "path": "backend/app/api/main.py",
+          "startLine": 3,
+          "token": "app.api.routes"
+        }
+      ],
+      "from": "module:backend/app/api",
+      "id": "edge:imports:module:backend/app/api->module:backend/app/api/routes",
+      "kind": "imports",
+      "to": "module:backend/app/api/routes",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 11,
+          "path": "backend/app/api/deps.py",
+          "startLine": 11,
+          "token": "app.core"
+        },
+        {
           "endLine": 12,
           "path": "backend/app/api/deps.py",
           "startLine": 12,
@@ -934,37 +964,7 @@
       "id": "edge:imports:module:backend/app/api->module:backend/app/core",
       "kind": "imports",
       "to": "module:backend/app/core",
-      "weight": 3
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 3,
-          "path": "backend/app/api/main.py",
-          "startLine": 3,
-          "token": "app.api.routes"
-        }
-      ],
-      "from": "module:backend/app/api",
-      "id": "edge:imports:module:backend/app/api->package:app.api.routes",
-      "kind": "imports",
-      "to": "package:app.api.routes",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 11,
-          "path": "backend/app/api/deps.py",
-          "startLine": 11,
-          "token": "app.core"
-        }
-      ],
-      "from": "module:backend/app/api",
-      "id": "edge:imports:module:backend/app/api->package:app.core",
-      "kind": "imports",
-      "to": "package:app.core",
-      "weight": 1
+      "weight": 4
     },
     {
       "evidence": [
@@ -1191,6 +1191,12 @@
     {
       "evidence": [
         {
+          "endLine": 10,
+          "path": "backend/app/api/routes/login.py",
+          "startLine": 10,
+          "token": "app.core"
+        },
+        {
           "endLine": 11,
           "path": "backend/app/api/routes/login.py",
           "startLine": 11,
@@ -1219,7 +1225,7 @@
       "id": "edge:imports:module:backend/app/api/routes->module:backend/app/core",
       "kind": "imports",
       "to": "module:backend/app/core",
-      "weight": 4
+      "weight": 5
     },
     {
       "evidence": [
@@ -1241,21 +1247,6 @@
       "kind": "imports",
       "to": "package:app",
       "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 10,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 10,
-          "token": "app.core"
-        }
-      ],
-      "from": "module:backend/app/api/routes",
-      "id": "edge:imports:module:backend/app/api/routes->package:app.core",
-      "kind": "imports",
-      "to": "package:app.core",
-      "weight": 1
     },
     {
       "evidence": [
@@ -2121,6 +2112,33 @@
     {
       "evidence": [
         {
+          "endLine": 32,
+          "path": "frontend/src/components/Admin/AddUser.tsx",
+          "startLine": 32,
+          "token": "@/utils"
+        },
+        {
+          "endLine": 20,
+          "path": "frontend/src/components/Admin/DeleteUser.tsx",
+          "startLine": 20,
+          "token": "@/utils"
+        },
+        {
+          "endLine": 32,
+          "path": "frontend/src/components/Admin/EditUser.tsx",
+          "startLine": 32,
+          "token": "@/utils"
+        }
+      ],
+      "from": "module:frontend/src/components/Admin",
+      "id": "edge:imports:module:frontend/src/components/Admin->module:frontend/src",
+      "kind": "imports",
+      "to": "module:frontend/src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
           "endLine": 8,
           "path": "frontend/src/components/Admin/AddUser.tsx",
           "startLine": 8,
@@ -2152,10 +2170,25 @@
         }
       ],
       "from": "module:frontend/src/components/Admin",
-      "id": "edge:imports:module:frontend/src/components/Admin->package:@/client",
+      "id": "edge:imports:module:frontend/src/components/Admin->module:frontend/src/client",
       "kind": "imports",
-      "to": "package:@/client",
+      "to": "module:frontend/src/client",
       "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "frontend/src/components/Admin/columns.tsx",
+          "startLine": 4,
+          "token": "@/components/Common/DataTable"
+        }
+      ],
+      "from": "module:frontend/src/components/Admin",
+      "id": "edge:imports:module:frontend/src/components/Admin->module:frontend/src/components/Common",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Common",
+      "weight": 1
     },
     {
       "evidence": [
@@ -2274,12 +2307,6 @@
           "token": "@/components/ui/dropdown-menu"
         },
         {
-          "endLine": 4,
-          "path": "frontend/src/components/Admin/columns.tsx",
-          "startLine": 4,
-          "token": "@/components/Common/DataTable"
-        },
-        {
           "endLine": 5,
           "path": "frontend/src/components/Admin/columns.tsx",
           "startLine": 5,
@@ -2287,10 +2314,10 @@
         }
       ],
       "from": "module:frontend/src/components/Admin",
-      "id": "edge:imports:module:frontend/src/components/Admin->package:@/components",
+      "id": "edge:imports:module:frontend/src/components/Admin->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
-      "weight": 21
+      "to": "module:frontend/src/components/ui",
+      "weight": 20
     },
     {
       "evidence": [
@@ -2320,9 +2347,9 @@
         }
       ],
       "from": "module:frontend/src/components/Admin",
-      "id": "edge:imports:module:frontend/src/components/Admin->package:@/hooks",
+      "id": "edge:imports:module:frontend/src/components/Admin->module:frontend/src/hooks",
       "kind": "imports",
-      "to": "package:@/hooks",
+      "to": "module:frontend/src/hooks",
       "weight": 4
     },
     {
@@ -2335,37 +2362,10 @@
         }
       ],
       "from": "module:frontend/src/components/Admin",
-      "id": "edge:imports:module:frontend/src/components/Admin->package:@/lib",
+      "id": "edge:imports:module:frontend/src/components/Admin->module:frontend/src/lib",
       "kind": "imports",
-      "to": "package:@/lib",
+      "to": "module:frontend/src/lib",
       "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 32,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 32,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 20,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 32,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 32,
-          "token": "@/utils"
-        }
-      ],
-      "from": "module:frontend/src/components/Admin",
-      "id": "edge:imports:module:frontend/src/components/Admin->package:@/utils",
-      "kind": "imports",
-      "to": "package:@/utils",
-      "weight": 3
     },
     {
       "evidence": [
@@ -2553,6 +2553,21 @@
           "token": "@/components/theme-provider"
         },
         {
+          "endLine": 3,
+          "path": "frontend/src/components/Common/Logo.tsx",
+          "startLine": 3,
+          "token": "@/components/theme-provider"
+        }
+      ],
+      "from": "module:frontend/src/components/Common",
+      "id": "edge:imports:module:frontend/src/components/Common->module:frontend/src/components",
+      "kind": "imports",
+      "to": "module:frontend/src/components",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
           "endLine": 4,
           "path": "frontend/src/components/Common/Appearance.tsx",
           "startLine": 4,
@@ -2569,18 +2584,6 @@
           "path": "frontend/src/components/Common/Appearance.tsx",
           "startLine": 15,
           "token": "@/components/ui/sidebar"
-        },
-        {
-          "endLine": 1,
-          "path": "frontend/src/components/Common/AuthLayout.tsx",
-          "startLine": 1,
-          "token": "@/components/Common/Appearance"
-        },
-        {
-          "endLine": 2,
-          "path": "frontend/src/components/Common/AuthLayout.tsx",
-          "startLine": 2,
-          "token": "@/components/Common/Logo"
         },
         {
           "endLine": 17,
@@ -2607,12 +2610,6 @@
           "token": "@/components/ui/button"
         },
         {
-          "endLine": 3,
-          "path": "frontend/src/components/Common/Logo.tsx",
-          "startLine": 3,
-          "token": "@/components/theme-provider"
-        },
-        {
           "endLine": 2,
           "path": "frontend/src/components/Common/NotFound.tsx",
           "startLine": 2,
@@ -2620,10 +2617,10 @@
         }
       ],
       "from": "module:frontend/src/components/Common",
-      "id": "edge:imports:module:frontend/src/components/Common->package:@/components",
+      "id": "edge:imports:module:frontend/src/components/Common->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
-      "weight": 12
+      "to": "module:frontend/src/components/ui",
+      "weight": 8
     },
     {
       "evidence": [
@@ -2635,9 +2632,9 @@
         }
       ],
       "from": "module:frontend/src/components/Common",
-      "id": "edge:imports:module:frontend/src/components/Common->package:@/lib",
+      "id": "edge:imports:module:frontend/src/components/Common->module:frontend/src/lib",
       "kind": "imports",
-      "to": "package:@/lib",
+      "to": "module:frontend/src/lib",
       "weight": 1
     },
     {
@@ -2727,6 +2724,33 @@
     {
       "evidence": [
         {
+          "endLine": 31,
+          "path": "frontend/src/components/Items/AddItem.tsx",
+          "startLine": 31,
+          "token": "@/utils"
+        },
+        {
+          "endLine": 20,
+          "path": "frontend/src/components/Items/DeleteItem.tsx",
+          "startLine": 20,
+          "token": "@/utils"
+        },
+        {
+          "endLine": 31,
+          "path": "frontend/src/components/Items/EditItem.tsx",
+          "startLine": 31,
+          "token": "@/utils"
+        }
+      ],
+      "from": "module:frontend/src/components/Items",
+      "id": "edge:imports:module:frontend/src/components/Items->module:frontend/src",
+      "kind": "imports",
+      "to": "module:frontend/src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
           "endLine": 8,
           "path": "frontend/src/components/Items/AddItem.tsx",
           "startLine": 8,
@@ -2758,10 +2782,25 @@
         }
       ],
       "from": "module:frontend/src/components/Items",
-      "id": "edge:imports:module:frontend/src/components/Items->package:@/client",
+      "id": "edge:imports:module:frontend/src/components/Items->module:frontend/src/client",
       "kind": "imports",
-      "to": "package:@/client",
+      "to": "module:frontend/src/client",
       "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "frontend/src/components/Items/columns.tsx",
+          "startLine": 5,
+          "token": "@/components/Common/DataTable"
+        }
+      ],
+      "from": "module:frontend/src/components/Items",
+      "id": "edge:imports:module:frontend/src/components/Items->module:frontend/src/components/Common",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Common",
+      "weight": 1
     },
     {
       "evidence": [
@@ -2868,12 +2907,6 @@
           "token": "@/components/ui/dropdown-menu"
         },
         {
-          "endLine": 5,
-          "path": "frontend/src/components/Items/columns.tsx",
-          "startLine": 5,
-          "token": "@/components/Common/DataTable"
-        },
-        {
           "endLine": 6,
           "path": "frontend/src/components/Items/columns.tsx",
           "startLine": 6,
@@ -2881,10 +2914,10 @@
         }
       ],
       "from": "module:frontend/src/components/Items",
-      "id": "edge:imports:module:frontend/src/components/Items->package:@/components",
+      "id": "edge:imports:module:frontend/src/components/Items->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
-      "weight": 19
+      "to": "module:frontend/src/components/ui",
+      "weight": 18
     },
     {
       "evidence": [
@@ -2914,9 +2947,9 @@
         }
       ],
       "from": "module:frontend/src/components/Items",
-      "id": "edge:imports:module:frontend/src/components/Items->package:@/hooks",
+      "id": "edge:imports:module:frontend/src/components/Items->module:frontend/src/hooks",
       "kind": "imports",
-      "to": "package:@/hooks",
+      "to": "module:frontend/src/hooks",
       "weight": 4
     },
     {
@@ -2929,37 +2962,10 @@
         }
       ],
       "from": "module:frontend/src/components/Items",
-      "id": "edge:imports:module:frontend/src/components/Items->package:@/lib",
+      "id": "edge:imports:module:frontend/src/components/Items->module:frontend/src/lib",
       "kind": "imports",
-      "to": "package:@/lib",
+      "to": "module:frontend/src/lib",
       "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 31,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 31,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 20,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 31,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 31,
-          "token": "@/utils"
-        }
-      ],
-      "from": "module:frontend/src/components/Items",
-      "id": "edge:imports:module:frontend/src/components/Items->package:@/utils",
-      "kind": "imports",
-      "to": "package:@/utils",
-      "weight": 3
     },
     {
       "evidence": [
@@ -3172,10 +3178,25 @@
         }
       ],
       "from": "module:frontend/src/components/Pending",
-      "id": "edge:imports:module:frontend/src/components/Pending->package:@/components",
+      "id": "edge:imports:module:frontend/src/components/Pending->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
+      "to": "module:frontend/src/components/ui",
       "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 20,
+          "path": "frontend/src/components/Sidebar/User.tsx",
+          "startLine": 20,
+          "token": "@/utils"
+        }
+      ],
+      "from": "module:frontend/src/components/Sidebar",
+      "id": "edge:imports:module:frontend/src/components/Sidebar->module:frontend/src",
+      "kind": "imports",
+      "to": "module:frontend/src",
+      "weight": 1
     },
     {
       "evidence": [
@@ -3190,7 +3211,16 @@
           "path": "frontend/src/components/Sidebar/AppSidebar.tsx",
           "startLine": 4,
           "token": "@/components/Common/Logo"
-        },
+        }
+      ],
+      "from": "module:frontend/src/components/Sidebar",
+      "id": "edge:imports:module:frontend/src/components/Sidebar->module:frontend/src/components/Common",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Common",
+      "weight": 2
+    },
+    {
+      "evidence": [
         {
           "endLine": 10,
           "path": "frontend/src/components/Sidebar/AppSidebar.tsx",
@@ -3223,10 +3253,10 @@
         }
       ],
       "from": "module:frontend/src/components/Sidebar",
-      "id": "edge:imports:module:frontend/src/components/Sidebar->package:@/components",
+      "id": "edge:imports:module:frontend/src/components/Sidebar->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
-      "weight": 7
+      "to": "module:frontend/src/components/ui",
+      "weight": 5
     },
     {
       "evidence": [
@@ -3244,25 +3274,10 @@
         }
       ],
       "from": "module:frontend/src/components/Sidebar",
-      "id": "edge:imports:module:frontend/src/components/Sidebar->package:@/hooks",
+      "id": "edge:imports:module:frontend/src/components/Sidebar->module:frontend/src/hooks",
       "kind": "imports",
-      "to": "package:@/hooks",
+      "to": "module:frontend/src/hooks",
       "weight": 2
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Sidebar/User.tsx",
-          "startLine": 20,
-          "token": "@/utils"
-        }
-      ],
-      "from": "module:frontend/src/components/Sidebar",
-      "id": "edge:imports:module:frontend/src/components/Sidebar->package:@/utils",
-      "kind": "imports",
-      "to": "package:@/utils",
-      "weight": 1
     },
     {
       "evidence": [
@@ -3315,6 +3330,33 @@
     {
       "evidence": [
         {
+          "endLine": 18,
+          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
+          "startLine": 18,
+          "token": "@/utils"
+        },
+        {
+          "endLine": 19,
+          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
+          "startLine": 19,
+          "token": "@/utils"
+        },
+        {
+          "endLine": 22,
+          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
+          "startLine": 22,
+          "token": "@/utils"
+        }
+      ],
+      "from": "module:frontend/src/components/UserSettings",
+      "id": "edge:imports:module:frontend/src/components/UserSettings->module:frontend/src",
+      "kind": "imports",
+      "to": "module:frontend/src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
           "endLine": 6,
           "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
           "startLine": 6,
@@ -3334,9 +3376,9 @@
         }
       ],
       "from": "module:frontend/src/components/UserSettings",
-      "id": "edge:imports:module:frontend/src/components/UserSettings->package:@/client",
+      "id": "edge:imports:module:frontend/src/components/UserSettings->module:frontend/src/client",
       "kind": "imports",
-      "to": "package:@/client",
+      "to": "module:frontend/src/client",
       "weight": 3
     },
     {
@@ -3403,9 +3445,9 @@
         }
       ],
       "from": "module:frontend/src/components/UserSettings",
-      "id": "edge:imports:module:frontend/src/components/UserSettings->package:@/components",
+      "id": "edge:imports:module:frontend/src/components/UserSettings->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
+      "to": "module:frontend/src/components/ui",
       "weight": 10
     },
     {
@@ -3442,9 +3484,9 @@
         }
       ],
       "from": "module:frontend/src/components/UserSettings",
-      "id": "edge:imports:module:frontend/src/components/UserSettings->package:@/hooks",
+      "id": "edge:imports:module:frontend/src/components/UserSettings->module:frontend/src/hooks",
       "kind": "imports",
-      "to": "package:@/hooks",
+      "to": "module:frontend/src/hooks",
       "weight": 5
     },
     {
@@ -3457,37 +3499,10 @@
         }
       ],
       "from": "module:frontend/src/components/UserSettings",
-      "id": "edge:imports:module:frontend/src/components/UserSettings->package:@/lib",
+      "id": "edge:imports:module:frontend/src/components/UserSettings->module:frontend/src/lib",
       "kind": "imports",
-      "to": "package:@/lib",
+      "to": "module:frontend/src/lib",
       "weight": 1
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
-          "startLine": 18,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 19,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 22,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 22,
-          "token": "@/utils"
-        }
-      ],
-      "from": "module:frontend/src/components/UserSettings",
-      "id": "edge:imports:module:frontend/src/components/UserSettings->package:@/utils",
-      "kind": "imports",
-      "to": "package:@/utils",
-      "weight": 3
     },
     {
       "evidence": [
@@ -3603,60 +3618,6 @@
     {
       "evidence": [
         {
-          "endLine": 5,
-          "path": "frontend/src/components/ui/button-group.tsx",
-          "startLine": 5,
-          "token": "@/components/ui/separator"
-        },
-        {
-          "endLine": 15,
-          "path": "frontend/src/components/ui/form.tsx",
-          "startLine": 15,
-          "token": "@/components/ui/label"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/ui/pagination.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 6,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 7,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 8,
-          "token": "@/components/ui/separator"
-        },
-        {
-          "endLine": 15,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 15,
-          "token": "@/components/ui/sheet"
-        },
-        {
-          "endLine": 16,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 16,
-          "token": "@/components/ui/skeleton"
-        },
-        {
-          "endLine": 22,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 22,
-          "token": "@/components/ui/tooltip"
-        },
-        {
           "endLine": 10,
           "path": "frontend/src/components/ui/sonner.tsx",
           "startLine": 10,
@@ -3664,10 +3625,10 @@
         }
       ],
       "from": "module:frontend/src/components/ui",
-      "id": "edge:imports:module:frontend/src/components/ui->package:@/components",
+      "id": "edge:imports:module:frontend/src/components/ui->module:frontend/src/components",
       "kind": "imports",
-      "to": "package:@/components",
-      "weight": 10
+      "to": "module:frontend/src/components",
+      "weight": 1
     },
     {
       "evidence": [
@@ -3679,9 +3640,9 @@
         }
       ],
       "from": "module:frontend/src/components/ui",
-      "id": "edge:imports:module:frontend/src/components/ui->package:@/hooks",
+      "id": "edge:imports:module:frontend/src/components/ui->module:frontend/src/hooks",
       "kind": "imports",
-      "to": "package:@/hooks",
+      "to": "module:frontend/src/hooks",
       "weight": 1
     },
     {
@@ -3826,9 +3787,9 @@
         }
       ],
       "from": "module:frontend/src/components/ui",
-      "id": "edge:imports:module:frontend/src/components/ui->package:@/lib",
+      "id": "edge:imports:module:frontend/src/components/ui->module:frontend/src/lib",
       "kind": "imports",
-      "to": "package:@/lib",
+      "to": "module:frontend/src/lib",
       "weight": 23
     },
     {
@@ -4299,21 +4260,6 @@
     {
       "evidence": [
         {
-          "endLine": 10,
-          "path": "frontend/src/hooks/useAuth.ts",
-          "startLine": 10,
-          "token": "@/client"
-        }
-      ],
-      "from": "module:frontend/src/hooks",
-      "id": "edge:imports:module:frontend/src/hooks->package:@/client",
-      "kind": "imports",
-      "to": "package:@/client",
-      "weight": 1
-    },
-    {
-      "evidence": [
-        {
           "endLine": 11,
           "path": "frontend/src/hooks/useAuth.ts",
           "startLine": 11,
@@ -4321,9 +4267,24 @@
         }
       ],
       "from": "module:frontend/src/hooks",
-      "id": "edge:imports:module:frontend/src/hooks->package:@/utils",
+      "id": "edge:imports:module:frontend/src/hooks->module:frontend/src",
       "kind": "imports",
-      "to": "package:@/utils",
+      "to": "module:frontend/src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 10,
+          "path": "frontend/src/hooks/useAuth.ts",
+          "startLine": 10,
+          "token": "@/client"
+        }
+      ],
+      "from": "module:frontend/src/hooks",
+      "id": "edge:imports:module:frontend/src/hooks->module:frontend/src/client",
+      "kind": "imports",
+      "to": "module:frontend/src/client",
       "weight": 1
     },
     {
@@ -4425,6 +4386,27 @@
     {
       "evidence": [
         {
+          "endLine": 25,
+          "path": "frontend/src/routes/recover-password.tsx",
+          "startLine": 25,
+          "token": "@/utils"
+        },
+        {
+          "endLine": 26,
+          "path": "frontend/src/routes/reset-password.tsx",
+          "startLine": 26,
+          "token": "@/utils"
+        }
+      ],
+      "from": "module:frontend/src/routes",
+      "id": "edge:imports:module:frontend/src/routes->module:frontend/src",
+      "kind": "imports",
+      "to": "module:frontend/src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
           "endLine": 10,
           "path": "frontend/src/routes/login.tsx",
           "startLine": 10,
@@ -4444,9 +4426,9 @@
         }
       ],
       "from": "module:frontend/src/routes",
-      "id": "edge:imports:module:frontend/src/routes->package:@/client",
+      "id": "edge:imports:module:frontend/src/routes->module:frontend/src/client",
       "kind": "imports",
-      "to": "package:@/client",
+      "to": "module:frontend/src/client",
       "weight": 3
     },
     {
@@ -4470,22 +4452,58 @@
           "token": "@/components/Common/Footer"
         },
         {
+          "endLine": 11,
+          "path": "frontend/src/routes/login.tsx",
+          "startLine": 11,
+          "token": "@/components/Common/AuthLayout"
+        },
+        {
+          "endLine": 12,
+          "path": "frontend/src/routes/recover-password.tsx",
+          "startLine": 12,
+          "token": "@/components/Common/AuthLayout"
+        },
+        {
+          "endLine": 13,
+          "path": "frontend/src/routes/reset-password.tsx",
+          "startLine": 13,
+          "token": "@/components/Common/AuthLayout"
+        },
+        {
+          "endLine": 9,
+          "path": "frontend/src/routes/signup.tsx",
+          "startLine": 9,
+          "token": "@/components/Common/AuthLayout"
+        }
+      ],
+      "from": "module:frontend/src/routes",
+      "id": "edge:imports:module:frontend/src/routes->module:frontend/src/components/Common",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Common",
+      "weight": 7
+    },
+    {
+      "evidence": [
+        {
           "endLine": 4,
           "path": "frontend/src/routes/_layout.tsx",
           "startLine": 4,
           "token": "@/components/Sidebar/AppSidebar"
-        },
+        }
+      ],
+      "from": "module:frontend/src/routes",
+      "id": "edge:imports:module:frontend/src/routes->module:frontend/src/components/Sidebar",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Sidebar",
+      "weight": 1
+    },
+    {
+      "evidence": [
         {
           "endLine": 9,
           "path": "frontend/src/routes/_layout.tsx",
           "startLine": 9,
           "token": "@/components/ui/sidebar"
-        },
-        {
-          "endLine": 11,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 11,
-          "token": "@/components/Common/AuthLayout"
         },
         {
           "endLine": 19,
@@ -4512,12 +4530,6 @@
           "token": "@/components/ui/password-input"
         },
         {
-          "endLine": 12,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 12,
-          "token": "@/components/Common/AuthLayout"
-        },
-        {
           "endLine": 20,
           "path": "frontend/src/routes/recover-password.tsx",
           "startLine": 20,
@@ -4536,12 +4548,6 @@
           "token": "@/components/ui/loading-button"
         },
         {
-          "endLine": 13,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 13,
-          "token": "@/components/Common/AuthLayout"
-        },
-        {
           "endLine": 21,
           "path": "frontend/src/routes/reset-password.tsx",
           "startLine": 21,
@@ -4558,12 +4564,6 @@
           "path": "frontend/src/routes/reset-password.tsx",
           "startLine": 23,
           "token": "@/components/ui/password-input"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/routes/signup.tsx",
-          "startLine": 9,
-          "token": "@/components/Common/AuthLayout"
         },
         {
           "endLine": 17,
@@ -4591,10 +4591,10 @@
         }
       ],
       "from": "module:frontend/src/routes",
-      "id": "edge:imports:module:frontend/src/routes->package:@/components",
+      "id": "edge:imports:module:frontend/src/routes->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
-      "weight": 23
+      "to": "module:frontend/src/components/ui",
+      "weight": 15
     },
     {
       "evidence": [
@@ -4642,31 +4642,10 @@
         }
       ],
       "from": "module:frontend/src/routes",
-      "id": "edge:imports:module:frontend/src/routes->package:@/hooks",
+      "id": "edge:imports:module:frontend/src/routes->module:frontend/src/hooks",
       "kind": "imports",
-      "to": "package:@/hooks",
+      "to": "module:frontend/src/hooks",
       "weight": 7
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 25,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 25,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 26,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 26,
-          "token": "@/utils"
-        }
-      ],
-      "from": "module:frontend/src/routes",
-      "id": "edge:imports:module:frontend/src/routes->package:@/utils",
-      "kind": "imports",
-      "to": "package:@/utils",
-      "weight": 2
     },
     {
       "evidence": [
@@ -4879,9 +4858,9 @@
         }
       ],
       "from": "module:frontend/src/routes/_layout",
-      "id": "edge:imports:module:frontend/src/routes/_layout->package:@/client",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/client",
       "kind": "imports",
-      "to": "package:@/client",
+      "to": "module:frontend/src/client",
       "weight": 2
     },
     {
@@ -4897,7 +4876,16 @@
           "path": "frontend/src/routes/_layout/admin.tsx",
           "startLine": 7,
           "token": "@/components/Admin/columns"
-        },
+        }
+      ],
+      "from": "module:frontend/src/routes/_layout",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/components/Admin",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Admin",
+      "weight": 2
+    },
+    {
+      "evidence": [
         {
           "endLine": 8,
           "path": "frontend/src/routes/_layout/admin.tsx",
@@ -4905,17 +4893,20 @@
           "token": "@/components/Common/DataTable"
         },
         {
-          "endLine": 9,
-          "path": "frontend/src/routes/_layout/admin.tsx",
-          "startLine": 9,
-          "token": "@/components/Pending/PendingUsers"
-        },
-        {
           "endLine": 7,
           "path": "frontend/src/routes/_layout/items.tsx",
           "startLine": 7,
           "token": "@/components/Common/DataTable"
-        },
+        }
+      ],
+      "from": "module:frontend/src/routes/_layout",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/components/Common",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Common",
+      "weight": 2
+    },
+    {
+      "evidence": [
         {
           "endLine": 8,
           "path": "frontend/src/routes/_layout/items.tsx",
@@ -4927,13 +4918,37 @@
           "path": "frontend/src/routes/_layout/items.tsx",
           "startLine": 9,
           "token": "@/components/Items/columns"
+        }
+      ],
+      "from": "module:frontend/src/routes/_layout",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/components/Items",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Items",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "frontend/src/routes/_layout/admin.tsx",
+          "startLine": 9,
+          "token": "@/components/Pending/PendingUsers"
         },
         {
           "endLine": 10,
           "path": "frontend/src/routes/_layout/items.tsx",
           "startLine": 10,
           "token": "@/components/Pending/PendingItems"
-        },
+        }
+      ],
+      "from": "module:frontend/src/routes/_layout",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/components/Pending",
+      "kind": "imports",
+      "to": "module:frontend/src/components/Pending",
+      "weight": 2
+    },
+    {
+      "evidence": [
         {
           "endLine": 3,
           "path": "frontend/src/routes/_layout/settings.tsx",
@@ -4951,7 +4966,16 @@
           "path": "frontend/src/routes/_layout/settings.tsx",
           "startLine": 5,
           "token": "@/components/UserSettings/UserInformation"
-        },
+        }
+      ],
+      "from": "module:frontend/src/routes/_layout",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/components/UserSettings",
+      "kind": "imports",
+      "to": "module:frontend/src/components/UserSettings",
+      "weight": 3
+    },
+    {
+      "evidence": [
         {
           "endLine": 6,
           "path": "frontend/src/routes/_layout/settings.tsx",
@@ -4960,10 +4984,10 @@
         }
       ],
       "from": "module:frontend/src/routes/_layout",
-      "id": "edge:imports:module:frontend/src/routes/_layout->package:@/components",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/components/ui",
       "kind": "imports",
-      "to": "package:@/components",
-      "weight": 12
+      "to": "module:frontend/src/components/ui",
+      "weight": 1
     },
     {
       "evidence": [
@@ -4987,9 +5011,9 @@
         }
       ],
       "from": "module:frontend/src/routes/_layout",
-      "id": "edge:imports:module:frontend/src/routes/_layout->package:@/hooks",
+      "id": "edge:imports:module:frontend/src/routes/_layout->module:frontend/src/hooks",
       "kind": "imports",
-      "to": "package:@/hooks",
+      "to": "module:frontend/src/hooks",
       "weight": 3
     },
     {
@@ -5517,9 +5541,11 @@
   ],
   "errors": [],
   "meta": {
+    "nodeCap": 150,
     "owner": "fastapi",
     "repo": "full-stack-fastapi-template",
-    "sha": "a79cf1cd4c4b3884b24a9361844726736ae423fb"
+    "sha": "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+    "skipped": []
   },
   "nodes": [
     {
@@ -6615,1388 +6641,6 @@
     {
       "evidence": [
         {
-          "endLine": 8,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 8,
-          "token": "@/client"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 6,
-          "token": "@/client"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 8,
-          "token": "@/client"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Admin/UserActionsMenu.tsx",
-          "startLine": 4,
-          "token": "@/client"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/components/Admin/columns.tsx",
-          "startLine": 3,
-          "token": "@/client"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 8,
-          "token": "@/client"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 6,
-          "token": "@/client"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 8,
-          "token": "@/client"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Items/ItemActionsMenu.tsx",
-          "startLine": 4,
-          "token": "@/client"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Items/columns.tsx",
-          "startLine": 4,
-          "token": "@/client"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
-          "startLine": 6,
-          "token": "@/client"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 4,
-          "token": "@/client"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 7,
-          "token": "@/client"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/hooks/useAuth.ts",
-          "startLine": 10,
-          "token": "@/client"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/routes/_layout/admin.tsx",
-          "startLine": 5,
-          "token": "@/client"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/routes/_layout/items.tsx",
-          "startLine": 6,
-          "token": "@/client"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 10,
-          "token": "@/client"
-        },
-        {
-          "endLine": 11,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 11,
-          "token": "@/client"
-        },
-        {
-          "endLine": 12,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 12,
-          "token": "@/client"
-        }
-      ],
-      "files": [
-        "frontend/src/components/Admin/AddUser.tsx",
-        "frontend/src/components/Admin/DeleteUser.tsx",
-        "frontend/src/components/Admin/EditUser.tsx",
-        "frontend/src/components/Admin/UserActionsMenu.tsx",
-        "frontend/src/components/Admin/columns.tsx",
-        "frontend/src/components/Items/AddItem.tsx",
-        "frontend/src/components/Items/DeleteItem.tsx",
-        "frontend/src/components/Items/EditItem.tsx",
-        "frontend/src/components/Items/ItemActionsMenu.tsx",
-        "frontend/src/components/Items/columns.tsx",
-        "frontend/src/components/UserSettings/ChangePassword.tsx",
-        "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-        "frontend/src/components/UserSettings/UserInformation.tsx",
-        "frontend/src/hooks/useAuth.ts",
-        "frontend/src/routes/_layout/admin.tsx",
-        "frontend/src/routes/_layout/items.tsx",
-        "frontend/src/routes/login.tsx",
-        "frontend/src/routes/recover-password.tsx",
-        "frontend/src/routes/reset-password.tsx"
-      ],
-      "id": "package:@/client",
-      "kind": "package",
-      "label": "@/client"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 10,
-          "token": "@/components/ui/checkbox"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 20,
-          "token": "@/components/ui/dialog"
-        },
-        {
-          "endLine": 28,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 28,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 29,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 29,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 30,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 30,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 7,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 16,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 16,
-          "token": "@/components/ui/dialog"
-        },
-        {
-          "endLine": 17,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 17,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 18,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 10,
-          "token": "@/components/ui/checkbox"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 19,
-          "token": "@/components/ui/dialog"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 20,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 28,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 28,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 29,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 29,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 30,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 30,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/Admin/UserActionsMenu.tsx",
-          "startLine": 5,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/components/Admin/UserActionsMenu.tsx",
-          "startLine": 10,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Admin/columns.tsx",
-          "startLine": 4,
-          "token": "@/components/Common/DataTable"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/Admin/columns.tsx",
-          "startLine": 5,
-          "token": "@/components/ui/badge"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/components/Common/Appearance.tsx",
-          "startLine": 3,
-          "token": "@/components/theme-provider"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Common/Appearance.tsx",
-          "startLine": 4,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/components/Common/Appearance.tsx",
-          "startLine": 10,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 15,
-          "path": "frontend/src/components/Common/Appearance.tsx",
-          "startLine": 15,
-          "token": "@/components/ui/sidebar"
-        },
-        {
-          "endLine": 1,
-          "path": "frontend/src/components/Common/AuthLayout.tsx",
-          "startLine": 1,
-          "token": "@/components/Common/Appearance"
-        },
-        {
-          "endLine": 2,
-          "path": "frontend/src/components/Common/AuthLayout.tsx",
-          "startLine": 2,
-          "token": "@/components/Common/Logo"
-        },
-        {
-          "endLine": 17,
-          "path": "frontend/src/components/Common/DataTable.tsx",
-          "startLine": 17,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 24,
-          "path": "frontend/src/components/Common/DataTable.tsx",
-          "startLine": 24,
-          "token": "@/components/ui/select"
-        },
-        {
-          "endLine": 32,
-          "path": "frontend/src/components/Common/DataTable.tsx",
-          "startLine": 32,
-          "token": "@/components/ui/table"
-        },
-        {
-          "endLine": 2,
-          "path": "frontend/src/components/Common/ErrorComponent.tsx",
-          "startLine": 2,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/components/Common/Logo.tsx",
-          "startLine": 3,
-          "token": "@/components/theme-provider"
-        },
-        {
-          "endLine": 2,
-          "path": "frontend/src/components/Common/NotFound.tsx",
-          "startLine": 2,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 19,
-          "token": "@/components/ui/dialog"
-        },
-        {
-          "endLine": 27,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 27,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 28,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 28,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 29,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 29,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 7,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 16,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 16,
-          "token": "@/components/ui/dialog"
-        },
-        {
-          "endLine": 17,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 17,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 18,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 18,
-          "token": "@/components/ui/dialog"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 19,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 27,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 27,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 28,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 28,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 29,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 29,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/Items/ItemActionsMenu.tsx",
-          "startLine": 5,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/components/Items/ItemActionsMenu.tsx",
-          "startLine": 10,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/Items/columns.tsx",
-          "startLine": 5,
-          "token": "@/components/Common/DataTable"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/Items/columns.tsx",
-          "startLine": 6,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 1,
-          "path": "frontend/src/components/Pending/PendingItems.tsx",
-          "startLine": 1,
-          "token": "@/components/ui/skeleton"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/Pending/PendingItems.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/table"
-        },
-        {
-          "endLine": 1,
-          "path": "frontend/src/components/Pending/PendingUsers.tsx",
-          "startLine": 1,
-          "token": "@/components/ui/skeleton"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/Pending/PendingUsers.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/table"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/components/Sidebar/AppSidebar.tsx",
-          "startLine": 3,
-          "token": "@/components/Common/Appearance"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Sidebar/AppSidebar.tsx",
-          "startLine": 4,
-          "token": "@/components/Common/Logo"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/components/Sidebar/AppSidebar.tsx",
-          "startLine": 10,
-          "token": "@/components/ui/sidebar"
-        },
-        {
-          "endLine": 11,
-          "path": "frontend/src/components/Sidebar/Main.tsx",
-          "startLine": 11,
-          "token": "@/components/ui/sidebar"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Sidebar/User.tsx",
-          "startLine": 4,
-          "token": "@/components/ui/avatar"
-        },
-        {
-          "endLine": 12,
-          "path": "frontend/src/components/Sidebar/User.tsx",
-          "startLine": 12,
-          "token": "@/components/ui/dropdown-menu"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/Sidebar/User.tsx",
-          "startLine": 18,
-          "token": "@/components/ui/sidebar"
-        },
-        {
-          "endLine": 14,
-          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
-          "startLine": 14,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 15,
-          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
-          "startLine": 15,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 16,
-          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
-          "startLine": 16,
-          "token": "@/components/ui/password-input"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 5,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 15,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 15,
-          "token": "@/components/ui/dialog"
-        },
-        {
-          "endLine": 16,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 16,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 8,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 16,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 16,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 17,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 17,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 18,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/ui/button-group.tsx",
-          "startLine": 5,
-          "token": "@/components/ui/separator"
-        },
-        {
-          "endLine": 15,
-          "path": "frontend/src/components/ui/form.tsx",
-          "startLine": 15,
-          "token": "@/components/ui/label"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/components/ui/pagination.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 6,
-          "token": "@/components/ui/button"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 7,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 8,
-          "token": "@/components/ui/separator"
-        },
-        {
-          "endLine": 15,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 15,
-          "token": "@/components/ui/sheet"
-        },
-        {
-          "endLine": 16,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 16,
-          "token": "@/components/ui/skeleton"
-        },
-        {
-          "endLine": 22,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 22,
-          "token": "@/components/ui/tooltip"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/components/ui/sonner.tsx",
-          "startLine": 10,
-          "token": "@/components/theme-provider"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/routes/__root.tsx",
-          "startLine": 4,
-          "token": "@/components/Common/ErrorComponent"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/routes/__root.tsx",
-          "startLine": 5,
-          "token": "@/components/Common/NotFound"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/routes/_layout.tsx",
-          "startLine": 3,
-          "token": "@/components/Common/Footer"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/routes/_layout.tsx",
-          "startLine": 4,
-          "token": "@/components/Sidebar/AppSidebar"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/routes/_layout.tsx",
-          "startLine": 9,
-          "token": "@/components/ui/sidebar"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/routes/_layout/admin.tsx",
-          "startLine": 6,
-          "token": "@/components/Admin/AddUser"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/routes/_layout/admin.tsx",
-          "startLine": 7,
-          "token": "@/components/Admin/columns"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/routes/_layout/admin.tsx",
-          "startLine": 8,
-          "token": "@/components/Common/DataTable"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/routes/_layout/admin.tsx",
-          "startLine": 9,
-          "token": "@/components/Pending/PendingUsers"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/routes/_layout/items.tsx",
-          "startLine": 7,
-          "token": "@/components/Common/DataTable"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/routes/_layout/items.tsx",
-          "startLine": 8,
-          "token": "@/components/Items/AddItem"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/routes/_layout/items.tsx",
-          "startLine": 9,
-          "token": "@/components/Items/columns"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/routes/_layout/items.tsx",
-          "startLine": 10,
-          "token": "@/components/Pending/PendingItems"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/routes/_layout/settings.tsx",
-          "startLine": 3,
-          "token": "@/components/UserSettings/ChangePassword"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/routes/_layout/settings.tsx",
-          "startLine": 4,
-          "token": "@/components/UserSettings/DeleteAccount"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/routes/_layout/settings.tsx",
-          "startLine": 5,
-          "token": "@/components/UserSettings/UserInformation"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/routes/_layout/settings.tsx",
-          "startLine": 6,
-          "token": "@/components/ui/tabs"
-        },
-        {
-          "endLine": 11,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 11,
-          "token": "@/components/Common/AuthLayout"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 19,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 20,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 21,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 21,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 22,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 22,
-          "token": "@/components/ui/password-input"
-        },
-        {
-          "endLine": 12,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 12,
-          "token": "@/components/Common/AuthLayout"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 20,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 21,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 21,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 22,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 22,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 13,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 13,
-          "token": "@/components/Common/AuthLayout"
-        },
-        {
-          "endLine": 21,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 21,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 22,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 22,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 23,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 23,
-          "token": "@/components/ui/password-input"
-        },
-        {
-          "endLine": 9,
-          "path": "frontend/src/routes/signup.tsx",
-          "startLine": 9,
-          "token": "@/components/Common/AuthLayout"
-        },
-        {
-          "endLine": 17,
-          "path": "frontend/src/routes/signup.tsx",
-          "startLine": 17,
-          "token": "@/components/ui/form"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/routes/signup.tsx",
-          "startLine": 18,
-          "token": "@/components/ui/input"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/routes/signup.tsx",
-          "startLine": 19,
-          "token": "@/components/ui/loading-button"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/routes/signup.tsx",
-          "startLine": 20,
-          "token": "@/components/ui/password-input"
-        }
-      ],
-      "files": [
-        "frontend/src/components/Admin/AddUser.tsx",
-        "frontend/src/components/Admin/DeleteUser.tsx",
-        "frontend/src/components/Admin/EditUser.tsx",
-        "frontend/src/components/Admin/UserActionsMenu.tsx",
-        "frontend/src/components/Admin/columns.tsx",
-        "frontend/src/components/Common/Appearance.tsx",
-        "frontend/src/components/Common/AuthLayout.tsx",
-        "frontend/src/components/Common/DataTable.tsx",
-        "frontend/src/components/Common/ErrorComponent.tsx",
-        "frontend/src/components/Common/Logo.tsx",
-        "frontend/src/components/Common/NotFound.tsx",
-        "frontend/src/components/Items/AddItem.tsx",
-        "frontend/src/components/Items/DeleteItem.tsx",
-        "frontend/src/components/Items/EditItem.tsx",
-        "frontend/src/components/Items/ItemActionsMenu.tsx",
-        "frontend/src/components/Items/columns.tsx",
-        "frontend/src/components/Pending/PendingItems.tsx",
-        "frontend/src/components/Pending/PendingUsers.tsx",
-        "frontend/src/components/Sidebar/AppSidebar.tsx",
-        "frontend/src/components/Sidebar/Main.tsx",
-        "frontend/src/components/Sidebar/User.tsx",
-        "frontend/src/components/UserSettings/ChangePassword.tsx",
-        "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-        "frontend/src/components/UserSettings/UserInformation.tsx",
-        "frontend/src/components/ui/button-group.tsx",
-        "frontend/src/components/ui/form.tsx",
-        "frontend/src/components/ui/pagination.tsx",
-        "frontend/src/components/ui/sidebar.tsx",
-        "frontend/src/components/ui/sonner.tsx",
-        "frontend/src/routes/__root.tsx",
-        "frontend/src/routes/_layout.tsx",
-        "frontend/src/routes/_layout/admin.tsx",
-        "frontend/src/routes/_layout/items.tsx",
-        "frontend/src/routes/_layout/settings.tsx",
-        "frontend/src/routes/login.tsx",
-        "frontend/src/routes/recover-password.tsx",
-        "frontend/src/routes/reset-password.tsx",
-        "frontend/src/routes/signup.tsx"
-      ],
-      "id": "package:@/components",
-      "kind": "package",
-      "label": "@/components"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 31,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 31,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 19,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 31,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 31,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 11,
-          "path": "frontend/src/components/Admin/UserActionsMenu.tsx",
-          "startLine": 11,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 30,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 30,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 19,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 30,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 30,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/Items/columns.tsx",
-          "startLine": 7,
-          "token": "@/hooks/useCopyToClipboard"
-        },
-        {
-          "endLine": 11,
-          "path": "frontend/src/components/Sidebar/AppSidebar.tsx",
-          "startLine": 11,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/Sidebar/User.tsx",
-          "startLine": 19,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 17,
-          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
-          "startLine": 17,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 17,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 17,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 18,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 19,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 20,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 24,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 24,
-          "token": "@/hooks/useMobile"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/routes/_layout.tsx",
-          "startLine": 10,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 10,
-          "path": "frontend/src/routes/_layout/admin.tsx",
-          "startLine": 10,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/routes/_layout/index.tsx",
-          "startLine": 3,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/routes/_layout/settings.tsx",
-          "startLine": 7,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 23,
-          "path": "frontend/src/routes/login.tsx",
-          "startLine": 23,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 23,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 23,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 24,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 24,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 24,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 24,
-          "token": "@/hooks/useAuth"
-        },
-        {
-          "endLine": 25,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 25,
-          "token": "@/hooks/useCustomToast"
-        },
-        {
-          "endLine": 21,
-          "path": "frontend/src/routes/signup.tsx",
-          "startLine": 21,
-          "token": "@/hooks/useAuth"
-        }
-      ],
-      "files": [
-        "frontend/src/components/Admin/AddUser.tsx",
-        "frontend/src/components/Admin/DeleteUser.tsx",
-        "frontend/src/components/Admin/EditUser.tsx",
-        "frontend/src/components/Admin/UserActionsMenu.tsx",
-        "frontend/src/components/Items/AddItem.tsx",
-        "frontend/src/components/Items/DeleteItem.tsx",
-        "frontend/src/components/Items/EditItem.tsx",
-        "frontend/src/components/Items/columns.tsx",
-        "frontend/src/components/Sidebar/AppSidebar.tsx",
-        "frontend/src/components/Sidebar/User.tsx",
-        "frontend/src/components/UserSettings/ChangePassword.tsx",
-        "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-        "frontend/src/components/UserSettings/UserInformation.tsx",
-        "frontend/src/components/ui/sidebar.tsx",
-        "frontend/src/routes/_layout.tsx",
-        "frontend/src/routes/_layout/admin.tsx",
-        "frontend/src/routes/_layout/index.tsx",
-        "frontend/src/routes/_layout/settings.tsx",
-        "frontend/src/routes/login.tsx",
-        "frontend/src/routes/recover-password.tsx",
-        "frontend/src/routes/reset-password.tsx",
-        "frontend/src/routes/signup.tsx"
-      ],
-      "id": "package:@/hooks",
-      "kind": "package",
-      "label": "@/hooks"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/Admin/columns.tsx",
-          "startLine": 6,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/Common/Logo.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/Items/columns.tsx",
-          "startLine": 8,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 21,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 21,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/alert.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/avatar.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/ui/badge.tsx",
-          "startLine": 5,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/button-group.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/ui/button.tsx",
-          "startLine": 5,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/components/ui/card.tsx",
-          "startLine": 3,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/ui/checkbox.tsx",
-          "startLine": 5,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/ui/dialog.tsx",
-          "startLine": 5,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/ui/dropdown-menu.tsx",
-          "startLine": 7,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 14,
-          "path": "frontend/src/components/ui/form.tsx",
-          "startLine": 14,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/components/ui/input.tsx",
-          "startLine": 3,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 6,
-          "path": "frontend/src/components/ui/label.tsx",
-          "startLine": 6,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/loading-button.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 8,
-          "path": "frontend/src/components/ui/pagination.tsx",
-          "startLine": 8,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/password-input.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 5,
-          "path": "frontend/src/components/ui/select.tsx",
-          "startLine": 5,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/separator.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 7,
-          "path": "frontend/src/components/ui/sheet.tsx",
-          "startLine": 7,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 23,
-          "path": "frontend/src/components/ui/sidebar.tsx",
-          "startLine": 23,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 1,
-          "path": "frontend/src/components/ui/skeleton.tsx",
-          "startLine": 1,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 3,
-          "path": "frontend/src/components/ui/table.tsx",
-          "startLine": 3,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/tabs.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        },
-        {
-          "endLine": 4,
-          "path": "frontend/src/components/ui/tooltip.tsx",
-          "startLine": 4,
-          "token": "@/lib/utils"
-        }
-      ],
-      "files": [
-        "frontend/src/components/Admin/columns.tsx",
-        "frontend/src/components/Common/Logo.tsx",
-        "frontend/src/components/Items/columns.tsx",
-        "frontend/src/components/UserSettings/UserInformation.tsx",
-        "frontend/src/components/ui/alert.tsx",
-        "frontend/src/components/ui/avatar.tsx",
-        "frontend/src/components/ui/badge.tsx",
-        "frontend/src/components/ui/button-group.tsx",
-        "frontend/src/components/ui/button.tsx",
-        "frontend/src/components/ui/card.tsx",
-        "frontend/src/components/ui/checkbox.tsx",
-        "frontend/src/components/ui/dialog.tsx",
-        "frontend/src/components/ui/dropdown-menu.tsx",
-        "frontend/src/components/ui/form.tsx",
-        "frontend/src/components/ui/input.tsx",
-        "frontend/src/components/ui/label.tsx",
-        "frontend/src/components/ui/loading-button.tsx",
-        "frontend/src/components/ui/pagination.tsx",
-        "frontend/src/components/ui/password-input.tsx",
-        "frontend/src/components/ui/select.tsx",
-        "frontend/src/components/ui/separator.tsx",
-        "frontend/src/components/ui/sheet.tsx",
-        "frontend/src/components/ui/sidebar.tsx",
-        "frontend/src/components/ui/skeleton.tsx",
-        "frontend/src/components/ui/table.tsx",
-        "frontend/src/components/ui/tabs.tsx",
-        "frontend/src/components/ui/tooltip.tsx"
-      ],
-      "id": "package:@/lib",
-      "kind": "package",
-      "label": "@/lib"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 32,
-          "path": "frontend/src/components/Admin/AddUser.tsx",
-          "startLine": 32,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Admin/DeleteUser.tsx",
-          "startLine": 20,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 32,
-          "path": "frontend/src/components/Admin/EditUser.tsx",
-          "startLine": 32,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 31,
-          "path": "frontend/src/components/Items/AddItem.tsx",
-          "startLine": 31,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Items/DeleteItem.tsx",
-          "startLine": 20,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 31,
-          "path": "frontend/src/components/Items/EditItem.tsx",
-          "startLine": 31,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 20,
-          "path": "frontend/src/components/Sidebar/User.tsx",
-          "startLine": 20,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 18,
-          "path": "frontend/src/components/UserSettings/ChangePassword.tsx",
-          "startLine": 18,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 19,
-          "path": "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-          "startLine": 19,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 22,
-          "path": "frontend/src/components/UserSettings/UserInformation.tsx",
-          "startLine": 22,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 11,
-          "path": "frontend/src/hooks/useAuth.ts",
-          "startLine": 11,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 25,
-          "path": "frontend/src/routes/recover-password.tsx",
-          "startLine": 25,
-          "token": "@/utils"
-        },
-        {
-          "endLine": 26,
-          "path": "frontend/src/routes/reset-password.tsx",
-          "startLine": 26,
-          "token": "@/utils"
-        }
-      ],
-      "files": [
-        "frontend/src/components/Admin/AddUser.tsx",
-        "frontend/src/components/Admin/DeleteUser.tsx",
-        "frontend/src/components/Admin/EditUser.tsx",
-        "frontend/src/components/Items/AddItem.tsx",
-        "frontend/src/components/Items/DeleteItem.tsx",
-        "frontend/src/components/Items/EditItem.tsx",
-        "frontend/src/components/Sidebar/User.tsx",
-        "frontend/src/components/UserSettings/ChangePassword.tsx",
-        "frontend/src/components/UserSettings/DeleteConfirmation.tsx",
-        "frontend/src/components/UserSettings/UserInformation.tsx",
-        "frontend/src/hooks/useAuth.ts",
-        "frontend/src/routes/recover-password.tsx",
-        "frontend/src/routes/reset-password.tsx"
-      ],
-      "id": "package:@/utils",
-      "kind": "package",
-      "label": "@/utils"
-    },
-    {
-      "evidence": [
-        {
           "endLine": 1,
           "path": "frontend/openapi-ts.config.ts",
           "startLine": 1,
@@ -8811,52 +7455,6 @@
       "id": "package:app",
       "kind": "package",
       "label": "app"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 3,
-          "path": "backend/app/api/main.py",
-          "startLine": 3,
-          "token": "app.api.routes"
-        }
-      ],
-      "files": [
-        "backend/app/api/main.py"
-      ],
-      "id": "package:app.api.routes",
-      "kind": "package",
-      "label": "app.api.routes"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 11,
-          "path": "backend/app/api/deps.py",
-          "startLine": 11,
-          "token": "app.core"
-        },
-        {
-          "endLine": 10,
-          "path": "backend/app/api/routes/login.py",
-          "startLine": 10,
-          "token": "app.core"
-        },
-        {
-          "endLine": 12,
-          "path": "backend/app/utils.py",
-          "startLine": 12,
-          "token": "app.core"
-        }
-      ],
-      "files": [
-        "backend/app/api/deps.py",
-        "backend/app/api/routes/login.py",
-        "backend/app/utils.py"
-      ],
-      "id": "package:app.core",
-      "kind": "package",
-      "label": "app.core"
     },
     {
       "evidence": [
@@ -10605,22 +9203,6 @@
     {
       "evidence": [
         {
-          "endLine": 132,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 132,
-          "token": "/me"
-        }
-      ],
-      "files": [
-        "backend/app/api/routes/users.py"
-      ],
-      "id": "route:DELETE /me",
-      "kind": "route",
-      "label": "DELETE /me"
-    },
-    {
-      "evidence": [
-        {
           "endLine": 99,
           "path": "backend/app/api/routes/items.py",
           "startLine": 99,
@@ -10630,9 +9212,25 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:DELETE /{id}",
+      "id": "route:DELETE /items/{id}",
       "kind": "route",
-      "label": "DELETE /{id}"
+      "label": "DELETE /items/{id}"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 132,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 132,
+          "token": "/me"
+        }
+      ],
+      "files": [
+        "backend/app/api/routes/users.py"
+      ],
+      "id": "route:DELETE /users/me",
+      "kind": "route",
+      "label": "DELETE /users/me"
     },
     {
       "evidence": [
@@ -10646,9 +9244,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:DELETE /{user_id}",
+      "id": "route:DELETE /users/{user_id}",
       "kind": "route",
-      "label": "DELETE /{user_id}"
+      "label": "DELETE /users/{user_id}"
     },
     {
       "evidence": [
@@ -10657,53 +9255,14 @@
           "path": "backend/app/api/routes/items.py",
           "startLine": 13,
           "token": "/"
-        },
-        {
-          "endLine": 36,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 32,
-          "token": "/"
         }
       ],
       "files": [
-        "backend/app/api/routes/items.py",
-        "backend/app/api/routes/users.py"
+        "backend/app/api/routes/items.py"
       ],
-      "id": "route:GET /",
+      "id": "route:GET /items/",
       "kind": "route",
-      "label": "GET /"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 29,
-          "path": "backend/app/api/routes/utils.py",
-          "startLine": 29,
-          "token": "/health-check/"
-        }
-      ],
-      "files": [
-        "backend/app/api/routes/utils.py"
-      ],
-      "id": "route:GET /health-check/",
-      "kind": "route",
-      "label": "GET /health-check/"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 124,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 124,
-          "token": "/me"
-        }
-      ],
-      "files": [
-        "backend/app/api/routes/users.py"
-      ],
-      "id": "route:GET /me",
-      "kind": "route",
-      "label": "GET /me"
+      "label": "GET /items/"
     },
     {
       "evidence": [
@@ -10717,9 +9276,41 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:GET /{id}",
+      "id": "route:GET /items/{id}",
       "kind": "route",
-      "label": "GET /{id}"
+      "label": "GET /items/{id}"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 36,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 32,
+          "token": "/"
+        }
+      ],
+      "files": [
+        "backend/app/api/routes/users.py"
+      ],
+      "id": "route:GET /users/",
+      "kind": "route",
+      "label": "GET /users/"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 124,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 124,
+          "token": "/me"
+        }
+      ],
+      "files": [
+        "backend/app/api/routes/users.py"
+      ],
+      "id": "route:GET /users/me",
+      "kind": "route",
+      "label": "GET /users/me"
     },
     {
       "evidence": [
@@ -10733,9 +9324,25 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:GET /{user_id}",
+      "id": "route:GET /users/{user_id}",
       "kind": "route",
-      "label": "GET /{user_id}"
+      "label": "GET /users/{user_id}"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 29,
+          "path": "backend/app/api/routes/utils.py",
+          "startLine": 29,
+          "token": "/health-check/"
+        }
+      ],
+      "files": [
+        "backend/app/api/routes/utils.py"
+      ],
+      "id": "route:GET /utils/health-check/",
+      "kind": "route",
+      "label": "GET /utils/health-check/"
     },
     {
       "evidence": [
@@ -10749,9 +9356,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:PATCH /me",
+      "id": "route:PATCH /users/me",
       "kind": "route",
-      "label": "PATCH /me"
+      "label": "PATCH /users/me"
     },
     {
       "evidence": [
@@ -10765,9 +9372,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:PATCH /me/password",
+      "id": "route:PATCH /users/me/password",
       "kind": "route",
-      "label": "PATCH /me/password"
+      "label": "PATCH /users/me/password"
     },
     {
       "evidence": [
@@ -10781,9 +9388,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:PATCH /{user_id}",
+      "id": "route:PATCH /users/{user_id}",
       "kind": "route",
-      "label": "PATCH /{user_id}"
+      "label": "PATCH /users/{user_id}"
     },
     {
       "evidence": [
@@ -10792,21 +9399,14 @@
           "path": "backend/app/api/routes/items.py",
           "startLine": 61,
           "token": "/"
-        },
-        {
-          "endLine": 56,
-          "path": "backend/app/api/routes/users.py",
-          "startLine": 54,
-          "token": "/"
         }
       ],
       "files": [
-        "backend/app/api/routes/items.py",
-        "backend/app/api/routes/users.py"
+        "backend/app/api/routes/items.py"
       ],
-      "id": "route:POST /",
+      "id": "route:POST /items/",
       "kind": "route",
-      "label": "POST /"
+      "label": "POST /items/"
     },
     {
       "evidence": [
@@ -10875,6 +9475,22 @@
     {
       "evidence": [
         {
+          "endLine": 23,
+          "path": "backend/app/api/routes/private.py",
+          "startLine": 23,
+          "token": "/users/"
+        }
+      ],
+      "files": [
+        "backend/app/api/routes/private.py"
+      ],
+      "id": "route:POST /private/users/",
+      "kind": "route",
+      "label": "POST /private/users/"
+    },
+    {
+      "evidence": [
+        {
           "endLine": 77,
           "path": "backend/app/api/routes/login.py",
           "startLine": 77,
@@ -10891,6 +9507,22 @@
     {
       "evidence": [
         {
+          "endLine": 56,
+          "path": "backend/app/api/routes/users.py",
+          "startLine": 54,
+          "token": "/"
+        }
+      ],
+      "files": [
+        "backend/app/api/routes/users.py"
+      ],
+      "id": "route:POST /users/",
+      "kind": "route",
+      "label": "POST /users/"
+    },
+    {
+      "evidence": [
+        {
           "endLine": 146,
           "path": "backend/app/api/routes/users.py",
           "startLine": 146,
@@ -10900,9 +9532,9 @@
       "files": [
         "backend/app/api/routes/users.py"
       ],
-      "id": "route:POST /signup",
+      "id": "route:POST /users/signup",
       "kind": "route",
-      "label": "POST /signup"
+      "label": "POST /users/signup"
     },
     {
       "evidence": [
@@ -10916,25 +9548,9 @@
       "files": [
         "backend/app/api/routes/utils.py"
       ],
-      "id": "route:POST /test-email/",
+      "id": "route:POST /utils/test-email/",
       "kind": "route",
-      "label": "POST /test-email/"
-    },
-    {
-      "evidence": [
-        {
-          "endLine": 23,
-          "path": "backend/app/api/routes/private.py",
-          "startLine": 23,
-          "token": "/users/"
-        }
-      ],
-      "files": [
-        "backend/app/api/routes/private.py"
-      ],
-      "id": "route:POST /users/",
-      "kind": "route",
-      "label": "POST /users/"
+      "label": "POST /utils/test-email/"
     },
     {
       "evidence": [
@@ -10948,9 +9564,9 @@
       "files": [
         "backend/app/api/routes/items.py"
       ],
-      "id": "route:PUT /{id}",
+      "id": "route:PUT /items/{id}",
       "kind": "route",
-      "label": "PUT /{id}"
+      "label": "PUT /items/{id}"
     },
     {
       "evidence": [

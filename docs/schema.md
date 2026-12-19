@@ -25,7 +25,7 @@ erDiagram
 
 ## Evidence
 
-Span plus `token: string`. Citation checks that the cited lines contain `token`.
+Span plus `token: string`. Citation requires `token` on `startLine`, or inside a multi-line span the extractor recorded. Spans longer than 30 lines fail unless the fact is a definition.
 
 ## FileFacts
 
@@ -45,7 +45,7 @@ Span plus `token: string`. Citation checks that the cited lines contain `token`.
 
 | field | type |
 |---|---|
-| meta | `{ owner, repo, sha }` |
+| meta | `{ owner, repo, sha, skipped?, nodeCap?, capped? }` |
 | nodes | GraphNode[] sorted by id |
 | edges | GraphEdge[] sorted by id |
 | errors | `{ path, message }[]` |
@@ -89,7 +89,7 @@ Span plus `token: string`. Citation checks that the cited lines contain `token`.
 
 ## Labels
 
-`labels/<repo>.json` lists `{ repo, sha, modules, edges }` where each edge is `{ from, to, kind, note }`.
+`labels/<repo>.json` lists `{ repo, sha, modules, edges, negatives }` where each edge is `{ from, to, kind, note }`. `modules` is the labeled scope. See `labels/README.md`.
 
 ## Metrics
 

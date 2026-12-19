@@ -9,7 +9,14 @@ let initPromise: Promise<void> | null = null;
 let loadedDir: string | null = null;
 const languages = new Map<Lang, Language>();
 
-export async function initParser(wasmDir: string): Promise<ParseHandle> {
+const GRAMMAR_FILES: Record<Lang, string> = {
+  ts: "tree-sitter-typescript.wasm",
+  tsx: "tree-sitter-tsx.wasm",
+  js: "tree-sitter-javascript.wasm",
+  python: "tree-sitter-python.wasm",
+};
+
+export async function initParser(wasmDir: string, langs?: Lang[]): Promise<ParseHandle> {
   if (!initPromise) {
     initPromise = Parser.init({
       locateFile(scriptName: string) {
@@ -19,21 +26,14 @@ export async function initParser(wasmDir: string): Promise<ParseHandle> {
   }
   await initPromise;
 
-  const files: Record<Lang, string> = {
-    ts: "tree-sitter-typescript.wasm",
-    tsx: "tree-sitter-tsx.wasm",
-    js: "tree-sitter-javascript.wasm",
-    python: "tree-sitter-python.wasm",
-  };
-
   if (loadedDir !== wasmDir) {
     languages.clear();
     loadedDir = wasmDir;
   }
-  for (const lang of Object.keys(files) as Lang[]) {
-    if (!languages.has(lang)) {
-      languages.set(lang, await Language.load(joinWasm(wasmDir, files[lang])));
-    }
+
+  const needed = langs && langs.length > 0 ? langs : (Object.keys(GRAMMAR_FILES) as Lang[]);
+  for (const lang of needed) {
+    await loadGrammar(wasmDir, lang);
   }
 
   const parser = new Parser();
@@ -51,6 +51,11 @@ export async function initParser(wasmDir: string): Promise<ParseHandle> {
       return tree;
     },
   };
+}
+
+async function loadGrammar(wasmDir: string, lang: Lang): Promise<void> {
+  if (languages.has(lang)) return;
+  languages.set(lang, await Language.load(joinWasm(wasmDir, GRAMMAR_FILES[lang])));
 }
 
 export function walk(node: Node, visit: (n: Node) => void): void {

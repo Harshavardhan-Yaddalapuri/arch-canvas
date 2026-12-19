@@ -35,10 +35,13 @@ export function buildGraph(files: FileFacts[], meta: GraphMeta, tsconfig?: TsCon
   const nodes = new Map<string, GraphNode>();
   const edges = new Map<string, GraphEdge>();
   const errors: { path: string; message: string }[] = [];
+  const skipped: string[] = [];
 
   for (const file of ordered) {
     if (file.error) {
       errors.push({ path: file.path, message: file.error });
+      skipped.push(file.path);
+      continue;
     }
     const dir = moduleDir(file.path);
     const mid = moduleId(dir);
@@ -133,7 +136,11 @@ export function buildGraph(files: FileFacts[], meta: GraphMeta, tsconfig?: TsCon
   }
 
   const graph: Graph = {
-    meta,
+    meta: {
+      ...meta,
+      skipped: [...skipped].sort(cmp),
+      nodeCap: 150,
+    },
     nodes: sortById([...nodes.values()]).map((n) => ({
       ...n,
       files: [...new Set(n.files)].sort(cmp),
@@ -157,6 +164,7 @@ function capNodes(graph: Graph, cap: number): Graph {
   const keep = new Set(ranked.slice(0, cap).map((n) => n.id));
   return {
     ...graph,
+    meta: { ...graph.meta, capped: true, nodeCap: cap },
     nodes: sortById(graph.nodes.filter((n) => keep.has(n.id))),
     edges: sortById(graph.edges.filter((e) => keep.has(e.from) && keep.has(e.to))),
   };
@@ -243,8 +251,7 @@ function resolvePythonRelative(fromPath: string, specifier: string, paths: Set<s
   const rest = specifier.slice(dots).replace(/^\./, "");
   let dir = moduleDir(fromPath);
   for (let i = 1; i < dots; i += 1) {
-    dir = moduleDir(dir === "." ? "" : `${dir}/x`);
-    if (dir === "") dir = ".";
+    dir = parentDir(dir);
   }
   if (dots === 1 && rest === "") {
     return tryFile(dir === "." ? "__init__" : `${dir}/__init__`, paths) ?? tryFile(dir, paths);
@@ -255,12 +262,27 @@ function resolvePythonRelative(fromPath: string, specifier: string, paths: Set<s
 
 function resolvePythonAbsolute(specifier: string, paths: Set<string>): string | null {
   const asPath = specifier.replaceAll(".", "/");
-  const direct = tryFile(asPath, paths);
+  const direct = tryFile(asPath, paths) ?? tryDir(asPath, paths);
   if (direct) return direct;
+  const hits: string[] = [];
   for (const path of [...paths].sort(cmp)) {
     if (path.endsWith(`/${asPath}.py`) || path.endsWith(`/${asPath}/__init__.py`)) {
-      return path;
+      hits.push(path);
+    } else if (specifier.includes(".") && path.includes(`/${asPath}/`) && path.endsWith(".py")) {
+      hits.push(path);
     }
+  }
+  if (!specifier.includes(".")) {
+    const dirs = new Set(hits.map((path) => path.slice(0, path.lastIndexOf("/"))));
+    if (dirs.size !== 1) return null;
+  }
+  return hits[0] ?? null;
+}
+
+function tryDir(base: string, paths: Set<string>): string | null {
+  const prefix = `${base.replace(/\/$/, "")}/`;
+  for (const path of [...paths].sort(cmp)) {
+    if (path.startsWith(prefix) && path.endsWith(".py")) return path;
   }
   return null;
 }
@@ -297,6 +319,13 @@ function tryFile(base: string, paths: Set<string>): string | null {
   }
   if (paths.has(`${clean}/__init__.py`)) return `${clean}/__init__.py`;
   return null;
+}
+
+function parentDir(dir: string): string {
+  if (dir === "." || dir === "") return ".";
+  const idx = dir.lastIndexOf("/");
+  if (idx === -1) return ".";
+  return dir.slice(0, idx);
 }
 
 function joinPath(dir: string, spec: string): string {

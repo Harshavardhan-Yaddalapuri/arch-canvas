@@ -29,6 +29,8 @@ export type RouteFact = {
   framework: string;
   span: Span;
   token: string;
+  prefixUnresolved?: boolean;
+  prefixEvidence?: Span[];
 };
 
 export type StoreFact = {
@@ -99,6 +101,9 @@ export type GraphMeta = {
   owner: string;
   repo: string;
   sha: string;
+  skipped?: string[];
+  nodeCap?: number;
+  capped?: boolean;
 };
 
 export type Graph = {

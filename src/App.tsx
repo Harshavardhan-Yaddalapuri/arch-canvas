@@ -4,13 +4,20 @@ import { useEffect, useMemo, useState } from "react";
 import { githubBlobUrl } from "./github.ts";
 import { layoutGraph } from "./layout.ts";
 import { loadBundledGraph, loadManifest } from "./loadBundled.ts";
+import { rederiveBundledGraph } from "./rederive.ts";
 import { graphToSkeletons } from "./skeletons.ts";
-import type { BundledRepoId, Graph, GraphNode, Manifest } from "./types.ts";
+import type { BundledRepoId, Graph, GraphNode, Manifest, ManifestRepo } from "./types.ts";
 
 type LoadState =
   | { status: "idle" }
   | { status: "loading"; repo: BundledRepoId }
   | { status: "ready"; repo: BundledRepoId; graph: Graph }
+  | { status: "error"; message: string };
+
+type RederiveState =
+  | { status: "idle" }
+  | { status: "running"; repo: BundledRepoId }
+  | { status: "done"; repo: BundledRepoId; equal: boolean; parseMs: number }
   | { status: "error"; message: string };
 
 const REPOS: BundledRepoId[] = ["fastapi", "hono", "fastify", "flask"];
@@ -23,21 +30,35 @@ export function App() {
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [state, setState] = useState<LoadState>({ status: "idle" });
   const [selected, setSelected] = useState<GraphNode | null>(null);
+  const [rederive, setRederive] = useState<RederiveState>({ status: "idle" });
 
   useEffect(() => {
+    let cancelled = false;
     void loadManifest()
-      .then(setManifest)
+      .then((next) => {
+        if (!cancelled) setManifest(next);
+      })
       .catch((err: unknown) => {
-        setState({ status: "error", message: err instanceof Error ? err.message : String(err) });
+        if (!cancelled) {
+          setState({ status: "error", message: err instanceof Error ? err.message : String(err) });
+        }
       });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
+    const worker = new Worker(new URL("./worker/parser.worker.ts", import.meta.url), { type: "module" });
     void openRepo("fastapi");
+    return () => {
+      worker.terminate();
+    };
   }, []);
 
   async function openRepo(id: BundledRepoId) {
     setSelected(null);
+    setRederive({ status: "idle" });
     setState({ status: "loading", repo: id });
     try {
       const graph = await loadBundledGraph(id);
@@ -47,10 +68,38 @@ export function App() {
     }
   }
 
+  async function runRederive(repo: ManifestRepo) {
+    setRederive({ status: "running", repo: repo.id });
+    try {
+      const result = await rederiveBundledGraph(repo);
+      setRederive({
+        status: "done",
+        repo: repo.id,
+        equal: result.equal,
+        parseMs: result.parseMs,
+      });
+      if (result.equal) {
+        setState({ status: "ready", repo: repo.id, graph: result.graph });
+      }
+    } catch (err) {
+      setRederive({ status: "error", message: err instanceof Error ? err.message : String(err) });
+    }
+  }
+
+  const layout = useMemo(() => {
+    if (state.status !== "ready") return { nodes: {} };
+    return layoutGraph(state.graph);
+  }, [state]);
+
   const scene = useMemo(() => {
     if (state.status !== "ready") return [];
-    return convertToExcalidrawElements(graphToSkeletons(state.graph, layoutGraph(state.graph)));
-  }, [state]);
+    return convertToExcalidrawElements(graphToSkeletons(state.graph, layout));
+  }, [state, layout]);
+
+  const activeRepo =
+    manifest && (state.status === "ready" || state.status === "loading")
+      ? manifest.repos.find((repo) => repo.id === state.repo)
+      : undefined;
 
   return (
     <div className="app">
@@ -78,9 +127,26 @@ export function App() {
           placeholder="public URLs arrive in C2"
           disabled
         />
+        <button
+          type="button"
+          data-testid="rederive"
+          disabled={!activeRepo || rederive.status === "running"}
+          onClick={() => {
+            if (activeRepo) void runRederive(activeRepo);
+          }}
+        >
+          Re-derive in browser
+        </button>
         <span data-testid="load-status">{state.status}</span>
         <span data-testid="node-count">
           {state.status === "ready" ? String(state.graph.nodes.length) : "0"}
+        </span>
+        <span data-testid="rederive-status">
+          {rederive.status === "done"
+            ? `${rederive.equal ? "match" : "mismatch"} ${Math.round(rederive.parseMs)}ms`
+            : rederive.status === "error"
+              ? rederive.message
+              : rederive.status}
         </span>
       </div>
       <div className="workspace">
@@ -105,6 +171,23 @@ export function App() {
           ) : (
             <p>{state.status === "error" ? state.message : "Loading map…"}</p>
           )}
+          {state.status === "ready"
+            ? state.graph.nodes.map((node) => {
+                const box = layout.nodes[node.id];
+                if (!box) return null;
+                return (
+                  <button
+                    key={node.id}
+                    type="button"
+                    className="canvas-hit"
+                    data-testid={`canvas-hit-${node.id}`}
+                    aria-label={`inspect ${node.label}`}
+                    style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+                    onClick={() => setSelected(node)}
+                  />
+                );
+              })
+            : null}
         </div>
         <aside className="inspector" data-testid="inspector">
           <h2>Inspector</h2>
@@ -127,12 +210,23 @@ function NodeList(props: {
   selected: GraphNode | null;
   onSelect: (node: GraphNode) => void;
 }) {
-  const stores = props.graph.nodes.filter((n) => n.kind === "store" || n.kind === "module");
+  const [query, setQuery] = useState("");
+  const nodes = props.graph.nodes.filter((node) => {
+    const hay = `${node.id} ${node.label} ${node.kind}`.toLowerCase();
+    return hay.includes(query.trim().toLowerCase());
+  });
   return (
     <div>
       <p>Click a node id to inspect evidence.</p>
-      <ul>
-        {stores.slice(0, 40).map((node) => (
+      <input
+        aria-label="filter nodes"
+        data-testid="node-filter"
+        value={query}
+        onChange={(e) => setQuery(e.currentTarget.value)}
+        placeholder="Filter nodes"
+      />
+      <ul data-testid="node-list">
+        {nodes.map((node) => (
           <li key={node.id}>
             <button type="button" data-testid={`node-${node.id}`} onClick={() => props.onSelect(node)}>
               {node.label}

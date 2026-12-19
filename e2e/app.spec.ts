@@ -1,45 +1,95 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-const BLOCKED = ["api.github.com", "cdn.jsdelivr.net", "raw.githubusercontent.com"];
+const REPOS = ["fastapi", "hono", "fastify", "flask"] as const;
+const SHA: Record<(typeof REPOS)[number], string> = {
+  fastapi: "a79cf1cd4c4b3884b24a9361844726736ae423fb",
+  hono: "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6",
+  fastify: "af612e69ae7fcd8bdc797e53922dc11f9066e663",
+  flask: "49943b5a94413a530761350f04e896f76e8d620e",
+};
+const BLOCKED = ["api.github.com", "cdn.jsdelivr.net", "raw.githubusercontent.com", "unpkg.com"];
 
-test("bundled maps, inspector, and repo switch", async ({ page }) => {
-  const blocked: string[] = [];
-  const consoleErrors: string[] = [];
-  page.on("request", (req) => {
-    const url = req.url();
-    if (BLOCKED.some((host) => url.includes(host))) blocked.push(url);
+async function openRepo(page: Page, repo: (typeof REPOS)[number]) {
+  await page.goto("/");
+  await expect(page.getByTestId("load-status")).toHaveText("ready");
+  if (repo !== "fastapi") {
+    await page.getByLabel("bundled repo").selectOption(repo);
+    await expect(page.getByTestId("load-status")).toHaveText("ready");
+  }
+}
+
+for (const repo of REPOS) {
+  test(`no blocked network for ${repo}`, async ({ page }) => {
+    const blocked: string[] = [];
+    page.on("request", (req) => {
+      const url = req.url();
+      if (BLOCKED.some((host) => url.includes(host))) blocked.push(url);
+    });
+    await openRepo(page, repo);
+    expect(blocked).toEqual([]);
   });
+
+  test(`switch budget for ${repo}`, async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("load-status")).toHaveText("ready");
+    const start = Date.now();
+    await page.getByLabel("bundled repo").selectOption(repo);
+    await expect(page.getByTestId("load-status")).toHaveText("ready");
+    await expect(page.getByTestId("node-count")).not.toHaveText("0");
+    expect(Date.now() - start).toBeLessThanOrEqual(3000);
+  });
+
+  test(`evidence links carry the pinned SHA for ${repo}`, async ({ page }) => {
+    await openRepo(page, repo);
+    const node = page.getByTestId("node-list").locator("button").first();
+    await expect(node).toBeVisible();
+    await node.click();
+    const link = page.getByTestId("evidence-list").locator("a").first();
+    await expect(link).toBeVisible();
+    const href = await link.getAttribute("href");
+    expect(href).toContain(SHA[repo]);
+    expect(href).toMatch(/#L\d+-L\d+/);
+  });
+}
+
+test("canvas element click opens the inspector", async ({ page }) => {
+  await openRepo(page, "fastapi");
+  const hit = page.locator("[data-testid^='canvas-hit-']").first();
+  await expect(hit).toBeVisible();
+  await hit.click({ force: true });
+  await expect(page.getByTestId("evidence-list")).toBeVisible();
+});
+
+for (const repo of ["fastapi", "flask"] as const) {
+  test(`browser re-derive matches committed graph for ${repo}`, async ({ page }) => {
+    const wasmHosts = new Set<string>();
+    page.on("request", (req) => {
+      const url = req.url();
+      if (url.includes(".wasm")) wasmHosts.add(new URL(url).origin);
+    });
+    await openRepo(page, repo);
+    const start = Date.now();
+    await page.getByTestId("rederive").click();
+    await expect(page.getByTestId("rederive-status")).toContainText("match", { timeout: 20000 });
+    const elapsed = Date.now() - start;
+    console.log(`rederive ${repo} ${elapsed}ms`);
+    expect([...wasmHosts]).toEqual(["http://127.0.0.1:4173"]);
+  });
+}
+
+test("no console errors on first paint and repo switch", async ({ page }) => {
+  const consoleErrors: string[] = [];
   page.on("console", (msg) => {
     if (msg.type() === "error") consoleErrors.push(msg.text());
   });
   page.on("pageerror", (err) => {
     consoleErrors.push(err.message);
   });
-
   await page.goto("/");
   await expect(page.getByTestId("load-status")).toHaveText("ready");
-  const nodeCount = Number(await page.getByTestId("node-count").innerText());
-  expect(nodeCount).toBeGreaterThan(0);
-
-  const store = page.locator("[data-testid^='node-store:']").first();
-  await expect(store).toBeVisible();
-  await store.click();
-  const link = page.getByTestId("evidence-list").locator("a").first();
-  await expect(link).toBeVisible();
-  const href = await link.getAttribute("href");
-  expect(href).toContain("a79cf1cd4c4b3884b24a9361844726736ae423fb");
-  expect(href).toMatch(/#L\d+-L\d+/);
-
-  for (const repo of ["hono", "fastify", "flask", "fastapi"]) {
-    const start = Date.now();
+  for (const repo of REPOS) {
     await page.getByLabel("bundled repo").selectOption(repo);
     await expect(page.getByTestId("load-status")).toHaveText("ready");
-    await expect(page.getByTestId("node-count")).not.toHaveText("0");
-    const elapsed = Date.now() - start;
-    console.log(`switch ${repo} ${elapsed}ms`);
-    expect(elapsed).toBeLessThanOrEqual(3000);
   }
-
-  expect(blocked).toEqual([]);
   expect(consoleErrors).toEqual([]);
 });
