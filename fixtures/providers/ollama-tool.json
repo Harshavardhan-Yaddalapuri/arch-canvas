@@ -1,0 +1,32 @@
+{
+  "request": {
+    "model": "llama3.2",
+    "messages": [{ "role": "user", "content": "find login" }],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "find_nodes",
+          "description": "Find nodes",
+          "parameters": {
+            "type": "object",
+            "properties": { "query": { "type": "string" } },
+            "required": ["query"]
+          }
+        }
+      }
+    ],
+    "stream": false
+  },
+  "response": {
+    "message": {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": { "name": "find_nodes", "arguments": { "query": "login" } }
+        }
+      ]
+    }
+  }
+}

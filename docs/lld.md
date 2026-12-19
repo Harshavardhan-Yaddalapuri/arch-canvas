@@ -1,114 +1,104 @@
-# arch-canvas C2 low-level design
+# arch-canvas C3 low-level design
 
-This document matches the C2.2 code.
+This document matches the C3 code.
 
 ## Modules
 
 | module | responsibility | public signatures |
 |---|---|---|
-| `src/parseRepoUrl.ts` | parse a pasted GitHub URL | `parseRepoUrl(input): {owner, repo, ref?} \| {error}` |
-| `src/collect.ts` | shared source collector rules and caps | `skipDirName`, `keepCollectedFile`, `MAX_FILE_BYTES` 1000000, `MAX_REPO_BYTES` 12000000, `MAX_SOURCE_FILES` 800, `FETCH_CONCURRENCY` 8 |
-| `src/loader.ts` | resolve, list, fetch | `createLoader({fetch, cache, now}).load(owner, repo, ref?, onProgress)` |
-| `src/cache.ts` | IndexedDB snapshots | `createRepoCache(idb).get/put/evict/clear/getRef` |
-| `src/loadRemote.ts` | parse a loaded repo and store the graph | `graphFromLoaded(loaded, cache, onProgress)` |
-| `src/layout.ts` | ELK layered layout | `layoutGraph(graph, collapsed): Promise<Layout>`, `groupIds(graph)` |
-| `src/scene.ts` | Excalidraw elements | `graphToScene(graph, layout, previous?)` |
-| `src/App.tsx` | URL bar, progress, collapse, inspector | `App` |
-| `scripts/bundle-lib.ts` | disk collector | `collectSources` uses `skipDirName` and `keepCollectedFile` |
+| `src/keyStore.ts` | browser key storage | `createKeyStore({session, local})` with `get/set/forget/remember/remembered` |
+| `src/provider.ts` | provider HTTP adapters | `createProvider(kind, {fetch, baseUrl, apiKey, model}).chat(messages, tools)` |
+| `src/graphTools.ts` | read-only graph tools | `graphTools(graph, sourceCache)` and `executeTool` |
+| `src/validatePath.ts` | drop unknown or unevidenced edges | `validatePath(graph, edgeIds)` |
+| `src/runTrace.ts` | tool-calling loop | `runTrace({provider, tools, graph, question, maxTurns, signal})` |
+| `src/sceneFile.ts` | `.excalidraw` export and import | `exportScene(scene)`, `importScene(json)` |
+| `src/scoreTrace.ts` | eval scorer | `scoreTrace(predicted, expected)` |
+| `src/SettingsPanel.tsx` | provider, model, key, forget | `SettingsPanel` |
+| `src/TracePanel.tsx` | ask, cancel, path, unverified | `TracePanel` |
+| `src/canvasApi.ts` | lazy Excalidraw entry | re-exports `Excalidraw` and `convertToExcalidrawElements` |
+| `scripts/traceEvalLib.ts` | 20-question harness | `runEval`, `mockProviderFor` |
+| `scripts/trace-eval.ts` | CLI | `--mock` or env provider settings |
 
-C1 modules stay: parser worker, extractors, `buildGraph`, bundled loader, citation URLs.
+C2 modules stay: loader, cache, layout, scene, inspector.
 
-## Paste URL to map
-
-```mermaid
-sequenceDiagram
-  participant User
-  participant Page
-  participant Loader
-  participant GitHub
-  participant CDN
-  participant Worker
-  participant ELK
-  User->>Page: paste URL and Load
-  Page->>Loader: parseRepoUrl then load
-  Loader->>GitHub: GET commits/ref
-  Loader->>GitHub: GET git/trees/sha?recursive=1
-  Loader->>CDN: GET files by SHA, concurrency 8
-  Loader-->>Page: files and trimmed list
-  Page->>Worker: parse files
-  Worker-->>Page: FileFacts
-  Page->>Page: buildGraph
-  Page->>ELK: layoutGraph(graph, collapsed groups)
-  ELK-->>Page: Layout
-  Page->>Page: graphToScene and draw
-```
-
-## Cached reopen
+## Trace a flow
 
 ```mermaid
 sequenceDiagram
   participant User
   participant Page
-  participant Cache
-  User->>Page: paste the same branch URL
-  Page->>Loader: re-resolve the branch SHA
-  Loader->>Cache: get owner/repo@sha
-  Cache-->>Page: files, trimmed list, and graph
-  Page->>Page: layout and draw
+  participant Store
+  participant Loop
+  participant Provider
+  participant Tools
+  participant Canvas
+  User->>Page: save key and ask a question
+  Page->>Store: get key from session or local storage
+  Page->>Loop: runTrace
+  Loop->>Provider: chat with read-only tools
+  Provider-->>Loop: tool calls or final JSON path
+  Loop->>Tools: find_nodes, neighbors, get_evidence, read_span, find_paths
+  Loop->>Loop: validatePath drops unknown edge ids
+  Loop-->>Page: verifiedPath and unverified hops
+  Page->>Canvas: animate verified hops every 250 ms
 ```
 
-A branch reopen makes 1 GitHub commits call. A SHA reopen makes 0 GitHub calls. A snapshot hit fetches 0 files.
-
-## Expand group
+## Export and reopen
 
 ```mermaid
 sequenceDiagram
   participant User
   participant Page
-  participant ELK
-  User->>Page: Expand src
-  Page->>Page: drop src from collapsed set
-  Page->>ELK: layoutGraph(graph, collapsed)
-  ELK-->>Page: Layout with module nodes
-  Page->>Page: graphToScene keeps previous x,y for ids that still exist
+  participant File
+  User->>Page: Export
+  Page->>File: download arch-canvas.excalidraw
+  User->>Page: Open the file
+  Page->>Page: importScene restores elements and graph
+  Page->>Page: inspector maps customData.archId
 ```
 
-## Load status state machine
+## Trace state machine
 
 ```mermaid
 stateDiagram-v2
   [*] --> idle
-  idle --> loading: open bundled or paste URL
-  loading --> ready: graph drawn
-  loading --> error: typed loader error or parse failure
-  ready --> loading: switch repo or paste URL
-  error --> loading: switch repo or paste URL
+  idle --> running: Trace with a key or Ollama
+  idle --> error: Trace with no key
+  running --> done: verified path returned
+  running --> error: 401, 429, network, malformed tool, turn cap
+  running --> cancelled: Cancel
+  done --> running: Trace again
+  error --> running: Trace again
+  cancelled --> running: Trace again
 ```
 
-Progress text uses `resolve`, `tree`, `fetch`, and `parse` with `done/total`.
+## Retry and cancel rules
 
-## Retry and fallback
+- Trace does not retry a provider error. The page shows the typed message.
+- Cancel aborts the `AbortSignal`. The loop returns `cancelled` if the signal is aborted before or after a turn.
+- Turn cap is 8. `read_span` returns at most 40 lines and 4000 characters. `find_paths` caps `maxHops` at 8.
+- Missing key for OpenRouter, OpenAI, or Anthropic stops before any provider request.
+- Ollama needs no key. The default base URL is `http://localhost:11434`.
 
-- jsDelivr non-OK, throw, or timeout: fetch that file from `raw.githubusercontent.com/{owner}/{repo}/{sha}/{path}`
-- raw failure: `LoaderError` kind `network`
-- GitHub 404: kind `missing`
-- GitHub 403 or 429: kind `rateLimited`, `resetAt` from `x-ratelimit-reset` when present
-- GitHub 409: kind `empty`
-- fetch timeout: kind `timeout`, except a jsDelivr timeout falls back to raw
-- user abort: kind `aborted`
-- tree `truncated: true`: kind `truncated`
-- kept files over 800 or kept UTF-8 bytes over 12000000: kind `oversized`. When the tree omits size, the cap is checked on fetched bytes and fetching stops once the cap is crossed
-- branch re-resolve fails offline or rate-limited: draw the cached SHA and show `may be stale`
-- IndexedDB put failure: draw the map and show `cache write failed`
-- ELK throw: `layoutGraph` falls back to a deterministic grid and the load notice says `layout fallback`
-- no automatic retry loop against GitHub
+## Key storage
+
+| key | store | meaning |
+|---|---|---|
+| `arch-canvas:apiKey` | session by default, local if remember is on | visitor provider key |
+| `arch-canvas:remember` | session and local | `1` when remember is on |
+| `arch-canvas:provider` | session | selected provider |
+| `arch-canvas:model` | session | model id |
+| `arch-canvas:ollamaBase` | session | Ollama base URL |
+
+Forget key removes the key and remember flag from both stores.
 
 ## Testing per module
 
-- `parseRepoUrl`: `tests/unit/parseRepoUrl.test.ts`
-- collector: `tests/unit/collect.test.ts`
-- cache and second open: `tests/unit/cache.test.ts`
-- loader recorded responses: `tests/integration/loader.test.ts`
-- layout: `tests/unit/layout.test.ts`
-- scene: `tests/unit/scene.test.ts`
-- page: `e2e/app.spec.ts`, `e2e/load.spec.ts`
+- key store: `tests/unit/keyStore.test.ts`
+- providers: `tests/unit/provider.test.ts`
+- graph tools: `tests/unit/graphTools.test.ts`
+- path filter: `tests/unit/validatePath.test.ts`
+- trace loop: `tests/unit/runTrace.test.ts`
+- export: `tests/unit/sceneFile.test.ts`
+- eval: `tests/integration/traceEval.test.ts`
+- page: `e2e/c3.spec.ts`, `e2e/c3-errors.spec.ts`

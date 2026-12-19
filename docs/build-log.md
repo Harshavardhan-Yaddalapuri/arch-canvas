@@ -1,3 +1,27 @@
+# C3 build log
+
+## Skill install
+
+- `npx -y skills@latest add backnotprop/pstack -a cursor --skill '*' -y` installed 60 skills into `.agents/skills/`.
+- `npx -y skills@latest add mattpocock/skills -a cursor --skill codebase-design --skill code-review --skill diagnosing-bugs --skill to-tickets --skill prototype -y` installed those 5 skills.
+- `.agents/` and `skills-lock.json` are gitignored.
+
+## Context7
+
+Context7 returned "Monthly quota exceeded". Provider request shapes were read from the OpenAI, Anthropic, and OpenRouter docs.
+
+## Measurements
+
+- `pnpm metrics` overall precision 1, recall 1, citation 1, determinism true.
+- Bundled first diagram on preview: 910 ms on 2026-12-19.
+- Cold `fastify/fastify`: 441 ms, 71 files, SHA `af612e69ae7fcd8bdc797e53922dc11f9066e663`, 2026-12-19.
+- Cold `Automattic/mongoose`: 1000 ms, 323 files, SHA `d98b403645b17ac98efaf4d7f1ba39a60655a3c8`, 2026-12-19.
+- `dist/` 8958379 bytes.
+- Lighthouse 12.8.2 mobile against `vite preview` `http://127.0.0.1:4173` on 2026-12-19: performance 88, accessibility 100, best practices 100.
+- Ollama mock fetch from preview origin `http://127.0.0.1:4173` to `http://localhost:11434` returned HTTP 200. The same fetch from `https://127.0.0.1:4174` also returned HTTP 200.
+- `pnpm audit --prod --audit-level high` exited 0 with 1 low finding.
+- Mock trace eval: 20/20. Real model accuracy was not measured.
+
 # C2.2 build log
 
 Round-2 reviewer tests were ported from `verify-c2-r2` unchanged.

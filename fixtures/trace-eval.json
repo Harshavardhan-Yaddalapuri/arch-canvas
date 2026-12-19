@@ -1,0 +1,165 @@
+{
+  "questions": [
+    {
+      "id": "q01",
+      "repo": "fastapi",
+      "question": "Which module handles POST /api/v1/login/access-token?",
+      "expectedPath": [
+        "edge:handles:module:backend/app/api/routes->route:POST /api/v1/login/access-token"
+      ]
+    },
+    {
+      "id": "q02",
+      "repo": "fastapi",
+      "question": "Which module handles GET /api/v1/utils/health-check/?",
+      "expectedPath": [
+        "edge:handles:module:backend/app/api/routes->route:GET /api/v1/utils/health-check/"
+      ]
+    },
+    {
+      "id": "q03",
+      "repo": "fastapi",
+      "question": "What does the routes module import from core?",
+      "expectedPath": [
+        "edge:imports:module:backend/app/api/routes->module:backend/app/core"
+      ]
+    },
+    {
+      "id": "q04",
+      "repo": "fastapi",
+      "question": "How does the api module reach the routes module?",
+      "expectedPath": [
+        "edge:imports:module:backend/app/api->module:backend/app/api/routes"
+      ]
+    },
+    {
+      "id": "q05",
+      "repo": "fastapi",
+      "question": "How does a login request reach sqlmodel from the routes module?",
+      "expectedPath": [
+        "edge:imports:module:backend/app/api/routes->package:sqlmodel"
+      ]
+    },
+    {
+      "id": "q06",
+      "repo": "flask",
+      "question": "Which module handles POST /auth/login in the tutorial app?",
+      "expectedPath": [
+        "edge:handles:module:examples/tutorial/flaskr->route:POST /auth/login"
+      ]
+    },
+    {
+      "id": "q07",
+      "repo": "flask",
+      "question": "Which module handles GET /auth/login?",
+      "expectedPath": [
+        "edge:handles:module:examples/tutorial/flaskr->route:GET /auth/login"
+      ]
+    },
+    {
+      "id": "q08",
+      "repo": "flask",
+      "question": "What database package does the flaskr tutorial import?",
+      "expectedPath": [
+        "edge:imports:module:examples/tutorial/flaskr->package:sqlite3"
+      ]
+    },
+    {
+      "id": "q09",
+      "repo": "flask",
+      "question": "Which module consumes the celery queue named add?",
+      "expectedPath": [
+        "edge:consumes:module:examples/celery/src/task_app->queue:add"
+      ]
+    },
+    {
+      "id": "q10",
+      "repo": "flask",
+      "question": "Which module handles POST /tasks/add?",
+      "expectedPath": [
+        "edge:handles:module:examples/celery/src/task_app->route:POST /tasks/add"
+      ]
+    },
+    {
+      "id": "q11",
+      "repo": "fastify",
+      "question": "How does the root module reach lib?",
+      "expectedPath": [
+        "edge:imports:module:.->module:lib"
+      ]
+    },
+    {
+      "id": "q12",
+      "repo": "fastify",
+      "question": "Which module handles POST / in examples?",
+      "expectedPath": [
+        "edge:handles:module:examples->route:POST /"
+      ]
+    },
+    {
+      "id": "q13",
+      "repo": "fastify",
+      "question": "Which module handles GET /await?",
+      "expectedPath": [
+        "edge:handles:module:examples->route:GET /await"
+      ]
+    },
+    {
+      "id": "q14",
+      "repo": "fastify",
+      "question": "Which module calls api.github.com?",
+      "expectedPath": [
+        "edge:calls:module:scripts->external:api.github.com"
+      ]
+    },
+    {
+      "id": "q15",
+      "repo": "fastify",
+      "question": "How do examples reach the root module?",
+      "expectedPath": [
+        "edge:imports:module:examples->module:."
+      ]
+    },
+    {
+      "id": "q16",
+      "repo": "hono",
+      "question": "How does src reach the client module?",
+      "expectedPath": [
+        "edge:imports:module:src->module:src/client"
+      ]
+    },
+    {
+      "id": "q17",
+      "repo": "hono",
+      "question": "How does the jwt middleware reach src?",
+      "expectedPath": [
+        "edge:imports:module:src/middleware/jwt->module:src"
+      ]
+    },
+    {
+      "id": "q18",
+      "repo": "hono",
+      "question": "How does src reach the trie router?",
+      "expectedPath": [
+        "edge:imports:module:src->module:src/router/trie-router"
+      ]
+    },
+    {
+      "id": "q19",
+      "repo": "hono",
+      "question": "How does src reach the request module?",
+      "expectedPath": [
+        "edge:imports:module:src->module:src/request"
+      ]
+    },
+    {
+      "id": "q20",
+      "repo": "fastapi",
+      "question": "How does the api module reach the login route?",
+      "expectedPath": [
+        "edge:imports:module:backend/app/api->module:backend/app/api/routes",
+        "edge:handles:module:backend/app/api/routes->route:POST /api/v1/login/access-token"
+      ]
+    }
+  ]
+}

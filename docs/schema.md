@@ -108,6 +108,26 @@ Database `arch-canvas`, version 1.
 
 `labels/<repo>.json` lists `{ repo, sha, files, modules, edges, negatives }` where each edge is `{ from, to, kind, note }`. `files` is the declared source set. See `labels/README.md`.
 
+## Browser storage
+
+| key | store | value |
+|---|---|---|
+| `arch-canvas:apiKey` | `sessionStorage` by default. `localStorage` when remember is on | provider key |
+| `arch-canvas:remember` | session and local | `1` when the key is remembered |
+| `arch-canvas:provider` | `sessionStorage` | `openrouter`, `openai`, `anthropic`, or `ollama` |
+| `arch-canvas:model` | `sessionStorage` | model id |
+| `arch-canvas:ollamaBase` | `sessionStorage` | Ollama base URL |
+
+Keys never enter IndexedDB, URLs, or `.excalidraw` files.
+
+## Excalidraw export
+
+The file is Excalidraw JSON with `type: "excalidraw"`. Each generated element keeps `customData.archId`. The extra `archCanvas.graph` field restores inspector mapping on reopen.
+
+## Trace eval
+
+`fixtures/trace-eval.json` lists 20 `{ id, repo, question, expectedPath }` rows. `expectedPath` is a list of graph edge ids.
+
 ## Metrics
 
 `metrics/latest.json` stores per-repo and overall precision, recall, citation validity, and determinism.

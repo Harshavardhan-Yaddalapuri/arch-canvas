@@ -1,5 +1,14 @@
 # Changelog
 
+## C3
+
+- Provider settings store a visitor key in `sessionStorage` by default. Remember writes `localStorage`. Forget key clears both.
+- Trace a flow runs a read-only tool loop, drops unknown edge ids, animates verified hops, and lists unverified hops.
+- Export and reopen `.excalidraw` keep `customData` ids and never include the key.
+- CSP meta tag limits scripts to this origin and limits connect targets to GitHub, the CDNs, the three provider APIs, and loopback Ollama.
+- README records this round's metrics, Lighthouse scores, and the Ollama browser check.
+- `pnpm trace-eval:mock` scores 20 labeled questions against a scripted model.
+
 ## C2.2
 
 - Arrows use the final node positions after expand, collapse, and manual moves.

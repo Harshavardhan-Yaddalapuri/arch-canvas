@@ -2,7 +2,7 @@
 
 arch-canvas draws a code-grounded architecture map of a repository on an Excalidraw canvas. You can open a bundled map or paste a public GitHub URL. Every box cites file and line at a pinned commit.
 
-The public site makes no model calls and holds no API keys.
+The public site makes no model calls and holds no API keys. Trace a flow runs only with your key or local Ollama.
 
 ## Quickstart
 
@@ -26,6 +26,23 @@ Paste one of these into the URL bar and press Load:
 
 The page resolves a branch or `HEAD` ref to a commit SHA on every open, then reads the snapshot for that SHA. A second open of a branch URL makes 1 GitHub commits call and 0 file fetches when the SHA is unchanged. A full 40-character SHA skips the commits call. If the re-resolve fails offline or rate-limited, the page draws the cached SHA and says `may be stale`. Clear cache removes stored snapshots.
 
+## Trace a flow
+
+1. Open Provider settings.
+2. Pick OpenRouter, OpenAI, Anthropic, or Ollama.
+3. Enter the model id. For Ollama the default base URL is `http://localhost:11434`.
+4. Enter your key. The default store is `sessionStorage`. Check Remember on this device to use `localStorage`.
+5. Press Save key.
+6. Ask a question and press Trace.
+
+Forget key clears the key from session and local storage. The key never enters the URL, the exported file, or the console.
+
+Local Ollama must allow this page origin. Set `OLLAMA_ORIGINS` to the site origin. A browser may also block `http://localhost` from an `https` page. On 2026-12-19, headless Chrome allowed a fetch from `http://127.0.0.1:4173` and from `https://127.0.0.1:4174` to a mock server at `http://localhost:11434`. Both returned HTTP 200.
+
+Export writes `arch-canvas.excalidraw`. Open restores the scene and inspector mapping.
+
+`pnpm trace-eval:mock` scores 20 labeled questions against a scripted model. A real provider run uses `ARCH_CANVAS_PROVIDER`, `ARCH_CANVAS_MODEL`, and `ARCH_CANVAS_API_KEY` on your machine. The real accuracy number is not yet measured.
+
 ## Limits
 
 | limit | value |
@@ -36,12 +53,15 @@ The page resolves a branch or `HEAD` ref to a commit SHA on every open, then rea
 | repo size | 12,000,000 source bytes or 800 kept files. Over either cap the load stops with an oversized error |
 | fetch concurrency | 8 |
 | IndexedDB budget | 50,000,000 bytes, LRU eviction |
+| trace turns | 8 |
+| `read_span` | 40 lines and 4000 characters |
+| `find_paths` hops | 8 |
 
-Private or missing repos show `repository is private or missing`. Rate limits show the reset time when GitHub sends `x-ratelimit-reset`.
+Private or missing repos show `repository is private or missing`. Rate limits show the reset time when GitHub sends `x-ratelimit-reset`. Trace errors are `no key`, `provider rejected the key`, `provider rate limit exceeded`, `network or CORS failure`, `malformed tool call`, and `trace hit the turn cap`.
 
 ## Metrics
 
-Numbers below come from `metrics/latest.json` after `pnpm metrics`.
+Numbers below come from `metrics/latest.json` after `pnpm metrics` on 2026-12-19.
 
 | repo | precision | recall | citation validity | determinism | unique labels | declared files |
 |---|---|---|---|---|---|---|
@@ -53,7 +73,18 @@ Numbers below come from `metrics/latest.json` after `pnpm metrics`.
 
 C1.2 targets are precision >= 0.90 and recall >= 0.80. Scores use every labeled edge, including package edges. A predicted edge counts when its evidence path is in the declared file list.
 
-Cold load of `fastify/fastify` at `af612e69ae7fcd8bdc797e53922dc11f9066e663` kept 71 files and finished in 6.223 s on 2026-12-19. That tree has 309 source-like blobs. The collector keeps 71 after skipped directories. That measurement is manual. CI does not call GitHub.
+| measure | value | date |
+|---|---|---|
+| bundled first diagram, fastapi, preview | 910 ms | 2026-12-19 |
+| cold loader fetch `fastify/fastify` at `af612e69ae7fcd8bdc797e53922dc11f9066e663`, 71 kept files | 441 ms | 2026-12-19 |
+| cold loader fetch `Automattic/mongoose` at `d98b403645b17ac98efaf4d7f1ba39a60655a3c8`, 323 kept files | 1000 ms | 2026-12-19 |
+| GitHub API calls per new repo | 2 for a branch, 1 for a full SHA | 2026-12-19 |
+| `dist/` bytes | 8958379 | 2026-12-19 |
+| Lighthouse mobile, `vite preview` of `dist` | performance 88, accessibility 100, best practices 100 | 2026-12-19 |
+| mock trace eval | 20/20 | 2026-12-19 |
+| real trace accuracy | not yet measured |  |
+
+Cold loads are one run each from this machine. CI does not call GitHub. Lighthouse ran with Lighthouse 12.8.2 against `vite preview` on `http://127.0.0.1:4173`.
 
 ## Docs
 

@@ -1,0 +1,28 @@
+{
+  "request": {
+    "model": "claude-3-5-haiku-latest",
+    "max_tokens": 1024,
+    "messages": [{ "role": "user", "content": "find login" }],
+    "tools": [
+      {
+        "name": "find_nodes",
+        "description": "Find nodes",
+        "input_schema": {
+          "type": "object",
+          "properties": { "query": { "type": "string" } },
+          "required": ["query"]
+        }
+      }
+    ]
+  },
+  "response": {
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "call_1",
+        "name": "find_nodes",
+        "input": { "query": "login" }
+      }
+    ]
+  }
+}

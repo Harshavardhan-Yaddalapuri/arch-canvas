@@ -25,3 +25,4 @@ jobs:
       - run: pnpm build
       - run: pnpm test:e2e
       - run: pnpm metrics
+      - run: pnpm trace-eval:mock

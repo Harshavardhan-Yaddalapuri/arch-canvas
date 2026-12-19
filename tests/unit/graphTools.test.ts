@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { graphTools, READ_SPAN_MAX_CHARS, READ_SPAN_MAX_LINES } from "../../src/graphTools.ts";
+import type { Graph } from "../../src/types.ts";
+
+const graph: Graph = {
+  meta: { owner: "acme", repo: "demo", sha: "abc" },
+  nodes: [
+    {
+      id: "module:src",
+      kind: "module",
+      label: "src",
+      files: ["src/a.ts"],
+      evidence: [{ path: "src/a.ts", startLine: 1, endLine: 1, token: "src" }],
+    },
+    {
+      id: "store:pg",
+      kind: "store",
+      label: "pg",
+      files: ["src/a.ts"],
+      evidence: [{ path: "src/a.ts", startLine: 2, endLine: 2, token: "pg" }],
+    },
+    {
+      id: "route:POST /login",
+      kind: "route",
+      label: "POST /login",
+      files: ["src/a.ts"],
+      evidence: [{ path: "src/a.ts", startLine: 3, endLine: 3, token: "/login" }],
+    },
+  ],
+  edges: [
+    {
+      id: "edge:handles:module:src->route:POST /login",
+      from: "module:src",
+      to: "route:POST /login",
+      kind: "handles",
+      weight: 1,
+      evidence: [{ path: "src/a.ts", startLine: 3, endLine: 3, token: "/login" }],
+    },
+    {
+      id: "edge:writes:module:src->store:pg",
+      from: "module:src",
+      to: "store:pg",
+      kind: "writes",
+      weight: 1,
+      evidence: [{ path: "src/a.ts", startLine: 2, endLine: 2, token: "pg" }],
+    },
+  ],
+  errors: [],
+};
+
+const source = {
+  "src/a.ts": ["export const src = 1;", "pg.connect();", "app.post('/login');", ...Array.from({ length: 50 }, (_, i) => `line ${i + 4}`)].join("\n"),
+};
+
+describe("graphTools", () => {
+  const tools = graphTools(graph, source);
+
+  it("finds nodes by query", () => {
+    const hits = tools.find_nodes({ query: "login" });
+    expect(hits.map((n) => n.id)).toEqual(["route:POST /login"]);
+  });
+
+  it("lists neighbors by direction", () => {
+    const out = tools.neighbors({ nodeId: "module:src", direction: "out" });
+    const inn = tools.neighbors({ nodeId: "store:pg", direction: "in" });
+    expect(Array.isArray(out) ? out.map((n) => n.id).sort() : out).toEqual(["route:POST /login", "store:pg"]);
+    expect(Array.isArray(inn) ? inn.map((n) => n.id) : inn).toEqual(["module:src"]);
+  });
+
+  it("returns evidence for a real edge and rejects a bad id", () => {
+    const evidence = tools.get_evidence({ edgeId: "edge:writes:module:src->store:pg" });
+    expect("evidence" in evidence ? evidence.evidence[0]?.token : evidence).toBe("pg");
+    expect(tools.get_evidence({ edgeId: "edge:missing" })).toEqual({ error: "unknown edge" });
+  });
+
+  it("reads a span and rejects a missing path", () => {
+    expect(tools.read_span({ path: "src/a.ts", start: 2, end: 3 })).toEqual({
+      path: "src/a.ts",
+      start: 2,
+      end: 3,
+      text: "pg.connect();\napp.post('/login');",
+    });
+    expect(tools.read_span({ path: "nope.ts", start: 1, end: 1 })).toEqual({ error: "unknown path" });
+  });
+
+  it("caps read_span size", () => {
+    const wide = tools.read_span({ path: "src/a.ts", start: 1, end: 80 });
+    expect("text" in wide).toBe(true);
+    if ("text" in wide) {
+      expect(wide.text.split("\n").length).toBeLessThanOrEqual(READ_SPAN_MAX_LINES);
+      expect(wide.text.length).toBeLessThanOrEqual(READ_SPAN_MAX_CHARS);
+    }
+  });
+
+  it("finds paths and rejects bad node ids", () => {
+    expect(tools.find_paths({ fromId: "route:POST /login", toId: "store:pg", maxHops: 4 })).toEqual({
+      paths: [],
+    });
+    const found = tools.find_paths({ fromId: "module:src", toId: "store:pg", maxHops: 2 });
+    expect("paths" in found ? found.paths : found).toEqual([["edge:writes:module:src->store:pg"]]);
+    expect(tools.find_paths({ fromId: "missing", toId: "store:pg", maxHops: 2 })).toEqual({
+      error: "unknown node",
+    });
+  });
+
+  it("rejects a bad neighbor id", () => {
+    expect(tools.neighbors({ nodeId: "missing", direction: "out" })).toEqual({ error: "unknown node" });
+  });
+});

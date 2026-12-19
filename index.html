@@ -3,16 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://esm.sh; connect-src 'self' https://api.github.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://openrouter.ai https://api.openai.com https://api.anthropic.com http://localhost:* http://127.0.0.1:* https://localhost:* https://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'"
+    />
     <title>arch-canvas</title>
     <link rel="icon" href="data:," />
-    <script>
-      window.EXCALIDRAW_ASSET_PATH = "/";
-      const add = EventTarget.prototype.addEventListener;
-      EventTarget.prototype.addEventListener = function (type, listener, options) {
-        if (type === "unload") return;
-        return add.call(this, type, listener, options);
-      };
-    </script>
   </head>
   <body>
     <div id="root"></div>

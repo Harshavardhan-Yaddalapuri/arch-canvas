@@ -1,6 +1,6 @@
-# arch-canvas C2 high-level design
+# arch-canvas C3 high-level design
 
-This is the C2 plan. C2 covers spec milestone M3: load a public GitHub repo from a pasted URL, cache it, lay the graph out with ELK, draw a hand-drawn Excalidraw scene, and inspect file:line evidence. C1 already ships bundled maps, the parser worker, extractors, and the graph builder.
+This is the C3 plan. C3 covers spec milestone M4: BYOK trace a flow, `.excalidraw` export and reopen, metrics in the README, and a local Lighthouse run. C1 and C2 already ship bundled maps, the parser, the graph builder, public URL loading, ELK layout, and the inspector.
 
 ## Problem and users
 
@@ -12,38 +12,33 @@ Users:
 - Reviewers checking what a change touches
 - OSS maintainers who keep architecture docs current
 
-C2 adds the paste-a-URL path. The visitor pastes a public GitHub URL. The page resolves the ref to a commit SHA, fetches source, parses in the existing worker, lays the graph out, and draws the map. A second open of the same `owner/repo@sha` hits IndexedDB and makes 0 network calls.
+C3 adds a visitor-owned key. The visitor stores a provider key in the browser, asks how a request moves through the drawn graph, and watches verified hops animate. The same page exports and reopens an `.excalidraw` file. The public site still holds no server key and makes no model call until the visitor enters a key or points at local Ollama.
 
 ## Requirements
 
-### Functional (C2)
+### Functional (C3)
 
-- URL bar accepts `owner/repo`, `https://github.com/owner/repo`, and `.../tree/<ref>`
-- Resolve the ref to a commit SHA and list the tree in at most 2 unauthenticated `api.github.com` calls per new repo
-- Fetch files by SHA from `cdn.jsdelivr.net/gh/owner/repo@sha/path`, with `raw.githubusercontent.com` fallback
-- Bound fetch concurrency
-- Filter to TS/JS/Python source with the same collector rules the bundle script uses, through one shared function
-- Per-file and per-repo size caps, with a trimmed notice
-- Typed errors for private or missing repos (404), rate limits (403/429 with reset time), truncated trees, oversized repos, and network failure
-- IndexedDB cache keyed by `owner/repo@sha` for tree, file bytes, and graph JSON
-- Second open of the same `owner/repo@sha` makes 0 network calls
-- Size-bounded LRU eviction and a clear-cache control
-- Parse loaded files in the existing worker and build the graph with the same builder
-- Progress for files fetched and files parsed
-- ELK.js layered layout with module groups, collapse and expand, deterministic for the same graph
-- Excalidraw scene generator, hand-drawn style, node and edge ids in `customData`
-- Regeneration keeps the user's manual moves of existing nodes
-- Inspector works for loaded repos and bundled repos. Links pin to the resolved SHA. The panel shows `prefixUnresolved` and trimmed or skipped-file notices
-- Bundled first diagram stays at or under 3 s
-- Mid-size public repo cold load target is 15 s on broadband. Measure once by hand. Never in CI
+- Provider settings: OpenRouter, OpenAI, Anthropic, and local Ollama
+- Model id field. Ollama base URL defaults to `http://localhost:11434`
+- Key lives in `sessionStorage` by default. "Remember on this device" writes `localStorage`. Forget key clears both
+- Keys never enter URLs, hashes, exports, logs, console, errors, or analytics
+- Settings panel explains `OLLAMA_ORIGINS`
+- Strict Content-Security-Policy with no third-party scripts
+- Trace a flow: tool-calling loop over read-only graph tools, turn cap, `read_span` size cap, cancel
+- Client drops unknown edge ids, checks hop evidence, animates the verified path, lists unverified hops
+- Typed errors: no key, 401, 429, network or CORS, malformed tool call, turn cap
+- Export `.excalidraw` and reopen it so the scene and inspector mapping return
+- `pnpm metrics` numbers, bundled first-diagram time, cold mid-size load, GitHub calls per new repo, dist bytes
+- Local Lighthouse mobile run against `vite preview` of `dist`
+- Trace eval harness with 20 labeled questions. CI runs a scripted mock model only
 
 ### Non-functional
 
-- <= 2 GitHub API calls per new repo
-- 0 GitHub, jsDelivr, or raw.githubusercontent.com requests for bundled repos
-- $0 server spend. No LLM key. No model calls
-- Production build is a plain static `dist/` under 10 MB
-- Fetched repo source is untrusted
+- $0 server LLM spend. No real model key in this repo or this run
+- Tests mock providers at the network layer
+- Production build stays a plain static `dist/` under 10 MB
+- Model output is untrusted
+- Existing C1 and C2 tests stay green
 
 ## Architecture
 
@@ -51,110 +46,96 @@ C2 adds the paste-a-URL path. The visitor pastes a public GitHub URL. The page r
 flowchart LR
   subgraph Browser
     UI[React app + URL bar + bundled picker]
-    L[repo loader]
-    IDB[(IndexedDB cache)]
-    BA[bundled graph JSON + trimmed source]
-    W[Web Worker: web-tree-sitter]
+    L[repo loader + IndexedDB cache]
+    W[Web Worker: web-tree-sitter parser]
     X[extractors TS/JS + Python]
-    G[graph builder]
-    Y[ELK.js layout worker]
-    S[scene generator]
+    G[graph builder + evidence]
+    Y[ELK.js layout]
+    S[Excalidraw scene generator]
     C[Excalidraw canvas]
-    I[inspector]
+    I[inspector file:line]
+    A[BYOK agent loop, read-only graph tools]
+    K[(keys in browser storage)]
+    E[export and import .excalidraw]
   end
-  GH[api.github.com: commit + tree]
-  CDN[cdn.jsdelivr.net]
-  RAW[raw.githubusercontent.com]
+  GH[api.github.com: ref + tree]
+  CDN[cdn.jsdelivr.net / raw.githubusercontent.com: files by SHA]
+  LLM[visitor provider or local Ollama]
 
-  UI --> BA
   UI --> L
-  L --> IDB
   L --> GH
   L --> CDN
-  L --> RAW
-  BA --> Y
   L --> W --> X --> G --> Y --> S --> C
   C --> I
+  UI --> A
+  K --> A
+  A --> G
+  A --> LLM
+  A -->|cited hops| C
+  C --> E
+  E --> C
 ```
 
-Bundled repos still load committed graph JSON for first paint. Pasted URLs go through the loader. Both paths share layout, scene generation, and the inspector.
+Bundled maps and pasted URLs still draw with 0 model calls. Trace starts only after the visitor saves a key or selects Ollama.
 
 ## Key decisions
 
 | Decision | Choice | Rejected |
 |---|---|---|
-| Hosting shape | Static `dist/` only | Zip proxy, server parse |
-| GitHub calls | One commit resolve, one recursive tree | Contents API per directory |
-| File bytes | jsDelivr by SHA, raw fallback | GitHub blobs API (counts against the API limit) |
-| Collector | Shared `keepCollectedFile` / `skipDirName` used by bundle and loader | Duplicate skip lists |
-| Cache | IndexedDB, key `owner/repo@sha`, LRU by byte size | localStorage, Cache API only |
-| Layout | elkjs layered, left to right, compound groups, elk-worker.min.js | Keep the C1 grid. dagre unused unless ELK fails to load |
-| Groups | First path segment of each module. Default collapsed | One node per file |
-| Scene | `graphToScene` writes Excalidraw elements with `customData.archId` | Keep skeleton-only drawing |
-| Manual moves | Match previous elements by `customData.archId` and keep `x`,`y` | Re-layout every node on expand |
-| Parse progress | Worker parse in batches of 16 files, with `done/total` after each batch | New worker protocol in this milestone |
-| Token | No visitor GitHub token in C2 | Optional token UI |
+| Key storage | `createKeyStore` over session and local storage | Cookie, URL, IndexedDB |
+| Providers | `createProvider` with injected `fetch` | SDK packages that hide request shape |
+| Tools | Pure `graphTools(graph, sourceCache)` | Tools that fetch GitHub during a trace |
+| Loop | `runTrace` with injected provider and tools | UI-owned turn loop |
+| Path filter | Pure `validatePath` | Trust model edge ids |
+| Export | `exportScene` / `importScene` over Excalidraw JSON | PNG or Mermaid in this milestone |
+| CSP | `<meta http-equiv="Content-Security-Policy">` in `index.html` | `vercel.json` or `_headers`, because this run does not deploy |
 | Skills | `.agents/` gitignored | Commit skill libraries |
 
 Ambiguity calls, simplest reading:
 
-- Per-file cap is 1_000_000 bytes, matching the bundle collector. A larger file is skipped and listed in the trimmed notice.
-- Per-repo cap is 12_000_000 source bytes or 800 kept source files. Crossing either cap is the typed `oversized` error. The map does not draw a partial oversized repo.
-- Fetch concurrency is 8.
-- IndexedDB budget is 50_000_000 bytes. Eviction drops least-recently-used snapshots until the store is under budget.
-- A pasted branch or `HEAD` URL re-resolves the SHA on every open with 1 commits call. If that call fails offline or rate-limited, the loader uses the cached SHA and the UI says `may be stale`. A full 40-character SHA skips the commits call. A snapshot hit for that SHA fetches 0 files.
-- `layoutGraph(graph, collapsed)` returns a Promise because ELK is async. Tests await it.
-- Default view collapses every module group. Expand shows the modules in that group.
-- Group id is the first path segment of the module directory. Root modules use `.`.
-- `graphToScene` is the scene seam.
-- A 40-character hex ref is treated as a commit SHA. The loader skips the commits call and requests the tree for that SHA. A missing SHA then fails on the tree request.
-- `/tree/<ref>` takes the rest of the path as the ref, including slashes. `/tree/main/src` is the ref `main/src`. The path segment is decoded once before the commits URL encodes it.
-- Every GitHub and CDN fetch uses a 15 s AbortSignal. A hung request fails with typed `timeout`.
-- HTTP 409 on the commits or tree call is typed `empty`. HTTP 403 without `x-ratelimit-reset` is still typed `rateLimited`.
-- Zip proxy, visitor token, BYOK, and export stay out of C2.
-- Live mid-size timing is a manual measurement recorded in `docs/build-log.md`. CI never calls GitHub.
+- CSP ships as a meta tag. `connect-src` allows `'self'`, `https://api.github.com`, `https://cdn.jsdelivr.net`, `https://raw.githubusercontent.com`, `https://openrouter.ai`, `https://api.openai.com`, `https://api.anthropic.com`, `http://localhost:*`, `http://127.0.0.1:*`, `https://localhost:*`, and `https://127.0.0.1:*`. `font-src` allows `'self'`, `data:`, and `https://esm.sh` because Excalidraw falls back to that host for Xiaolai, and shipping Xiaolai would push `dist/` over 10 MB.
+- The boot script moves from inline HTML to `/boot.js` so `script-src 'self'` holds. `style-src` keeps `'unsafe-inline'` because Excalidraw injects style tags. `worker-src` allows `'self'` and `blob:`. `script-src` also allows `'wasm-unsafe-eval'` for tree-sitter.
+- Default models: OpenRouter `openai/gpt-4o-mini`, OpenAI `gpt-4o-mini`, Anthropic `claude-3-5-haiku-latest`, Ollama `llama3.2`.
+- Ollama needs no key. OpenRouter, OpenAI, and Anthropic refuse to start a trace with an empty key.
+- Turn cap is 8. `read_span` returns at most 40 lines and 4000 characters. `find_paths` caps `maxHops` at 8.
+- The model returns JSON `{"path":[edge ids],"unverified":[{"from","to"}]}`. Unknown edge ids and asserted hops with no graph edge become unverified and are not drawn.
+- A remaining edge with empty evidence is unverified.
+- Trace animation paints one verified hop every 250 ms and marks those elements with `customData.traceHop`.
+- Bundled source loads on the first trace of that map, from the same origin. First paint still fetches graph JSON only.
+- Export writes Excalidraw JSON with `customData.archId` and an `archCanvas.graph` field so reopen can restore inspector mapping. The key is absent.
+- Reopen replaces the current scene from the file. A later repo load draws a fresh map.
+- Eval "within one hop" means the predicted edge-id list equals the expected list after one insertion, deletion, or substitution.
+- Lighthouse runs locally against `vite preview`. The deployed-URL run stays out of this milestone.
+- Cold mid-size timing uses `fastify/fastify` or `Automattic/mongoose`. CI still never calls GitHub.
+- Sketch-to-plan stays backlog.
 
-## Load path
+## Trace path
 
-1. `parseRepoUrl` turns the paste into `{owner, repo, ref?}`.
-2. For a branch or `HEAD` ref, re-resolve the SHA. For a 40-character SHA, use that SHA.
-3. Look up the snapshot by `owner/repo@sha`. On a hit, reuse files, trimmed list, and graph.
-4. On miss: `GET /repos/{owner}/{repo}/git/trees/{sha}?recursive=1` after the resolve call when one was needed.
-5. Filter the tree with the shared collector. Apply size caps. If the tree omits `size`, enforce the 1 MB cap on the fetched body.
-6. Fetch kept files with concurrency 8 from jsDelivr. On jsDelivr failure, fetch that file from raw.githubusercontent.com.
-7. Parse files in worker batches of 16 and report parse `done/total` after each batch. Build the graph. Store files, trimmed list, and graph. The snapshot `tree` field holds the kept files written with the graph.
-8. Layout with ELK. `updateScene` redraws Excalidraw. Inspector links use the resolved SHA.
-
-## Scaling and failure modes
-
-- Visible nodes stay at or under 150. Collapsed groups keep most repos under that cap. The graph builder still caps at 150 nodes by evidence count.
-- Parse errors in one file do not stop the rest. The path is listed in `graph.errors` and `graph.meta.skipped`.
-- Truncated GitHub tree: typed error. The loader does not draw a partial tree.
-- Rate limit: typed error that includes the reset time from `x-ratelimit-reset` when GitHub sends it.
-- jsDelivr miss, error, or timeout: retry that file on raw.githubusercontent.com. If both fail, typed network error. A user abort does not fall back.
-- Worker crash: the UI shows the error and keeps the last good map.
-- Cache quota or IndexedDB failure: load continues without cache. The UI can still draw.
-- ELK failure: fall back to the C1 grid so a map still appears. Record the fallback in the load status.
+1. Visitor saves provider, model, and key.
+2. Visitor asks a question and presses Trace.
+3. `runTrace` calls the provider with the five read-only tools.
+4. Tool results come from the current graph and cached source.
+5. The model returns edge ids. `validatePath` keeps graph edges with evidence.
+6. The canvas animates verified hops. Unverified hops list beside the ask box.
 
 ## Trust boundaries
 
-- Fetched repo source is untrusted. The worker parses it with tree-sitter and never executes it.
-- Bundled source is committed and treated as untrusted input to the same parser.
-- The loader talks only to `api.github.com`, `cdn.jsdelivr.net`, and `raw.githubusercontent.com`.
-- GitHub rate limits are a failure mode. The page shows the typed error. It does not retry in a loop.
-- C2 has no keys. Future BYOK keys stay in the browser and never enter URLs, exports, or logs.
-- The public site makes no model-provider requests.
+- The visitor key stays in the browser. It is not sent to GitHub, jsDelivr, or this repo.
+- Model output is untrusted. The client keeps only graph edge ids whose evidence is present.
+- Fetched repo source stays untrusted parser input. `read_span` returns text. The page never executes it.
+- CSP blocks third-party scripts and limits `connect-src` to GitHub, the two CDNs, the three provider APIs, and loopback Ollama.
+- Any XSS can still read browser storage. CSP and no third-party scripts are the mitigation this milestone ships.
 
 ## Test seams
 
-- `parseRepoUrl(input): {owner, repo, ref?} | {error}`
-- `createLoader(deps: {fetch, cache, now})` with `load(owner, repo, ref?, onProgress) -> Promise<LoadedRepo>`
-- `createRepoCache(idb)` with get/put/evict
-- `layoutGraph(graph, collapsed: Set<string>): Layout`
-- `graphToScene(graph, layout, previous?: ExcalidrawElement[])`
-- Recorded GitHub and CDN fixtures. No live GitHub in CI
-- Playwright against `vite preview` of `dist/`, with GitHub and jsDelivr mocked at the network layer
+- `createKeyStore(storage: {session, local})` with get, set, forget, remember
+- `createProvider(kind, {fetch, baseUrl, apiKey, model})` returning `{chat(messages, tools)}`
+- `graphTools(graph, sourceCache)` for the five tools
+- `runTrace({provider, tools, question, maxTurns, signal})`
+- `validatePath(graph, edgeIds)`
+- `exportScene(scene)` / `importScene(json)`
+- Playwright with providers mocked by route fixtures
 
 ## Done predicate
 
-C2.2 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c2.2`.
+C3 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c3`.

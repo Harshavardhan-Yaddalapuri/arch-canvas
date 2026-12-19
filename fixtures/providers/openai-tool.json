@@ -1,0 +1,37 @@
+{
+  "request": {
+    "model": "gpt-4o-mini",
+    "messages": [{ "role": "user", "content": "find login" }],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "find_nodes",
+          "description": "Find nodes",
+          "parameters": {
+            "type": "object",
+            "properties": { "query": { "type": "string" } },
+            "required": ["query"]
+          }
+        }
+      }
+    ]
+  },
+  "response": {
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": null,
+          "tool_calls": [
+            {
+              "id": "call_1",
+              "type": "function",
+              "function": { "name": "find_nodes", "arguments": "{\"query\":\"login\"}" }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
