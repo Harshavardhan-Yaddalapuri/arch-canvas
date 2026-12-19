@@ -1,6 +1,6 @@
 # arch-canvas C2 low-level design
 
-This document matches the C2 code.
+This document matches the C2.2 code.
 
 ## Modules
 
@@ -89,13 +89,18 @@ Progress text uses `resolve`, `tree`, `fetch`, and `parse` with `done/total`.
 
 ## Retry and fallback
 
-- jsDelivr non-OK or throw: fetch that file from `raw.githubusercontent.com/{owner}/{repo}/{sha}/{path}`
+- jsDelivr non-OK, throw, or timeout: fetch that file from `raw.githubusercontent.com/{owner}/{repo}/{sha}/{path}`
 - raw failure: `LoaderError` kind `network`
 - GitHub 404: kind `missing`
 - GitHub 403 or 429: kind `rateLimited`, `resetAt` from `x-ratelimit-reset` when present
+- GitHub 409: kind `empty`
+- fetch timeout: kind `timeout`, except a jsDelivr timeout falls back to raw
+- user abort: kind `aborted`
 - tree `truncated: true`: kind `truncated`
-- kept files over 800 or kept bytes over 12000000: kind `oversized`
-- ELK throw: `layoutGraph` falls back to a deterministic grid
+- kept files over 800 or kept UTF-8 bytes over 12000000: kind `oversized`. When the tree omits size, the cap is checked on fetched bytes and fetching stops once the cap is crossed
+- branch re-resolve fails offline or rate-limited: draw the cached SHA and show `may be stale`
+- IndexedDB put failure: draw the map and show `cache write failed`
+- ELK throw: `layoutGraph` falls back to a deterministic grid and the load notice says `layout fallback`
 - no automatic retry loop against GitHub
 
 ## Testing per module

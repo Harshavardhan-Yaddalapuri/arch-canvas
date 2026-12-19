@@ -53,7 +53,7 @@ Numbers below come from `metrics/latest.json` after `pnpm metrics`.
 
 C1.2 targets are precision >= 0.90 and recall >= 0.80. Scores use every labeled edge, including package edges. A predicted edge counts when its evidence path is in the declared file list.
 
-Cold load of `fastify/fastify` at `af612e69ae7fcd8bdc797e53922dc11f9066e663` kept 71 files and finished in 6.223 s on 2026-12-19. That measurement is manual. CI does not call GitHub.
+Cold load of `fastify/fastify` at `af612e69ae7fcd8bdc797e53922dc11f9066e663` kept 71 files and finished in 6.223 s on 2026-12-19. That tree has 309 source-like blobs. The collector keeps 71 after skipped directories. That measurement is manual. CI does not call GitHub.
 
 ## Docs
 

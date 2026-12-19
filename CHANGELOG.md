@@ -1,5 +1,12 @@
 # Changelog
 
+## C2.2
+
+- Arrows use the final node positions after expand, collapse, and manual moves.
+- Position restore is scoped to one `owner/repo@sha`. An empty previous scene does not restore positions.
+- The repo byte cap counts fetched UTF-8 bytes when the tree omits size.
+- An invalid URL cancels an in-flight paste. A jsDelivr timeout falls back to raw.
+
 ## C2.1
 
 - Expand and collapse redraw the Excalidraw scene through `updateScene`.

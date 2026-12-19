@@ -128,11 +128,13 @@ test("collapse and expand redraws the map", async ({ page }) => {
   await page.getByLabel("repository url").fill("acme/demo");
   await page.getByTestId("load-url").click();
   await expect(page.getByTestId("load-status")).toHaveText("ready", { timeout: 20000 });
-  const group = page.locator("[data-testid^='group-']").first();
+  const group = page.locator("button[data-testid^='group-']").first();
   await expect(group).toBeVisible();
-  const before = await page.locator("[data-testid^='canvas-hit-']").count();
+  const canvas = page.locator(".excalidraw canvas").first();
+  const before = await canvas.screenshot();
   await group.click();
-  await expect(page.locator("[data-testid^='canvas-hit-']").first()).toBeVisible();
-  const after = await page.locator("[data-testid^='canvas-hit-']").count();
-  expect(after).not.toBe(before);
+  await expect(group).toContainText("Collapse");
+  await expect(page.locator("[data-testid^='canvas-hit-module:']").first()).toBeVisible();
+  const after = await canvas.screenshot();
+  expect(Buffer.compare(before, after)).not.toBe(0);
 });

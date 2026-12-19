@@ -92,7 +92,7 @@ Bundled repos still load committed graph JSON for first paint. Pasted URLs go th
 | Groups | First path segment of each module. Default collapsed | One node per file |
 | Scene | `graphToScene` writes Excalidraw elements with `customData.archId` | Keep skeleton-only drawing |
 | Manual moves | Match previous elements by `customData.archId` and keep `x`,`y` | Re-layout every node on expand |
-| Parse progress | One worker parse of the loaded files, with fetch progress during download | New worker protocol in this milestone |
+| Parse progress | Worker parse in batches of 16 files, with `done/total` after each batch | New worker protocol in this milestone |
 | Token | No visitor GitHub token in C2 | Optional token UI |
 | Skills | `.agents/` gitignored | Commit skill libraries |
 
@@ -122,7 +122,7 @@ Ambiguity calls, simplest reading:
 4. On miss: `GET /repos/{owner}/{repo}/git/trees/{sha}?recursive=1` after the resolve call when one was needed.
 5. Filter the tree with the shared collector. Apply size caps. If the tree omits `size`, enforce the 1 MB cap on the fetched body.
 6. Fetch kept files with concurrency 8 from jsDelivr. On jsDelivr failure, fetch that file from raw.githubusercontent.com.
-7. Parse the full file list in one worker message. Build the graph. Store files, trimmed list, and graph. The snapshot `tree` field holds the kept files written with the graph.
+7. Parse files in worker batches of 16 and report parse `done/total` after each batch. Build the graph. Store files, trimmed list, and graph. The snapshot `tree` field holds the kept files written with the graph.
 8. Layout with ELK. `updateScene` redraws Excalidraw. Inspector links use the resolved SHA.
 
 ## Scaling and failure modes
@@ -131,7 +131,7 @@ Ambiguity calls, simplest reading:
 - Parse errors in one file do not stop the rest. The path is listed in `graph.errors` and `graph.meta.skipped`.
 - Truncated GitHub tree: typed error. The loader does not draw a partial tree.
 - Rate limit: typed error that includes the reset time from `x-ratelimit-reset` when GitHub sends it.
-- jsDelivr miss: retry that file on raw.githubusercontent.com. If both fail, typed network error.
+- jsDelivr miss, error, or timeout: retry that file on raw.githubusercontent.com. If both fail, typed network error. A user abort does not fall back.
 - Worker crash: the UI shows the error and keeps the last good map.
 - Cache quota or IndexedDB failure: load continues without cache. The UI can still draw.
 - ELK failure: fall back to the C1 grid so a map still appears. Record the fallback in the load status.
@@ -157,4 +157,4 @@ Ambiguity calls, simplest reading:
 
 ## Done predicate
 
-C2 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c2`.
+C2.2 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c2.2`.
