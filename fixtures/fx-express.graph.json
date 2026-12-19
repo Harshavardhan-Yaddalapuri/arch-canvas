@@ -1,0 +1,195 @@
+{
+  "edges": [
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/app.js",
+          "startLine": 9,
+          "token": "api.stripe.com"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:calls:module:src->external:api.stripe.com",
+      "kind": "calls",
+      "to": "external:api.stripe.com",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/app.js",
+          "startLine": 7,
+          "token": "/health"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:handles:module:src->route:GET /health",
+      "kind": "handles",
+      "to": "route:GET /health",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/app.js",
+          "startLine": 1,
+          "token": "express"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->package:express",
+      "kind": "imports",
+      "to": "package:express",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/app.js",
+          "startLine": 2,
+          "token": "pg"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->package:pg",
+      "kind": "imports",
+      "to": "package:pg",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/app.js",
+          "startLine": 2,
+          "token": "pg"
+        },
+        {
+          "endLine": 5,
+          "path": "src/app.js",
+          "startLine": 5,
+          "token": "Pool"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:writes:module:src->store:pg",
+      "kind": "writes",
+      "to": "store:pg",
+      "weight": 2
+    }
+  ],
+  "errors": [],
+  "meta": {
+    "owner": "fixture",
+    "repo": "fx-express",
+    "sha": "fixture"
+  },
+  "nodes": [
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/app.js",
+          "startLine": 9,
+          "token": "api.stripe.com"
+        }
+      ],
+      "files": [
+        "src/app.js"
+      ],
+      "id": "external:api.stripe.com",
+      "kind": "external",
+      "label": "api.stripe.com"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/app.js",
+          "startLine": 1,
+          "token": "import express from \"exp"
+        }
+      ],
+      "files": [
+        "src/app.js"
+      ],
+      "id": "module:src",
+      "kind": "module",
+      "label": "src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/app.js",
+          "startLine": 1,
+          "token": "express"
+        }
+      ],
+      "files": [
+        "src/app.js"
+      ],
+      "id": "package:express",
+      "kind": "package",
+      "label": "express"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/app.js",
+          "startLine": 2,
+          "token": "pg"
+        }
+      ],
+      "files": [
+        "src/app.js"
+      ],
+      "id": "package:pg",
+      "kind": "package",
+      "label": "pg"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/app.js",
+          "startLine": 7,
+          "token": "/health"
+        }
+      ],
+      "files": [
+        "src/app.js"
+      ],
+      "id": "route:GET /health",
+      "kind": "route",
+      "label": "GET /health"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/app.js",
+          "startLine": 2,
+          "token": "pg"
+        },
+        {
+          "endLine": 5,
+          "path": "src/app.js",
+          "startLine": 5,
+          "token": "Pool"
+        }
+      ],
+      "files": [
+        "src/app.js"
+      ],
+      "id": "store:pg",
+      "kind": "store",
+      "label": "pg"
+    }
+  ]
+}

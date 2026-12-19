@@ -1,0 +1,50 @@
+{
+  "overall": {
+    "citationValidity": 1,
+    "determinism": true,
+    "precision": 0.4327731092436975,
+    "recall": 0.8803418803418803
+  },
+  "repos": [
+    {
+      "citationValidity": 1,
+      "determinism": true,
+      "labeled": 42,
+      "precision": 0.7446808510638298,
+      "predicted": 47,
+      "recall": 0.8333333333333334,
+      "repo": "fastapi",
+      "truePositive": 35
+    },
+    {
+      "citationValidity": 1,
+      "determinism": true,
+      "labeled": 41,
+      "precision": 0.2465753424657534,
+      "predicted": 146,
+      "recall": 0.8780487804878049,
+      "repo": "hono",
+      "truePositive": 36
+    },
+    {
+      "citationValidity": 1,
+      "determinism": true,
+      "labeled": 9,
+      "precision": 0.5294117647058824,
+      "predicted": 17,
+      "recall": 1,
+      "repo": "fastify",
+      "truePositive": 9
+    },
+    {
+      "citationValidity": 1,
+      "determinism": true,
+      "labeled": 25,
+      "precision": 0.8214285714285714,
+      "predicted": 28,
+      "recall": 0.92,
+      "repo": "flask",
+      "truePositive": 23
+    }
+  ]
+}

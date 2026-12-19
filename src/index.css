@@ -1,0 +1,50 @@
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #dee2e6;
+  background: #fff;
+}
+
+.toolbar input {
+  flex: 1;
+  padding: 6px 8px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  min-height: 0;
+}
+
+.canvas {
+  min-height: 0;
+}
+
+.inspector {
+  border-left: 1px solid #dee2e6;
+  padding: 12px;
+  overflow: auto;
+  background: #f8f9fa;
+}
+
+.inspector a {
+  display: block;
+  margin: 4px 0;
+  word-break: break-all;
+}

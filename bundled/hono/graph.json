@@ -1,0 +1,7077 @@
+{
+  "edges": [
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "vite.config.ts",
+          "startLine": 1,
+          "token": "rolldown"
+        },
+        {
+          "endLine": 2,
+          "path": "vite.config.ts",
+          "startLine": 2,
+          "token": "rolldown/utils"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:rolldown",
+      "kind": "imports",
+      "to": "package:rolldown",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "vite.config.ts",
+          "startLine": 3,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 4,
+          "path": "vite.config.ts",
+          "startLine": 4,
+          "token": "vite-plus/pack"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "vitest.config.ts",
+          "startLine": 1,
+          "token": "vitest/config"
+        }
+      ],
+      "from": "module:.",
+      "id": "edge:imports:module:.->package:vitest",
+      "kind": "imports",
+      "to": "package:vitest",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/ant",
+      "id": "edge:imports:module:adapters/ant->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 3,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 4,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 5,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/ant/src/server.ts",
+          "startLine": 5,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/ssg.ts",
+          "startLine": 2,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/ant/src/ssg.ts",
+          "startLine": 3,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        }
+      ],
+      "from": "module:adapters/ant/src",
+      "id": "edge:imports:module:adapters/ant/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 10
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 1,
+          "token": "node:fs/promises"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/ssg.ts",
+          "startLine": 1,
+          "token": "node:fs/promises"
+        }
+      ],
+      "from": "module:adapters/ant/src",
+      "id": "edge:imports:module:adapters/ant/src->package:node:fs",
+      "kind": "imports",
+      "to": "package:node:fs",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 2,
+          "token": "node:path"
+        }
+      ],
+      "from": "module:adapters/ant/src",
+      "id": "edge:imports:module:adapters/ant/src->package:node:path",
+      "kind": "imports",
+      "to": "package:node:path",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/aws-lambda",
+      "id": "edge:imports:module:adapters/aws-lambda->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/aws-lambda/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 3,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 4,
+          "token": "hono/utils/encode"
+        }
+      ],
+      "from": "module:adapters/aws-lambda/src",
+      "id": "edge:imports:module:adapters/aws-lambda/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 1,
+          "token": "node:stream/promises"
+        }
+      ],
+      "from": "module:adapters/aws-lambda/src",
+      "id": "edge:imports:module:adapters/aws-lambda/src->package:node:stream",
+      "kind": "imports",
+      "to": "package:node:stream",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/bun/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/bun",
+      "id": "edge:imports:module:adapters/bun->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 4,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 5,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 6,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 6,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/bun/src/server.ts",
+          "startLine": 5,
+          "token": "hono"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/bun/src/ssg.ts",
+          "startLine": 3,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/bun/src/ssg.ts",
+          "startLine": 4,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        }
+      ],
+      "from": "module:adapters/bun/src",
+      "id": "edge:imports:module:adapters/bun/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 10
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 2,
+          "token": "node:fs/promises"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/ssg.ts",
+          "startLine": 2,
+          "token": "node:fs/promises"
+        }
+      ],
+      "from": "module:adapters/bun/src",
+      "id": "edge:imports:module:adapters/bun/src->package:node:fs",
+      "kind": "imports",
+      "to": "package:node:fs",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 3,
+          "token": "node:path"
+        }
+      ],
+      "from": "module:adapters/bun/src",
+      "id": "edge:imports:module:adapters/bun/src->package:node:path",
+      "kind": "imports",
+      "to": "package:node:path",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/cloudflare-workers",
+      "id": "edge:imports:module:adapters/cloudflare-workers->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/cloudflare-workers/src/serve-static-module.ts",
+          "startLine": 2,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/serve-static.ts",
+          "startLine": 1,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/cloudflare-workers/src/serve-static.ts",
+          "startLine": 2,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/cloudflare-workers/src/serve-static.ts",
+          "startLine": 3,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/cloudflare-workers/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        }
+      ],
+      "from": "module:adapters/cloudflare-workers/src",
+      "id": "edge:imports:module:adapters/cloudflare-workers/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 7
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/deno/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/deno",
+      "id": "edge:imports:module:adapters/deno->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 2,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 3,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 4,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/ssg.ts",
+          "startLine": 1,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/deno/src/ssg.ts",
+          "startLine": 2,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/deno/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        }
+      ],
+      "from": "module:adapters/deno/src",
+      "id": "edge:imports:module:adapters/deno/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 8
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 1,
+          "token": "node:path"
+        }
+      ],
+      "from": "module:adapters/deno/src",
+      "id": "edge:imports:module:adapters/deno/src->package:node:path",
+      "kind": "imports",
+      "to": "package:node:path",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/lambda-edge",
+      "id": "edge:imports:module:adapters/lambda-edge->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/lambda-edge/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/lambda-edge/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/lambda-edge/src/handler.ts",
+          "startLine": 3,
+          "token": "hono/utils/encode"
+        }
+      ],
+      "from": "module:adapters/lambda-edge/src",
+      "id": "edge:imports:module:adapters/lambda-edge/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/src/handler.ts",
+          "startLine": 1,
+          "token": "node:crypto"
+        }
+      ],
+      "from": "module:adapters/lambda-edge/src",
+      "id": "edge:imports:module:adapters/lambda-edge/src->package:node:crypto",
+      "kind": "imports",
+      "to": "package:node:crypto",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/netlify",
+      "id": "edge:imports:module:adapters/netlify->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/netlify/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/netlify/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        }
+      ],
+      "from": "module:adapters/netlify/src",
+      "id": "edge:imports:module:adapters/netlify/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/service-worker/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/service-worker",
+      "id": "edge:imports:module:adapters/service-worker->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "adapters/service-worker/src/handler.ts",
+          "startLine": 6,
+          "token": "hono"
+        },
+        {
+          "endLine": 7,
+          "path": "adapters/service-worker/src/handler.ts",
+          "startLine": 7,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/service-worker/src/index.ts",
+          "startLine": 5,
+          "token": "hono"
+        },
+        {
+          "endLine": 6,
+          "path": "adapters/service-worker/src/index.ts",
+          "startLine": 6,
+          "token": "hono/types"
+        }
+      ],
+      "from": "module:adapters/service-worker/src",
+      "id": "edge:imports:module:adapters/service-worker/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        }
+      ],
+      "from": "module:adapters/vercel",
+      "id": "edge:imports:module:adapters/vercel->package:vite-plus",
+      "kind": "imports",
+      "to": "package:vite-plus",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/vercel/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        }
+      ],
+      "from": "module:adapters/vercel/src",
+      "id": "edge:imports:module:adapters/vercel/src->package:hono",
+      "kind": "imports",
+      "to": "package:hono",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 48,
+          "path": "src/index.ts",
+          "startLine": 48,
+          "token": "./client"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->module:src/client",
+      "kind": "imports",
+      "to": "module:src/client",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/request.ts",
+          "startLine": 3,
+          "token": "./request/constants"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->module:src/request",
+      "kind": "imports",
+      "to": "module:src/request",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/hono.ts",
+          "startLine": 3,
+          "token": "./router/reg-exp-router"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->module:src/router/reg-exp-router",
+      "kind": "imports",
+      "to": "module:src/router/reg-exp-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "src/hono.ts",
+          "startLine": 4,
+          "token": "./router/smart-router"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->module:src/router/smart-router",
+      "kind": "imports",
+      "to": "module:src/router/smart-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "src/hono.ts",
+          "startLine": 5,
+          "token": "./router/trie-router"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->module:src/router/trie-router",
+      "kind": "imports",
+      "to": "module:src/router/trie-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 13,
+          "path": "src/context.ts",
+          "startLine": 13,
+          "token": "./utils/headers"
+        },
+        {
+          "endLine": 14,
+          "path": "src/context.ts",
+          "startLine": 14,
+          "token": "./utils/html"
+        },
+        {
+          "endLine": 15,
+          "path": "src/context.ts",
+          "startLine": 15,
+          "token": "./utils/http-status"
+        },
+        {
+          "endLine": 16,
+          "path": "src/context.ts",
+          "startLine": 16,
+          "token": "./utils/mime"
+        },
+        {
+          "endLine": 17,
+          "path": "src/context.ts",
+          "startLine": 17,
+          "token": "./utils/types"
+        },
+        {
+          "endLine": 28,
+          "path": "src/hono-base.ts",
+          "startLine": 28,
+          "token": "./utils/constants"
+        },
+        {
+          "endLine": 29,
+          "path": "src/hono-base.ts",
+          "startLine": 29,
+          "token": "./utils/url"
+        },
+        {
+          "endLine": 6,
+          "path": "src/http-exception.ts",
+          "startLine": 6,
+          "token": "./utils/http-status"
+        },
+        {
+          "endLine": 14,
+          "path": "src/request.ts",
+          "startLine": 14,
+          "token": "./utils/body"
+        },
+        {
+          "endLine": 15,
+          "path": "src/request.ts",
+          "startLine": 15,
+          "token": "./utils/body"
+        },
+        {
+          "endLine": 16,
+          "path": "src/request.ts",
+          "startLine": 16,
+          "token": "./utils/headers"
+        },
+        {
+          "endLine": 17,
+          "path": "src/request.ts",
+          "startLine": 17,
+          "token": "./utils/types"
+        },
+        {
+          "endLine": 18,
+          "path": "src/request.ts",
+          "startLine": 18,
+          "token": "./utils/url"
+        },
+        {
+          "endLine": 9,
+          "path": "src/types.ts",
+          "startLine": 9,
+          "token": "./utils/headers"
+        },
+        {
+          "endLine": 10,
+          "path": "src/types.ts",
+          "startLine": 10,
+          "token": "./utils/http-status"
+        },
+        {
+          "endLine": 18,
+          "path": "src/types.ts",
+          "startLine": 18,
+          "token": "./utils/types"
+        }
+      ],
+      "from": "module:src",
+      "id": "edge:imports:module:src->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 16
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/client/client.ts",
+          "startLine": 1,
+          "token": "../hono"
+        },
+        {
+          "endLine": 2,
+          "path": "src/client/client.ts",
+          "startLine": 2,
+          "token": "../types"
+        },
+        {
+          "endLine": 1,
+          "path": "src/client/types.ts",
+          "startLine": 1,
+          "token": "../hono"
+        },
+        {
+          "endLine": 2,
+          "path": "src/client/types.ts",
+          "startLine": 2,
+          "token": "../hono-base"
+        },
+        {
+          "endLine": 3,
+          "path": "src/client/types.ts",
+          "startLine": 3,
+          "token": "../router"
+        },
+        {
+          "endLine": 4,
+          "path": "src/client/types.ts",
+          "startLine": 4,
+          "token": "../types"
+        }
+      ],
+      "from": "module:src/client",
+      "id": "edge:imports:module:src/client->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 6
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/client/client.ts",
+          "startLine": 3,
+          "token": "../utils/cookie"
+        },
+        {
+          "endLine": 4,
+          "path": "src/client/client.ts",
+          "startLine": 4,
+          "token": "../utils/types"
+        },
+        {
+          "endLine": 5,
+          "path": "src/client/types.ts",
+          "startLine": 5,
+          "token": "../utils/http-status"
+        },
+        {
+          "endLine": 6,
+          "path": "src/client/types.ts",
+          "startLine": 6,
+          "token": "../utils/types"
+        },
+        {
+          "endLine": 5,
+          "path": "src/client/utils.ts",
+          "startLine": 5,
+          "token": "../utils/http-status"
+        }
+      ],
+      "from": "module:src/client",
+      "id": "edge:imports:module:src/client->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/accepts/accepts.ts",
+          "startLine": 1,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/helper/accepts",
+      "id": "edge:imports:module:src/helper/accepts->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/helper/accepts/accepts.ts",
+          "startLine": 2,
+          "token": "../../utils/accept"
+        },
+        {
+          "endLine": 3,
+          "path": "src/helper/accepts/accepts.ts",
+          "startLine": 3,
+          "token": "../../utils/headers"
+        }
+      ],
+      "from": "module:src/helper/accepts",
+      "id": "edge:imports:module:src/helper/accepts->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/helper/adapter/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/helper/adapter",
+      "id": "edge:imports:module:src/helper/adapter->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/conninfo/types.ts",
+          "startLine": 1,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/helper/conninfo",
+      "id": "edge:imports:module:src/helper/conninfo->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/helper/cookie/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/helper/cookie",
+      "id": "edge:imports:module:src/helper/cookie->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/helper/cookie/index.ts",
+          "startLine": 7,
+          "token": "../../utils/cookie"
+        },
+        {
+          "endLine": 8,
+          "path": "src/helper/cookie/index.ts",
+          "startLine": 8,
+          "token": "../../utils/cookie"
+        }
+      ],
+      "from": "module:src/helper/cookie",
+      "id": "edge:imports:module:src/helper/cookie->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/helper/css/index.ts",
+          "startLine": 6,
+          "token": "../../helper/html"
+        }
+      ],
+      "from": "module:src/helper/css",
+      "id": "edge:imports:module:src/helper/css->module:src/helper/html",
+      "kind": "imports",
+      "to": "module:src/helper/html",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/helper/css/index.ts",
+          "startLine": 7,
+          "token": "../../jsx/constants"
+        }
+      ],
+      "from": "module:src/helper/css",
+      "id": "edge:imports:module:src/helper/css->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/helper/css/index.ts",
+          "startLine": 8,
+          "token": "../../jsx/dom/css"
+        }
+      ],
+      "from": "module:src/helper/css",
+      "id": "edge:imports:module:src/helper/css->module:src/jsx/dom",
+      "kind": "imports",
+      "to": "module:src/jsx/dom",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/helper/css/index.ts",
+          "startLine": 9,
+          "token": "../../utils/html"
+        },
+        {
+          "endLine": 10,
+          "path": "src/helper/css/index.ts",
+          "startLine": 10,
+          "token": "../../utils/html"
+        }
+      ],
+      "from": "module:src/helper/css",
+      "id": "edge:imports:module:src/helper/css->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/helper/dev/index.ts",
+          "startLine": 6,
+          "token": "../../hono"
+        },
+        {
+          "endLine": 7,
+          "path": "src/helper/dev/index.ts",
+          "startLine": 7,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/helper/dev",
+      "id": "edge:imports:module:src/helper/dev->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/helper/dev/index.ts",
+          "startLine": 8,
+          "token": "../../utils/color"
+        },
+        {
+          "endLine": 9,
+          "path": "src/helper/dev/index.ts",
+          "startLine": 9,
+          "token": "../../utils/handler"
+        }
+      ],
+      "from": "module:src/helper/dev",
+      "id": "edge:imports:module:src/helper/dev->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/helper/factory/index.ts",
+          "startLine": 7,
+          "token": "../../hono"
+        },
+        {
+          "endLine": 8,
+          "path": "src/helper/factory/index.ts",
+          "startLine": 8,
+          "token": "../../hono-base"
+        },
+        {
+          "endLine": 16,
+          "path": "src/helper/factory/index.ts",
+          "startLine": 16,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/helper/factory",
+      "id": "edge:imports:module:src/helper/factory->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 17,
+          "path": "src/helper/factory/index.ts",
+          "startLine": 17,
+          "token": "../handler/define-handler"
+        },
+        {
+          "endLine": 18,
+          "path": "src/helper/factory/index.ts",
+          "startLine": 18,
+          "token": "../handler/define-handler"
+        },
+        {
+          "endLine": 19,
+          "path": "src/helper/factory/index.ts",
+          "startLine": 19,
+          "token": "../handler/define-middleware"
+        }
+      ],
+      "from": "module:src/helper/factory",
+      "id": "edge:imports:module:src/helper/factory->module:src/helper/handler",
+      "kind": "imports",
+      "to": "module:src/helper/handler",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/handler/compose-handlers.ts",
+          "startLine": 1,
+          "token": "../../compose"
+        },
+        {
+          "endLine": 2,
+          "path": "src/helper/handler/compose-handlers.ts",
+          "startLine": 2,
+          "token": "../../context"
+        },
+        {
+          "endLine": 12,
+          "path": "src/helper/handler/compose-handlers.ts",
+          "startLine": 12,
+          "token": "../../types"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 1,
+          "token": "../../context"
+        },
+        {
+          "endLine": 2,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 2,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 11,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 11,
+          "token": "../../types"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/handler/define-middleware.ts",
+          "startLine": 1,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/helper/handler",
+      "id": "edge:imports:module:src/helper/handler->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 7
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 13,
+          "path": "src/helper/handler/compose-handlers.ts",
+          "startLine": 13,
+          "token": "../../utils/constants"
+        },
+        {
+          "endLine": 12,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 12,
+          "token": "../../utils/html"
+        },
+        {
+          "endLine": 13,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 13,
+          "token": "../../utils/http-status"
+        },
+        {
+          "endLine": 14,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 14,
+          "token": "../../utils/types"
+        }
+      ],
+      "from": "module:src/helper/handler",
+      "id": "edge:imports:module:src/helper/handler->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 15,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 15,
+          "token": "../../validator/utils"
+        },
+        {
+          "endLine": 16,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 16,
+          "token": "../../validator/validator"
+        }
+      ],
+      "from": "module:src/helper/handler",
+      "id": "edge:imports:module:src/helper/handler->module:src/validator",
+      "kind": "imports",
+      "to": "module:src/validator",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/helper/html/index.ts",
+          "startLine": 6,
+          "token": "../../jsx/constants"
+        }
+      ],
+      "from": "module:src/helper/html",
+      "id": "edge:imports:module:src/helper/html->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/helper/html/index.ts",
+          "startLine": 7,
+          "token": "../../utils/html"
+        },
+        {
+          "endLine": 8,
+          "path": "src/helper/html/index.ts",
+          "startLine": 8,
+          "token": "../../utils/html"
+        }
+      ],
+      "from": "module:src/helper/html",
+      "id": "edge:imports:module:src/helper/html->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/helper/proxy/index.ts",
+          "startLine": 6,
+          "token": "../../http-exception"
+        }
+      ],
+      "from": "module:src/helper/proxy",
+      "id": "edge:imports:module:src/helper/proxy->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/helper/proxy/index.ts",
+          "startLine": 7,
+          "token": "../../utils/headers"
+        }
+      ],
+      "from": "module:src/helper/proxy",
+      "id": "edge:imports:module:src/helper/proxy->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/route/index.ts",
+          "startLine": 1,
+          "token": "../../context"
+        },
+        {
+          "endLine": 3,
+          "path": "src/helper/route/index.ts",
+          "startLine": 3,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/helper/route",
+      "id": "edge:imports:module:src/helper/route->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/helper/route/index.ts",
+          "startLine": 2,
+          "token": "../../request/constants"
+        }
+      ],
+      "from": "module:src/helper/route",
+      "id": "edge:imports:module:src/helper/route->module:src/request",
+      "kind": "imports",
+      "to": "module:src/request",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "src/helper/route/index.ts",
+          "startLine": 4,
+          "token": "../../utils/url"
+        }
+      ],
+      "from": "module:src/helper/route",
+      "id": "edge:imports:module:src/helper/route->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/middleware.ts",
+          "startLine": 1,
+          "token": "../../context"
+        },
+        {
+          "endLine": 2,
+          "path": "src/helper/ssg/middleware.ts",
+          "startLine": 2,
+          "token": "../../types"
+        },
+        {
+          "endLine": 2,
+          "path": "src/helper/ssg/ssg.ts",
+          "startLine": 2,
+          "token": "../../hono"
+        },
+        {
+          "endLine": 3,
+          "path": "src/helper/ssg/ssg.ts",
+          "startLine": 3,
+          "token": "../../types"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/utils.ts",
+          "startLine": 1,
+          "token": "../../hono"
+        },
+        {
+          "endLine": 2,
+          "path": "src/helper/ssg/utils.ts",
+          "startLine": 2,
+          "token": "../../router"
+        },
+        {
+          "endLine": 3,
+          "path": "src/helper/ssg/utils.ts",
+          "startLine": 3,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/helper/ssg",
+      "id": "edge:imports:module:src/helper/ssg->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 7
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/ssg.ts",
+          "startLine": 1,
+          "token": "../../client/utils"
+        }
+      ],
+      "from": "module:src/helper/ssg",
+      "id": "edge:imports:module:src/helper/ssg->module:src/client",
+      "kind": "imports",
+      "to": "module:src/client",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/plugins.ts",
+          "startLine": 1,
+          "token": "../html"
+        }
+      ],
+      "from": "module:src/helper/ssg",
+      "id": "edge:imports:module:src/helper/ssg->module:src/helper/html",
+      "kind": "imports",
+      "to": "module:src/helper/html",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "src/helper/ssg/ssg.ts",
+          "startLine": 4,
+          "token": "../../utils/concurrent"
+        },
+        {
+          "endLine": 5,
+          "path": "src/helper/ssg/ssg.ts",
+          "startLine": 5,
+          "token": "../../utils/mime"
+        },
+        {
+          "endLine": 4,
+          "path": "src/helper/ssg/utils.ts",
+          "startLine": 4,
+          "token": "../../utils/handler"
+        }
+      ],
+      "from": "module:src/helper/ssg",
+      "id": "edge:imports:module:src/helper/ssg->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/sse.ts",
+          "startLine": 1,
+          "token": "../../context"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/stream.ts",
+          "startLine": 1,
+          "token": "../../context"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/text.ts",
+          "startLine": 1,
+          "token": "../../context"
+        },
+        {
+          "endLine": 2,
+          "path": "src/helper/streaming/text.ts",
+          "startLine": 2,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/helper/streaming",
+      "id": "edge:imports:module:src/helper/streaming->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/helper/streaming/sse.ts",
+          "startLine": 2,
+          "token": "../../utils/html"
+        },
+        {
+          "endLine": 3,
+          "path": "src/helper/streaming/sse.ts",
+          "startLine": 3,
+          "token": "../../utils/stream"
+        },
+        {
+          "endLine": 2,
+          "path": "src/helper/streaming/stream.ts",
+          "startLine": 2,
+          "token": "../../utils/stream"
+        },
+        {
+          "endLine": 3,
+          "path": "src/helper/streaming/text.ts",
+          "startLine": 3,
+          "token": "../../utils/stream"
+        }
+      ],
+      "from": "module:src/helper/streaming",
+      "id": "edge:imports:module:src/helper/streaming->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 9,
+          "token": "../../context"
+        },
+        {
+          "endLine": 10,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 10,
+          "token": "../../hono"
+        },
+        {
+          "endLine": 11,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 11,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/helper/testing",
+      "id": "edge:imports:module:src/helper/testing->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 6,
+          "token": "../../client"
+        },
+        {
+          "endLine": 7,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 7,
+          "token": "../../client"
+        },
+        {
+          "endLine": 8,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 8,
+          "token": "../../client/types"
+        }
+      ],
+      "from": "module:src/helper/testing",
+      "id": "edge:imports:module:src/helper/testing->module:src/client",
+      "kind": "imports",
+      "to": "module:src/client",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 12,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 12,
+          "token": "../../utils/types"
+        }
+      ],
+      "from": "module:src/helper/testing",
+      "id": "edge:imports:module:src/helper/testing->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/helper/websocket/index.ts",
+          "startLine": 7,
+          "token": "../../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/helper/websocket/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/helper/websocket",
+      "id": "edge:imports:module:src/helper/websocket->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/helper/websocket/index.ts",
+          "startLine": 9,
+          "token": "../../utils/http-status"
+        }
+      ],
+      "from": "module:src/helper/websocket",
+      "id": "edge:imports:module:src/helper/websocket->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/base.ts",
+          "startLine": 1,
+          "token": "../helper/html"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/components.ts",
+          "startLine": 1,
+          "token": "../helper/html"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/context.ts",
+          "startLine": 1,
+          "token": "../helper/html"
+        },
+        {
+          "endLine": 9,
+          "path": "src/jsx/jsx-runtime.ts",
+          "startLine": 9,
+          "token": "../helper/html"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/streaming.ts",
+          "startLine": 6,
+          "token": "../helper/html"
+        }
+      ],
+      "from": "module:src/jsx",
+      "id": "edge:imports:module:src/jsx->module:src/helper/html",
+      "kind": "imports",
+      "to": "module:src/helper/html",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/jsx/components.ts",
+          "startLine": 8,
+          "token": "./dom/components"
+        },
+        {
+          "endLine": 9,
+          "path": "src/jsx/components.ts",
+          "startLine": 9,
+          "token": "./dom/render"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/context.ts",
+          "startLine": 6,
+          "token": "./dom/context"
+        },
+        {
+          "endLine": 14,
+          "path": "src/jsx/streaming.ts",
+          "startLine": 14,
+          "token": "./dom/components"
+        },
+        {
+          "endLine": 15,
+          "path": "src/jsx/streaming.ts",
+          "startLine": 15,
+          "token": "./dom/render"
+        },
+        {
+          "endLine": 16,
+          "path": "src/jsx/streaming.ts",
+          "startLine": 16,
+          "token": "./dom/render"
+        }
+      ],
+      "from": "module:src/jsx",
+      "id": "edge:imports:module:src/jsx->module:src/jsx/dom",
+      "kind": "imports",
+      "to": "module:src/jsx/dom",
+      "weight": 6
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 11,
+          "path": "src/jsx/index.ts",
+          "startLine": 11,
+          "token": "./dom/hooks"
+        }
+      ],
+      "from": "module:src/jsx",
+      "id": "edge:imports:module:src/jsx->module:src/jsx/dom/hooks",
+      "kind": "imports",
+      "to": "module:src/jsx/dom/hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 33,
+          "path": "src/jsx/index.ts",
+          "startLine": 33,
+          "token": "./hooks"
+        },
+        {
+          "endLine": 8,
+          "path": "src/jsx/types.ts",
+          "startLine": 8,
+          "token": "./hooks"
+        }
+      ],
+      "from": "module:src/jsx",
+      "id": "edge:imports:module:src/jsx->module:src/jsx/hooks",
+      "kind": "imports",
+      "to": "module:src/jsx/hooks",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 18,
+          "path": "src/jsx/base.ts",
+          "startLine": 18,
+          "token": "./intrinsic-element/common"
+        },
+        {
+          "endLine": 19,
+          "path": "src/jsx/base.ts",
+          "startLine": 19,
+          "token": "./intrinsic-element/components"
+        }
+      ],
+      "from": "module:src/jsx",
+      "id": "edge:imports:module:src/jsx->module:src/jsx/intrinsic-element",
+      "kind": "imports",
+      "to": "module:src/jsx/intrinsic-element",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/jsx/base.ts",
+          "startLine": 2,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 8,
+          "path": "src/jsx/base.ts",
+          "startLine": 8,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 2,
+          "path": "src/jsx/components.ts",
+          "startLine": 2,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 3,
+          "path": "src/jsx/components.ts",
+          "startLine": 3,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 2,
+          "path": "src/jsx/context.ts",
+          "startLine": 2,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 3,
+          "path": "src/jsx/intrinsic-elements.ts",
+          "startLine": 3,
+          "token": "../utils/mime"
+        },
+        {
+          "endLine": 4,
+          "path": "src/jsx/intrinsic-elements.ts",
+          "startLine": 4,
+          "token": "../utils/types"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/jsx-dev-runtime.ts",
+          "startLine": 6,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 10,
+          "path": "src/jsx/jsx-runtime.ts",
+          "startLine": 10,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 11,
+          "path": "src/jsx/jsx-runtime.ts",
+          "startLine": 11,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 7,
+          "path": "src/jsx/streaming.ts",
+          "startLine": 7,
+          "token": "../utils/html"
+        },
+        {
+          "endLine": 8,
+          "path": "src/jsx/streaming.ts",
+          "startLine": 8,
+          "token": "../utils/html"
+        }
+      ],
+      "from": "module:src/jsx",
+      "id": "edge:imports:module:src/jsx->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 12
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 12,
+          "path": "src/jsx/dom/css.ts",
+          "startLine": 12,
+          "token": "../../helper/css/common"
+        },
+        {
+          "endLine": 24,
+          "path": "src/jsx/dom/css.ts",
+          "startLine": 24,
+          "token": "../../helper/css/common"
+        },
+        {
+          "endLine": 25,
+          "path": "src/jsx/dom/css.ts",
+          "startLine": 25,
+          "token": "../../helper/css/common"
+        }
+      ],
+      "from": "module:src/jsx/dom",
+      "id": "edge:imports:module:src/jsx/dom->module:src/helper/css",
+      "kind": "imports",
+      "to": "module:src/helper/css",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/jsx/dom/client.ts",
+          "startLine": 6,
+          "token": "../base"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/components.ts",
+          "startLine": 1,
+          "token": "../"
+        },
+        {
+          "endLine": 2,
+          "path": "src/jsx/dom/components.ts",
+          "startLine": 2,
+          "token": "../components"
+        },
+        {
+          "endLine": 3,
+          "path": "src/jsx/dom/components.ts",
+          "startLine": 3,
+          "token": "../constants"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/context.ts",
+          "startLine": 1,
+          "token": "../base"
+        },
+        {
+          "endLine": 2,
+          "path": "src/jsx/dom/context.ts",
+          "startLine": 2,
+          "token": "../constants"
+        },
+        {
+          "endLine": 3,
+          "path": "src/jsx/dom/context.ts",
+          "startLine": 3,
+          "token": "../context"
+        },
+        {
+          "endLine": 4,
+          "path": "src/jsx/dom/context.ts",
+          "startLine": 4,
+          "token": "../context"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/dom/css.ts",
+          "startLine": 6,
+          "token": "../"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 6,
+          "token": "../base"
+        },
+        {
+          "endLine": 7,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 7,
+          "token": "../base"
+        },
+        {
+          "endLine": 8,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 8,
+          "token": "../children"
+        },
+        {
+          "endLine": 9,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 9,
+          "token": "../constants"
+        },
+        {
+          "endLine": 10,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 10,
+          "token": "../context"
+        },
+        {
+          "endLine": 167,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 167,
+          "token": "../context"
+        },
+        {
+          "endLine": 169,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 169,
+          "token": "../types"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/dom/jsx-dev-runtime.ts",
+          "startLine": 6,
+          "token": "../base"
+        },
+        {
+          "endLine": 7,
+          "path": "src/jsx/dom/jsx-dev-runtime.ts",
+          "startLine": 7,
+          "token": "../base"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 1,
+          "token": "../base"
+        },
+        {
+          "endLine": 2,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 2,
+          "token": "../children"
+        },
+        {
+          "endLine": 11,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 11,
+          "token": "../constants"
+        },
+        {
+          "endLine": 12,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 12,
+          "token": "../constants"
+        },
+        {
+          "endLine": 13,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 13,
+          "token": "../context"
+        },
+        {
+          "endLine": 14,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 14,
+          "token": "../context"
+        },
+        {
+          "endLine": 17,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 17,
+          "token": "../utils"
+        },
+        {
+          "endLine": 7,
+          "path": "src/jsx/dom/server.ts",
+          "startLine": 7,
+          "token": "../base"
+        },
+        {
+          "endLine": 8,
+          "path": "src/jsx/dom/server.ts",
+          "startLine": 8,
+          "token": "../base"
+        },
+        {
+          "endLine": 9,
+          "path": "src/jsx/dom/server.ts",
+          "startLine": 9,
+          "token": "../streaming"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/utils.ts",
+          "startLine": 1,
+          "token": "../constants"
+        }
+      ],
+      "from": "module:src/jsx/dom",
+      "id": "edge:imports:module:src/jsx/dom->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 29
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 35,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 35,
+          "token": "./hooks"
+        }
+      ],
+      "from": "module:src/jsx/dom",
+      "id": "edge:imports:module:src/jsx/dom->module:src/jsx/dom/hooks",
+      "kind": "imports",
+      "to": "module:src/jsx/dom/hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/jsx/dom/jsx-dev-runtime.ts",
+          "startLine": 8,
+          "token": "./intrinsic-element/components"
+        }
+      ],
+      "from": "module:src/jsx/dom",
+      "id": "edge:imports:module:src/jsx/dom->module:src/jsx/dom/intrinsic-element",
+      "kind": "imports",
+      "to": "module:src/jsx/dom/intrinsic-element",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/jsx/dom/client.ts",
+          "startLine": 7,
+          "token": "../hooks"
+        },
+        {
+          "endLine": 32,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 32,
+          "token": "../hooks"
+        },
+        {
+          "endLine": 15,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 15,
+          "token": "../hooks"
+        },
+        {
+          "endLine": 16,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 16,
+          "token": "../hooks"
+        }
+      ],
+      "from": "module:src/jsx/dom",
+      "id": "edge:imports:module:src/jsx/dom->module:src/jsx/hooks",
+      "kind": "imports",
+      "to": "module:src/jsx/hooks",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/jsx/dom/server.ts",
+          "startLine": 6,
+          "token": "../../utils/html"
+        }
+      ],
+      "from": "module:src/jsx/dom",
+      "id": "edge:imports:module:src/jsx/dom->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "src/jsx/dom/hooks/index.ts",
+          "startLine": 5,
+          "token": "../../constants"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/dom/hooks/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/jsx/dom/hooks/index.ts",
+          "startLine": 7,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/jsx/dom/hooks",
+      "id": "edge:imports:module:src/jsx/dom/hooks->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/jsx/dom/hooks/index.ts",
+          "startLine": 9,
+          "token": "../context"
+        }
+      ],
+      "from": "module:src/jsx/dom/hooks",
+      "id": "edge:imports:module:src/jsx/dom/hooks->module:src/jsx/dom",
+      "kind": "imports",
+      "to": "module:src/jsx/dom",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/jsx/dom/hooks/index.ts",
+          "startLine": 8,
+          "token": "../../hooks"
+        }
+      ],
+      "from": "module:src/jsx/dom/hooks",
+      "id": "edge:imports:module:src/jsx/dom/hooks->module:src/jsx/hooks",
+      "kind": "imports",
+      "to": "module:src/jsx/hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 1,
+          "token": "../../base"
+        },
+        {
+          "endLine": 2,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 2,
+          "token": "../../context"
+        },
+        {
+          "endLine": 11,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 11,
+          "token": "../../intrinsic-elements"
+        },
+        {
+          "endLine": 12,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 12,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/jsx/dom/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/dom/intrinsic-element->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 14,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 14,
+          "token": "../render"
+        },
+        {
+          "endLine": 15,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 15,
+          "token": "../render"
+        }
+      ],
+      "from": "module:src/jsx/dom/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/dom/intrinsic-element->module:src/jsx/dom",
+      "kind": "imports",
+      "to": "module:src/jsx/dom",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 13,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 13,
+          "token": "../hooks"
+        }
+      ],
+      "from": "module:src/jsx/dom/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/dom/intrinsic-element->module:src/jsx/dom/hooks",
+      "kind": "imports",
+      "to": "module:src/jsx/dom/hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 3,
+          "token": "../../hooks"
+        }
+      ],
+      "from": "module:src/jsx/dom/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/dom/intrinsic-element->module:src/jsx/hooks",
+      "kind": "imports",
+      "to": "module:src/jsx/hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 10,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 10,
+          "token": "../../intrinsic-element/common"
+        }
+      ],
+      "from": "module:src/jsx/dom/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/dom/intrinsic-element->module:src/jsx/intrinsic-element",
+      "kind": "imports",
+      "to": "module:src/jsx/intrinsic-element",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/hooks/index.ts",
+          "startLine": 1,
+          "token": "../base"
+        },
+        {
+          "endLine": 2,
+          "path": "src/jsx/hooks/index.ts",
+          "startLine": 2,
+          "token": "../constants"
+        }
+      ],
+      "from": "module:src/jsx/hooks",
+      "id": "edge:imports:module:src/jsx/hooks->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/jsx/hooks/index.ts",
+          "startLine": 3,
+          "token": "../dom/render"
+        },
+        {
+          "endLine": 4,
+          "path": "src/jsx/hooks/index.ts",
+          "startLine": 4,
+          "token": "../dom/render"
+        }
+      ],
+      "from": "module:src/jsx/hooks",
+      "id": "edge:imports:module:src/jsx/hooks->module:src/jsx/dom",
+      "kind": "imports",
+      "to": "module:src/jsx/dom",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 1,
+          "token": "../../helper/html"
+        }
+      ],
+      "from": "module:src/jsx/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/intrinsic-element->module:src/helper/html",
+      "kind": "imports",
+      "to": "module:src/helper/html",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/intrinsic-element/common.ts",
+          "startLine": 1,
+          "token": "../base"
+        },
+        {
+          "endLine": 3,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 3,
+          "token": "../base"
+        },
+        {
+          "endLine": 4,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 4,
+          "token": "../base"
+        },
+        {
+          "endLine": 5,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 5,
+          "token": "../children"
+        },
+        {
+          "endLine": 6,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 6,
+          "token": "../constants"
+        },
+        {
+          "endLine": 7,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 7,
+          "token": "../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 8,
+          "token": "../intrinsic-elements"
+        },
+        {
+          "endLine": 9,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 9,
+          "token": "../types"
+        }
+      ],
+      "from": "module:src/jsx/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/intrinsic-element->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 8
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 2,
+          "token": "../../utils/html"
+        }
+      ],
+      "from": "module:src/jsx/intrinsic-element",
+      "id": "edge:imports:module:src/jsx/intrinsic-element->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 10,
+          "path": "src/jsx/signal/index.ts",
+          "startLine": 10,
+          "token": "../constants"
+        },
+        {
+          "endLine": 11,
+          "path": "src/jsx/signal/index.ts",
+          "startLine": 11,
+          "token": "../constants"
+        }
+      ],
+      "from": "module:src/jsx/signal",
+      "id": "edge:imports:module:src/jsx/signal->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/basic-auth/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/basic-auth/index.ts",
+          "startLine": 7,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/basic-auth/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/basic-auth",
+      "id": "edge:imports:module:src/middleware/basic-auth->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/basic-auth/index.ts",
+          "startLine": 9,
+          "token": "../../utils/basic-auth"
+        },
+        {
+          "endLine": 10,
+          "path": "src/middleware/basic-auth/index.ts",
+          "startLine": 10,
+          "token": "../../utils/buffer"
+        },
+        {
+          "endLine": 11,
+          "path": "src/middleware/basic-auth/index.ts",
+          "startLine": 11,
+          "token": "../../utils/buffer"
+        }
+      ],
+      "from": "module:src/middleware/basic-auth",
+      "id": "edge:imports:module:src/middleware/basic-auth->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/bearer-auth/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/bearer-auth/index.ts",
+          "startLine": 7,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/bearer-auth/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/bearer-auth",
+      "id": "edge:imports:module:src/middleware/bearer-auth->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/bearer-auth/index.ts",
+          "startLine": 9,
+          "token": "../../utils/buffer"
+        },
+        {
+          "endLine": 10,
+          "path": "src/middleware/bearer-auth/index.ts",
+          "startLine": 10,
+          "token": "../../utils/buffer"
+        },
+        {
+          "endLine": 11,
+          "path": "src/middleware/bearer-auth/index.ts",
+          "startLine": 11,
+          "token": "../../utils/http-status"
+        }
+      ],
+      "from": "module:src/middleware/bearer-auth",
+      "id": "edge:imports:module:src/middleware/bearer-auth->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/body-limit/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/body-limit/index.ts",
+          "startLine": 7,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/body-limit/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/body-limit",
+      "id": "edge:imports:module:src/middleware/body-limit->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/cache/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/cache/index.ts",
+          "startLine": 7,
+          "token": "../../request"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/cache/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/cache",
+      "id": "edge:imports:module:src/middleware/cache->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/cache/index.ts",
+          "startLine": 9,
+          "token": "../../utils/crypto"
+        },
+        {
+          "endLine": 10,
+          "path": "src/middleware/cache/index.ts",
+          "startLine": 10,
+          "token": "../../utils/http-status"
+        }
+      ],
+      "from": "module:src/middleware/cache",
+      "id": "edge:imports:module:src/middleware/cache->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/combine/index.ts",
+          "startLine": 6,
+          "token": "../../compose"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/combine/index.ts",
+          "startLine": 7,
+          "token": "../../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/combine/index.ts",
+          "startLine": 8,
+          "token": "../../router"
+        },
+        {
+          "endLine": 10,
+          "path": "src/middleware/combine/index.ts",
+          "startLine": 10,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/combine",
+      "id": "edge:imports:module:src/middleware/combine->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/combine/index.ts",
+          "startLine": 9,
+          "token": "../../router/trie-router"
+        }
+      ],
+      "from": "module:src/middleware/combine",
+      "id": "edge:imports:module:src/middleware/combine->module:src/router/trie-router",
+      "kind": "imports",
+      "to": "module:src/router/trie-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/compress/index.ts",
+          "startLine": 6,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/compress",
+      "id": "edge:imports:module:src/middleware/compress->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/compress/index.ts",
+          "startLine": 7,
+          "token": "../../utils/accept"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/compress/index.ts",
+          "startLine": 8,
+          "token": "../../utils/compress"
+        }
+      ],
+      "from": "module:src/middleware/compress",
+      "id": "edge:imports:module:src/middleware/compress->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/context-storage/index.ts",
+          "startLine": 7,
+          "token": "../../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/context-storage/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/context-storage",
+      "id": "edge:imports:module:src/middleware/context-storage->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/context-storage/index.ts",
+          "startLine": 6,
+          "token": "node:async_hooks"
+        }
+      ],
+      "from": "module:src/middleware/context-storage",
+      "id": "edge:imports:module:src/middleware/context-storage->package:node:async_hooks",
+      "kind": "imports",
+      "to": "package:node:async_hooks",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/cors/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/cors/index.ts",
+          "startLine": 7,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/cors",
+      "id": "edge:imports:module:src/middleware/cors->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/csrf/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/csrf/index.ts",
+          "startLine": 7,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/csrf/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/csrf",
+      "id": "edge:imports:module:src/middleware/csrf->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/etag/index.ts",
+          "startLine": 6,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/etag",
+      "id": "edge:imports:module:src/middleware/etag->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/ip-restriction/index.ts",
+          "startLine": 6,
+          "token": "../.."
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/ip-restriction/index.ts",
+          "startLine": 8,
+          "token": "../../http-exception"
+        }
+      ],
+      "from": "module:src/middleware/ip-restriction",
+      "id": "edge:imports:module:src/middleware/ip-restriction->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/ip-restriction/index.ts",
+          "startLine": 7,
+          "token": "../../helper/conninfo"
+        }
+      ],
+      "from": "module:src/middleware/ip-restriction",
+      "id": "edge:imports:module:src/middleware/ip-restriction->module:src/helper/conninfo",
+      "kind": "imports",
+      "to": "module:src/helper/conninfo",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/ip-restriction/index.ts",
+          "startLine": 9,
+          "token": "../../utils/ipaddr"
+        },
+        {
+          "endLine": 18,
+          "path": "src/middleware/ip-restriction/index.ts",
+          "startLine": 18,
+          "token": "../../utils/ipaddr"
+        }
+      ],
+      "from": "module:src/middleware/ip-restriction",
+      "id": "edge:imports:module:src/middleware/ip-restriction->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/jsx-renderer/index.ts",
+          "startLine": 7,
+          "token": "../../context"
+        },
+        {
+          "endLine": 12,
+          "path": "src/middleware/jsx-renderer/index.ts",
+          "startLine": 12,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/jsx-renderer",
+      "id": "edge:imports:module:src/middleware/jsx-renderer->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/middleware/jsx-renderer/index.ts",
+          "startLine": 8,
+          "token": "../../helper/html"
+        }
+      ],
+      "from": "module:src/middleware/jsx-renderer",
+      "id": "edge:imports:module:src/middleware/jsx-renderer->module:src/helper/html",
+      "kind": "imports",
+      "to": "module:src/helper/html",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/jsx-renderer/index.ts",
+          "startLine": 9,
+          "token": "../../jsx"
+        },
+        {
+          "endLine": 10,
+          "path": "src/middleware/jsx-renderer/index.ts",
+          "startLine": 10,
+          "token": "../../jsx"
+        },
+        {
+          "endLine": 11,
+          "path": "src/middleware/jsx-renderer/index.ts",
+          "startLine": 11,
+          "token": "../../jsx/streaming"
+        }
+      ],
+      "from": "module:src/middleware/jsx-renderer",
+      "id": "edge:imports:module:src/middleware/jsx-renderer->module:src/jsx",
+      "kind": "imports",
+      "to": "module:src/jsx",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/middleware/jwk/index.ts",
+          "startLine": 3,
+          "token": "../.."
+        },
+        {
+          "endLine": 6,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 8,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 9,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 9,
+          "token": "../../types"
+        },
+        {
+          "endLine": 12,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 12,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/middleware/jwk",
+      "id": "edge:imports:module:src/middleware/jwk->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 7,
+          "token": "../../helper/cookie"
+        }
+      ],
+      "from": "module:src/middleware/jwk",
+      "id": "edge:imports:module:src/middleware/jwk->module:src/helper/cookie",
+      "kind": "imports",
+      "to": "module:src/helper/cookie",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/jwk/index.ts",
+          "startLine": 1,
+          "token": "../jwt/jwt"
+        }
+      ],
+      "from": "module:src/middleware/jwk",
+      "id": "edge:imports:module:src/middleware/jwk->module:src/middleware/jwt",
+      "kind": "imports",
+      "to": "module:src/middleware/jwt",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 10,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 10,
+          "token": "../../utils/cookie"
+        }
+      ],
+      "from": "module:src/middleware/jwk",
+      "id": "edge:imports:module:src/middleware/jwk->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 11,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 11,
+          "token": "../../utils/jwt"
+        },
+        {
+          "endLine": 13,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 13,
+          "token": "../../utils/jwt/jwa"
+        },
+        {
+          "endLine": 14,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 14,
+          "token": "../../utils/jwt/jws"
+        },
+        {
+          "endLine": 15,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 15,
+          "token": "../../utils/jwt/jwt"
+        }
+      ],
+      "from": "module:src/middleware/jwk",
+      "id": "edge:imports:module:src/middleware/jwk->module:src/utils/jwt",
+      "kind": "imports",
+      "to": "module:src/utils/jwt",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "src/middleware/jwt/index.ts",
+          "startLine": 5,
+          "token": "../.."
+        },
+        {
+          "endLine": 6,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 8,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 9,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 9,
+          "token": "../../types"
+        },
+        {
+          "endLine": 12,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 12,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/middleware/jwt",
+      "id": "edge:imports:module:src/middleware/jwt->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 7,
+          "token": "../../helper/cookie"
+        }
+      ],
+      "from": "module:src/middleware/jwt",
+      "id": "edge:imports:module:src/middleware/jwt->module:src/helper/cookie",
+      "kind": "imports",
+      "to": "module:src/helper/cookie",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 10,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 10,
+          "token": "../../utils/cookie"
+        }
+      ],
+      "from": "module:src/middleware/jwt",
+      "id": "edge:imports:module:src/middleware/jwt->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 4,
+          "path": "src/middleware/jwt/index.ts",
+          "startLine": 4,
+          "token": "../../utils/jwt/jwa"
+        },
+        {
+          "endLine": 11,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 11,
+          "token": "../../utils/jwt"
+        },
+        {
+          "endLine": 13,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 13,
+          "token": "../../utils/jwt/jwa"
+        },
+        {
+          "endLine": 14,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 14,
+          "token": "../../utils/jwt/jws"
+        },
+        {
+          "endLine": 15,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 15,
+          "token": "../../utils/jwt/jwt"
+        }
+      ],
+      "from": "module:src/middleware/jwt",
+      "id": "edge:imports:module:src/middleware/jwt->module:src/utils/jwt",
+      "kind": "imports",
+      "to": "module:src/utils/jwt",
+      "weight": 5
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "src/middleware/language/language.ts",
+          "startLine": 5,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/language/language.ts",
+          "startLine": 7,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/language",
+      "id": "edge:imports:module:src/middleware/language->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/language/language.ts",
+          "startLine": 6,
+          "token": "../../helper/cookie"
+        }
+      ],
+      "from": "module:src/middleware/language",
+      "id": "edge:imports:module:src/middleware/language->module:src/helper/cookie",
+      "kind": "imports",
+      "to": "module:src/helper/cookie",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/middleware/language/language.ts",
+          "startLine": 8,
+          "token": "../../utils/accept"
+        }
+      ],
+      "from": "module:src/middleware/language",
+      "id": "edge:imports:module:src/middleware/language->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/logger/index.ts",
+          "startLine": 6,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/logger",
+      "id": "edge:imports:module:src/middleware/logger->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/logger/index.ts",
+          "startLine": 7,
+          "token": "../../utils/color"
+        }
+      ],
+      "from": "module:src/middleware/logger",
+      "id": "edge:imports:module:src/middleware/logger->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/method-not-allowed/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/method-not-allowed/index.ts",
+          "startLine": 8,
+          "token": "../../hono"
+        },
+        {
+          "endLine": 9,
+          "path": "src/middleware/method-not-allowed/index.ts",
+          "startLine": 9,
+          "token": "../../router"
+        },
+        {
+          "endLine": 11,
+          "path": "src/middleware/method-not-allowed/index.ts",
+          "startLine": 11,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/method-not-allowed",
+      "id": "edge:imports:module:src/middleware/method-not-allowed->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/method-not-allowed/index.ts",
+          "startLine": 7,
+          "token": "../../helper/route"
+        }
+      ],
+      "from": "module:src/middleware/method-not-allowed",
+      "id": "edge:imports:module:src/middleware/method-not-allowed->module:src/helper/route",
+      "kind": "imports",
+      "to": "module:src/helper/route",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 10,
+          "path": "src/middleware/method-not-allowed/index.ts",
+          "startLine": 10,
+          "token": "../../router/trie-router"
+        }
+      ],
+      "from": "module:src/middleware/method-not-allowed",
+      "id": "edge:imports:module:src/middleware/method-not-allowed->module:src/router/trie-router",
+      "kind": "imports",
+      "to": "module:src/router/trie-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/method-override/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/method-override/index.ts",
+          "startLine": 7,
+          "token": "../../hono"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/method-override/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/method-override",
+      "id": "edge:imports:module:src/middleware/method-override->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/method-override/index.ts",
+          "startLine": 9,
+          "token": "../../utils/body"
+        }
+      ],
+      "from": "module:src/middleware/method-override",
+      "id": "edge:imports:module:src/middleware/method-override->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/mount/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/mount/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/mount",
+      "id": "edge:imports:module:src/middleware/mount->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/middleware/mount/index.ts",
+          "startLine": 7,
+          "token": "../../helper/route"
+        }
+      ],
+      "from": "module:src/middleware/mount",
+      "id": "edge:imports:module:src/middleware/mount->module:src/helper/route",
+      "kind": "imports",
+      "to": "module:src/helper/route",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/middleware/mount/index.ts",
+          "startLine": 9,
+          "token": "../../utils/mount"
+        }
+      ],
+      "from": "module:src/middleware/mount",
+      "id": "edge:imports:module:src/middleware/mount->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "src/middleware/powered-by/index.ts",
+          "startLine": 5,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/powered-by",
+      "id": "edge:imports:module:src/middleware/powered-by->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/pretty-json/index.ts",
+          "startLine": 6,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/pretty-json",
+      "id": "edge:imports:module:src/middleware/pretty-json->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/request-id/request-id.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/request-id/request-id.ts",
+          "startLine": 7,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/request-id",
+      "id": "edge:imports:module:src/middleware/request-id->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/secure-headers/secure-headers.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/secure-headers/secure-headers.ts",
+          "startLine": 7,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/secure-headers",
+      "id": "edge:imports:module:src/middleware/secure-headers->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/middleware/secure-headers/secure-headers.ts",
+          "startLine": 8,
+          "token": "../../utils/encode"
+        }
+      ],
+      "from": "module:src/middleware/secure-headers",
+      "id": "edge:imports:module:src/middleware/secure-headers->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/serve-static/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/serve-static/index.ts",
+          "startLine": 7,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/serve-static",
+      "id": "edge:imports:module:src/middleware/serve-static->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/middleware/serve-static/index.ts",
+          "startLine": 8,
+          "token": "../../utils/accept"
+        },
+        {
+          "endLine": 9,
+          "path": "src/middleware/serve-static/index.ts",
+          "startLine": 9,
+          "token": "../../utils/compress"
+        },
+        {
+          "endLine": 10,
+          "path": "src/middleware/serve-static/index.ts",
+          "startLine": 10,
+          "token": "../../utils/mime"
+        },
+        {
+          "endLine": 11,
+          "path": "src/middleware/serve-static/index.ts",
+          "startLine": 11,
+          "token": "../../utils/url"
+        }
+      ],
+      "from": "module:src/middleware/serve-static",
+      "id": "edge:imports:module:src/middleware/serve-static->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/timeout/index.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/timeout/index.ts",
+          "startLine": 7,
+          "token": "../../http-exception"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/timeout/index.ts",
+          "startLine": 8,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/timeout",
+      "id": "edge:imports:module:src/middleware/timeout->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/timing/timing.ts",
+          "startLine": 6,
+          "token": "../../context"
+        },
+        {
+          "endLine": 7,
+          "path": "src/middleware/timing/timing.ts",
+          "startLine": 7,
+          "token": "../../types"
+        },
+        {
+          "endLine": 8,
+          "path": "src/middleware/timing/timing.ts",
+          "startLine": 8,
+          "token": "../../context"
+        }
+      ],
+      "from": "module:src/middleware/timing",
+      "id": "edge:imports:module:src/middleware/timing->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/trailing-slash/index.ts",
+          "startLine": 6,
+          "token": "../../types"
+        }
+      ],
+      "from": "module:src/middleware/trailing-slash",
+      "id": "edge:imports:module:src/middleware/trailing-slash->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/preset/quick.ts",
+          "startLine": 6,
+          "token": "../hono-base"
+        },
+        {
+          "endLine": 7,
+          "path": "src/preset/quick.ts",
+          "startLine": 7,
+          "token": "../hono-base"
+        },
+        {
+          "endLine": 11,
+          "path": "src/preset/quick.ts",
+          "startLine": 11,
+          "token": "../types"
+        },
+        {
+          "endLine": 6,
+          "path": "src/preset/tiny.ts",
+          "startLine": 6,
+          "token": "../hono-base"
+        },
+        {
+          "endLine": 7,
+          "path": "src/preset/tiny.ts",
+          "startLine": 7,
+          "token": "../hono-base"
+        },
+        {
+          "endLine": 9,
+          "path": "src/preset/tiny.ts",
+          "startLine": 9,
+          "token": "../types"
+        }
+      ],
+      "from": "module:src/preset",
+      "id": "edge:imports:module:src/preset->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 6
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/preset/quick.ts",
+          "startLine": 8,
+          "token": "../router/linear-router"
+        }
+      ],
+      "from": "module:src/preset",
+      "id": "edge:imports:module:src/preset->module:src/router/linear-router",
+      "kind": "imports",
+      "to": "module:src/router/linear-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/preset/tiny.ts",
+          "startLine": 8,
+          "token": "../router/pattern-router"
+        }
+      ],
+      "from": "module:src/preset",
+      "id": "edge:imports:module:src/preset->module:src/router/pattern-router",
+      "kind": "imports",
+      "to": "module:src/router/pattern-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 9,
+          "path": "src/preset/quick.ts",
+          "startLine": 9,
+          "token": "../router/smart-router"
+        }
+      ],
+      "from": "module:src/preset",
+      "id": "edge:imports:module:src/preset->module:src/router/smart-router",
+      "kind": "imports",
+      "to": "module:src/router/smart-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 10,
+          "path": "src/preset/quick.ts",
+          "startLine": 10,
+          "token": "../router/trie-router"
+        }
+      ],
+      "from": "module:src/preset",
+      "id": "edge:imports:module:src/preset->module:src/router/trie-router",
+      "kind": "imports",
+      "to": "module:src/router/trie-router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/utils.ts",
+          "startLine": 1,
+          "token": "../router"
+        }
+      ],
+      "from": "module:src/router",
+      "id": "edge:imports:module:src/router->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/linear-router/router.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 2,
+          "path": "src/router/linear-router/router.ts",
+          "startLine": 2,
+          "token": "../../router"
+        }
+      ],
+      "from": "module:src/router/linear-router",
+      "id": "edge:imports:module:src/router/linear-router->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/router/linear-router/router.ts",
+          "startLine": 3,
+          "token": "../utils"
+        }
+      ],
+      "from": "module:src/router/linear-router",
+      "id": "edge:imports:module:src/router/linear-router->module:src/router",
+      "kind": "imports",
+      "to": "module:src/router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/pattern-router/router.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 2,
+          "path": "src/router/pattern-router/router.ts",
+          "startLine": 2,
+          "token": "../../router"
+        }
+      ],
+      "from": "module:src/router/pattern-router",
+      "id": "edge:imports:module:src/router/pattern-router->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/router/pattern-router/router.ts",
+          "startLine": 3,
+          "token": "../utils"
+        }
+      ],
+      "from": "module:src/router/pattern-router",
+      "id": "edge:imports:module:src/router/pattern-router->module:src/router",
+      "kind": "imports",
+      "to": "module:src/router",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/matcher.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 2,
+          "path": "src/router/reg-exp-router/matcher.ts",
+          "startLine": 2,
+          "token": "../../router"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/prepared-router.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 2,
+          "path": "src/router/reg-exp-router/prepared-router.ts",
+          "startLine": 2,
+          "token": "../../router"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/router.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 6,
+          "path": "src/router/reg-exp-router/router.ts",
+          "startLine": 6,
+          "token": "../../router"
+        }
+      ],
+      "from": "module:src/router/reg-exp-router",
+      "id": "edge:imports:module:src/router/reg-exp-router->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 6
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/node.ts",
+          "startLine": 1,
+          "token": "../utils"
+        },
+        {
+          "endLine": 7,
+          "path": "src/router/reg-exp-router/router.ts",
+          "startLine": 7,
+          "token": "../utils"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/trie.ts",
+          "startLine": 1,
+          "token": "../utils"
+        }
+      ],
+      "from": "module:src/router/reg-exp-router",
+      "id": "edge:imports:module:src/router/reg-exp-router->module:src/router",
+      "kind": "imports",
+      "to": "module:src/router",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/smart-router/router.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 2,
+          "path": "src/router/smart-router/router.ts",
+          "startLine": 2,
+          "token": "../../router"
+        }
+      ],
+      "from": "module:src/router/smart-router",
+      "id": "edge:imports:module:src/router/smart-router->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/trie-router/node.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 2,
+          "path": "src/router/trie-router/node.ts",
+          "startLine": 2,
+          "token": "../../router"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/trie-router/router.ts",
+          "startLine": 1,
+          "token": "../../router"
+        },
+        {
+          "endLine": 2,
+          "path": "src/router/trie-router/router.ts",
+          "startLine": 2,
+          "token": "../../router"
+        }
+      ],
+      "from": "module:src/router/trie-router",
+      "id": "edge:imports:module:src/router/trie-router->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 5,
+          "path": "src/router/trie-router/node.ts",
+          "startLine": 5,
+          "token": "../utils"
+        },
+        {
+          "endLine": 3,
+          "path": "src/router/trie-router/router.ts",
+          "startLine": 3,
+          "token": "../utils"
+        }
+      ],
+      "from": "module:src/router/trie-router",
+      "id": "edge:imports:module:src/router/trie-router->module:src/router",
+      "kind": "imports",
+      "to": "module:src/router",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/router/trie-router/node.ts",
+          "startLine": 3,
+          "token": "../../utils/url"
+        },
+        {
+          "endLine": 4,
+          "path": "src/router/trie-router/node.ts",
+          "startLine": 4,
+          "token": "../../utils/url"
+        }
+      ],
+      "from": "module:src/router/trie-router",
+      "id": "edge:imports:module:src/router/trie-router->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/utils/body.ts",
+          "startLine": 6,
+          "token": "../request"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/mount.ts",
+          "startLine": 1,
+          "token": "../context"
+        },
+        {
+          "endLine": 2,
+          "path": "src/utils/mount.ts",
+          "startLine": 2,
+          "token": "../http-exception"
+        }
+      ],
+      "from": "module:src/utils",
+      "id": "edge:imports:module:src/utils->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 3
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/utils/ipaddr.ts",
+          "startLine": 6,
+          "token": "../helper/conninfo"
+        }
+      ],
+      "from": "module:src/utils",
+      "id": "edge:imports:module:src/utils->module:src/helper/conninfo",
+      "kind": "imports",
+      "to": "module:src/helper/conninfo",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 3,
+          "path": "src/utils/mount.ts",
+          "startLine": 3,
+          "token": "../request/constants"
+        }
+      ],
+      "from": "module:src/utils",
+      "id": "edge:imports:module:src/utils->module:src/request",
+      "kind": "imports",
+      "to": "module:src/request",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 7,
+          "path": "src/utils/jwt/jws.ts",
+          "startLine": 7,
+          "token": "../../helper/adapter"
+        }
+      ],
+      "from": "module:src/utils/jwt",
+      "id": "edge:imports:module:src/utils/jwt->module:src/helper/adapter",
+      "kind": "imports",
+      "to": "module:src/helper/adapter",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 8,
+          "path": "src/utils/jwt/jws.ts",
+          "startLine": 8,
+          "token": "../encode"
+        },
+        {
+          "endLine": 7,
+          "path": "src/utils/jwt/jwt.ts",
+          "startLine": 7,
+          "token": "../../utils/encode"
+        }
+      ],
+      "from": "module:src/utils/jwt",
+      "id": "edge:imports:module:src/utils/jwt->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 2
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/validator/utils.ts",
+          "startLine": 1,
+          "token": "../types"
+        },
+        {
+          "endLine": 1,
+          "path": "src/validator/validator.ts",
+          "startLine": 1,
+          "token": "../context"
+        },
+        {
+          "endLine": 3,
+          "path": "src/validator/validator.ts",
+          "startLine": 3,
+          "token": "../http-exception"
+        },
+        {
+          "endLine": 4,
+          "path": "src/validator/validator.ts",
+          "startLine": 4,
+          "token": "../types"
+        }
+      ],
+      "from": "module:src/validator",
+      "id": "edge:imports:module:src/validator->module:src",
+      "kind": "imports",
+      "to": "module:src",
+      "weight": 4
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/validator/validator.ts",
+          "startLine": 2,
+          "token": "../helper/cookie"
+        }
+      ],
+      "from": "module:src/validator",
+      "id": "edge:imports:module:src/validator->module:src/helper/cookie",
+      "kind": "imports",
+      "to": "module:src/helper/cookie",
+      "weight": 1
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "src/validator/utils.ts",
+          "startLine": 2,
+          "token": "../utils/types"
+        },
+        {
+          "endLine": 5,
+          "path": "src/validator/validator.ts",
+          "startLine": 5,
+          "token": "../utils/body"
+        },
+        {
+          "endLine": 6,
+          "path": "src/validator/validator.ts",
+          "startLine": 6,
+          "token": "../utils/buffer"
+        }
+      ],
+      "from": "module:src/validator",
+      "id": "edge:imports:module:src/validator->module:src/utils",
+      "kind": "imports",
+      "to": "module:src/utils",
+      "weight": 3
+    }
+  ],
+  "errors": [
+    {
+      "message": "syntax error",
+      "path": "src/context.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/helper/factory/index.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/helper/handler/compose-handlers.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/helper/handler/define-handler.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/helper/ssg/middleware.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/jsx/dom/index.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/jsx/hooks/index.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/jsx/index.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/types.ts"
+    },
+    {
+      "message": "syntax error",
+      "path": "src/utils/body.ts"
+    }
+  ],
+  "meta": {
+    "owner": "honojs",
+    "repo": "hono",
+    "sha": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6"
+  },
+  "nodes": [
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "vite.config.ts",
+          "startLine": 1,
+          "token": "import { RolldownMagicSt"
+        },
+        {
+          "endLine": 1,
+          "path": "vitest.config.ts",
+          "startLine": 1,
+          "token": "import { configDefaults,"
+        }
+      ],
+      "files": [
+        "vite.config.ts",
+        "vitest.config.ts"
+      ],
+      "id": "module:.",
+      "kind": "module",
+      "label": "."
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/ant/vite.config.ts"
+      ],
+      "id": "module:adapters/ant",
+      "kind": "module",
+      "label": "adapters/ant"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 1,
+          "token": "import { readFile, stat "
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/server.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/ssg.ts",
+          "startLine": 1,
+          "token": "import { mkdir, realpath"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/websocket.ts",
+          "startLine": 1,
+          "token": "import type { UpgradeWeb"
+        }
+      ],
+      "files": [
+        "adapters/ant/src/conninfo.ts",
+        "adapters/ant/src/index.ts",
+        "adapters/ant/src/serve-static.ts",
+        "adapters/ant/src/server.ts",
+        "adapters/ant/src/ssg.ts",
+        "adapters/ant/src/websocket.ts"
+      ],
+      "id": "module:adapters/ant/src",
+      "kind": "module",
+      "label": "adapters/ant/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/aws-lambda/vite.config.ts"
+      ],
+      "id": "module:adapters/aws-lambda",
+      "kind": "module",
+      "label": "adapters/aws-lambda"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 1,
+          "token": "import { pipeline } from"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/types.ts",
+          "startLine": 1,
+          "token": "/* eslint-disable @types"
+        }
+      ],
+      "files": [
+        "adapters/aws-lambda/src/conninfo.ts",
+        "adapters/aws-lambda/src/handler.ts",
+        "adapters/aws-lambda/src/index.ts",
+        "adapters/aws-lambda/src/types.ts"
+      ],
+      "id": "module:adapters/aws-lambda/src",
+      "kind": "module",
+      "label": "adapters/aws-lambda/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/bun/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/bun/vite.config.ts"
+      ],
+      "id": "module:adapters/bun",
+      "kind": "module",
+      "label": "adapters/bun"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 1,
+          "token": "/* eslint-disable @types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/server.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/ssg.ts",
+          "startLine": 1,
+          "token": "/* eslint-disable @types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/websocket.ts",
+          "startLine": 1,
+          "token": "import type { UpgradeWeb"
+        }
+      ],
+      "files": [
+        "adapters/bun/src/conninfo.ts",
+        "adapters/bun/src/index.ts",
+        "adapters/bun/src/serve-static.ts",
+        "adapters/bun/src/server.ts",
+        "adapters/bun/src/ssg.ts",
+        "adapters/bun/src/websocket.ts"
+      ],
+      "id": "module:adapters/bun/src",
+      "kind": "module",
+      "label": "adapters/bun/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/cloudflare-workers/vite.config.ts"
+      ],
+      "id": "module:adapters/cloudflare-workers",
+      "kind": "module",
+      "label": "adapters/cloudflare-workers"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { GetConnInf"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/serve-static-module.ts",
+          "startLine": 1,
+          "token": "// For ES module mode"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/serve-static.ts",
+          "startLine": 1,
+          "token": "import { serveStatic as "
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/utils.ts",
+          "startLine": 1,
+          "token": "// __STATIC_CONTENT is K"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/websocket.ts",
+          "startLine": 1,
+          "token": "import { WSContext, defi"
+        }
+      ],
+      "files": [
+        "adapters/cloudflare-workers/src/conninfo.ts",
+        "adapters/cloudflare-workers/src/index.ts",
+        "adapters/cloudflare-workers/src/serve-static-module.ts",
+        "adapters/cloudflare-workers/src/serve-static.ts",
+        "adapters/cloudflare-workers/src/utils.ts",
+        "adapters/cloudflare-workers/src/websocket.ts"
+      ],
+      "id": "module:adapters/cloudflare-workers/src",
+      "kind": "module",
+      "label": "adapters/cloudflare-workers/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/deno/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/deno/vite.config.ts"
+      ],
+      "id": "module:adapters/deno",
+      "kind": "module",
+      "label": "adapters/deno"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { GetConnInf"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/deno.d.ts",
+          "startLine": 1,
+          "token": "declare namespace Deno {"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 1,
+          "token": "import { join } from 'no"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/ssg.ts",
+          "startLine": 1,
+          "token": "import { toSSG as baseTo"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/websocket.ts",
+          "startLine": 1,
+          "token": "import type { UpgradeWeb"
+        }
+      ],
+      "files": [
+        "adapters/deno/src/conninfo.ts",
+        "adapters/deno/src/deno.d.ts",
+        "adapters/deno/src/index.ts",
+        "adapters/deno/src/serve-static.ts",
+        "adapters/deno/src/ssg.ts",
+        "adapters/deno/src/websocket.ts"
+      ],
+      "id": "module:adapters/deno/src",
+      "kind": "module",
+      "label": "adapters/deno/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/lambda-edge/vite.config.ts"
+      ],
+      "id": "module:adapters/lambda-edge",
+      "kind": "module",
+      "label": "adapters/lambda-edge"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/src/handler.ts",
+          "startLine": 1,
+          "token": "import crypto from 'node"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "adapters/lambda-edge/src/conninfo.ts",
+        "adapters/lambda-edge/src/handler.ts",
+        "adapters/lambda-edge/src/index.ts"
+      ],
+      "id": "module:adapters/lambda-edge/src",
+      "kind": "module",
+      "label": "adapters/lambda-edge/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/netlify/vite.config.ts"
+      ],
+      "id": "module:adapters/netlify",
+      "kind": "module",
+      "label": "adapters/netlify"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/src/handler.ts",
+          "startLine": 1,
+          "token": "/* eslint-disable @types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/src/mod.ts",
+          "startLine": 1,
+          "token": "export { handle } from '"
+        }
+      ],
+      "files": [
+        "adapters/netlify/src/conninfo.ts",
+        "adapters/netlify/src/handler.ts",
+        "adapters/netlify/src/index.ts",
+        "adapters/netlify/src/mod.ts"
+      ],
+      "id": "module:adapters/netlify/src",
+      "kind": "module",
+      "label": "adapters/netlify/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/service-worker/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/service-worker/vite.config.ts"
+      ],
+      "id": "module:adapters/service-worker",
+      "kind": "module",
+      "label": "adapters/service-worker"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/service-worker/src/handler.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/service-worker/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/service-worker/src/types.ts",
+          "startLine": 1,
+          "token": "interface ExtendableEven"
+        }
+      ],
+      "files": [
+        "adapters/service-worker/src/handler.ts",
+        "adapters/service-worker/src/index.ts",
+        "adapters/service-worker/src/types.ts"
+      ],
+      "id": "module:adapters/service-worker/src",
+      "kind": "module",
+      "label": "adapters/service-worker/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/vite.config.ts",
+          "startLine": 1,
+          "token": "import { defineConfig } "
+        }
+      ],
+      "files": [
+        "adapters/vercel/vite.config.ts"
+      ],
+      "id": "module:adapters/vercel",
+      "kind": "module",
+      "label": "adapters/vercel"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/src/conninfo.ts",
+          "startLine": 1,
+          "token": "import type { GetConnInf"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/src/handler.ts",
+          "startLine": 1,
+          "token": "/* eslint-disable @types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "adapters/vercel/src/conninfo.ts",
+        "adapters/vercel/src/handler.ts",
+        "adapters/vercel/src/index.ts"
+      ],
+      "id": "module:adapters/vercel/src",
+      "kind": "module",
+      "label": "adapters/vercel/src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/compose.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/context.ts",
+          "startLine": 1,
+          "token": "import { HonoRequest } f"
+        },
+        {
+          "endLine": 1,
+          "path": "src/hono-base.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/hono.ts",
+          "startLine": 1,
+          "token": "import { HonoBase } from"
+        },
+        {
+          "endLine": 1,
+          "path": "src/http-exception.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/request.ts",
+          "startLine": 1,
+          "token": "/* eslint-disable @types"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/types.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/compose.ts",
+        "src/context.ts",
+        "src/hono-base.ts",
+        "src/hono.ts",
+        "src/http-exception.ts",
+        "src/index.ts",
+        "src/request.ts",
+        "src/router.ts",
+        "src/types.ts"
+      ],
+      "id": "module:src",
+      "kind": "module",
+      "label": "src"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/client/client.ts",
+          "startLine": 1,
+          "token": "import type { Hono } fro"
+        },
+        {
+          "endLine": 1,
+          "path": "src/client/fetch-result-please.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/client/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/client/types.ts",
+          "startLine": 1,
+          "token": "import type { Hono } fro"
+        },
+        {
+          "endLine": 1,
+          "path": "src/client/utils.ts",
+          "startLine": 1,
+          "token": "import type {"
+        }
+      ],
+      "files": [
+        "src/client/client.ts",
+        "src/client/fetch-result-please.ts",
+        "src/client/index.ts",
+        "src/client/types.ts",
+        "src/client/utils.ts"
+      ],
+      "id": "module:src/client",
+      "kind": "module",
+      "label": "src/client"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/accepts/accepts.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/accepts/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/accepts/accepts.ts",
+        "src/helper/accepts/index.ts"
+      ],
+      "id": "module:src/helper/accepts",
+      "kind": "module",
+      "label": "src/helper/accepts"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/adapter/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/adapter/index.ts"
+      ],
+      "id": "module:src/helper/adapter",
+      "kind": "module",
+      "label": "src/helper/adapter"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/conninfo/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/conninfo/types.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        }
+      ],
+      "files": [
+        "src/helper/conninfo/index.ts",
+        "src/helper/conninfo/types.ts"
+      ],
+      "id": "module:src/helper/conninfo",
+      "kind": "module",
+      "label": "src/helper/conninfo"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/cookie/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/cookie/index.ts"
+      ],
+      "id": "module:src/helper/cookie",
+      "kind": "module",
+      "label": "src/helper/cookie"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/css/common.ts",
+          "startLine": 1,
+          "token": "// provide utility funct"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/css/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/css/common.ts",
+        "src/helper/css/index.ts"
+      ],
+      "id": "module:src/helper/css",
+      "kind": "module",
+      "label": "src/helper/css"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/dev/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/dev/index.ts"
+      ],
+      "id": "module:src/helper/dev",
+      "kind": "module",
+      "label": "src/helper/dev"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/factory/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/factory/index.ts"
+      ],
+      "id": "module:src/helper/factory",
+      "kind": "module",
+      "label": "src/helper/factory"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/handler/compose-handlers.ts",
+          "startLine": 1,
+          "token": "import { toError } from "
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/handler/define-handler.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/handler/define-middleware.ts",
+          "startLine": 1,
+          "token": "import type { Env, Handl"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/handler/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/handler/compose-handlers.ts",
+        "src/helper/handler/define-handler.ts",
+        "src/helper/handler/define-middleware.ts",
+        "src/helper/handler/index.ts"
+      ],
+      "id": "module:src/helper/handler",
+      "kind": "module",
+      "label": "src/helper/handler"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/html/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/html/index.ts"
+      ],
+      "id": "module:src/helper/html",
+      "kind": "module",
+      "label": "src/helper/html"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/proxy/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/proxy/index.ts"
+      ],
+      "id": "module:src/helper/proxy",
+      "kind": "module",
+      "label": "src/helper/proxy"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/route/index.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        }
+      ],
+      "files": [
+        "src/helper/route/index.ts"
+      ],
+      "id": "module:src/helper/route",
+      "kind": "module",
+      "label": "src/helper/route"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/middleware.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/plugins.ts",
+          "startLine": 1,
+          "token": "import { html } from '.."
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/ssg.ts",
+          "startLine": 1,
+          "token": "import { replaceUrlParam"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/ssg/utils.ts",
+          "startLine": 1,
+          "token": "import type { Hono } fro"
+        }
+      ],
+      "files": [
+        "src/helper/ssg/index.ts",
+        "src/helper/ssg/middleware.ts",
+        "src/helper/ssg/plugins.ts",
+        "src/helper/ssg/ssg.ts",
+        "src/helper/ssg/utils.ts"
+      ],
+      "id": "module:src/helper/ssg",
+      "kind": "module",
+      "label": "src/helper/ssg"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/sse.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/stream.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/text.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/helper/streaming/utils.ts",
+          "startLine": 1,
+          "token": "export let isOldBunVersi"
+        }
+      ],
+      "files": [
+        "src/helper/streaming/index.ts",
+        "src/helper/streaming/sse.ts",
+        "src/helper/streaming/stream.ts",
+        "src/helper/streaming/text.ts",
+        "src/helper/streaming/utils.ts"
+      ],
+      "id": "module:src/helper/streaming",
+      "kind": "module",
+      "label": "src/helper/streaming"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/testing/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/testing/index.ts"
+      ],
+      "id": "module:src/helper/testing",
+      "kind": "module",
+      "label": "src/helper/testing"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/helper/websocket/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/helper/websocket/index.ts"
+      ],
+      "id": "module:src/helper/websocket",
+      "kind": "module",
+      "label": "src/helper/websocket"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/base.ts",
+          "startLine": 1,
+          "token": "import { raw } from '../"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/children.ts",
+          "startLine": 1,
+          "token": "import type { Child } fr"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/components.ts",
+          "startLine": 1,
+          "token": "import { raw } from '../"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/constants.ts",
+          "startLine": 1,
+          "token": "export const DOM_RENDERE"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/context.ts",
+          "startLine": 1,
+          "token": "import { raw } from '../"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/intrinsic-elements.ts",
+          "startLine": 1,
+          "token": "/* eslint-disable @types"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/jsx-dev-runtime.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/jsx-runtime.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/streaming.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/types.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/utils.ts",
+          "startLine": 1,
+          "token": "const normalizeElementKe"
+        }
+      ],
+      "files": [
+        "src/jsx/base.ts",
+        "src/jsx/children.ts",
+        "src/jsx/components.ts",
+        "src/jsx/constants.ts",
+        "src/jsx/context.ts",
+        "src/jsx/index.ts",
+        "src/jsx/intrinsic-elements.ts",
+        "src/jsx/jsx-dev-runtime.ts",
+        "src/jsx/jsx-runtime.ts",
+        "src/jsx/streaming.ts",
+        "src/jsx/types.ts",
+        "src/jsx/utils.ts"
+      ],
+      "id": "module:src/jsx",
+      "kind": "module",
+      "label": "src/jsx"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/client.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/components.ts",
+          "startLine": 1,
+          "token": "import type { Child, FC,"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/context.ts",
+          "startLine": 1,
+          "token": "import type { Child } fr"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/css.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/jsx-dev-runtime.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/jsx-runtime.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/render.ts",
+          "startLine": 1,
+          "token": "import type { Child, FC,"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/server.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/utils.ts",
+          "startLine": 1,
+          "token": "import { DOM_INTERNAL_TA"
+        }
+      ],
+      "files": [
+        "src/jsx/dom/client.ts",
+        "src/jsx/dom/components.ts",
+        "src/jsx/dom/context.ts",
+        "src/jsx/dom/css.ts",
+        "src/jsx/dom/index.ts",
+        "src/jsx/dom/jsx-dev-runtime.ts",
+        "src/jsx/dom/jsx-runtime.ts",
+        "src/jsx/dom/render.ts",
+        "src/jsx/dom/server.ts",
+        "src/jsx/dom/utils.ts"
+      ],
+      "id": "module:src/jsx/dom",
+      "kind": "module",
+      "label": "src/jsx/dom"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/hooks/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/jsx/dom/hooks/index.ts"
+      ],
+      "id": "module:src/jsx/dom/hooks",
+      "kind": "module",
+      "label": "src/jsx/dom/hooks"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/dom/intrinsic-element/components.ts",
+          "startLine": 1,
+          "token": "import type { Props } fr"
+        }
+      ],
+      "files": [
+        "src/jsx/dom/intrinsic-element/components.ts"
+      ],
+      "id": "module:src/jsx/dom/intrinsic-element",
+      "kind": "module",
+      "label": "src/jsx/dom/intrinsic-element"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/hooks/index.ts",
+          "startLine": 1,
+          "token": "import type { JSX } from"
+        }
+      ],
+      "files": [
+        "src/jsx/hooks/index.ts"
+      ],
+      "id": "module:src/jsx/hooks",
+      "kind": "module",
+      "label": "src/jsx/hooks"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/intrinsic-element/common.ts",
+          "startLine": 1,
+          "token": "import type { Props } fr"
+        },
+        {
+          "endLine": 1,
+          "path": "src/jsx/intrinsic-element/components.ts",
+          "startLine": 1,
+          "token": "import { raw } from '../"
+        }
+      ],
+      "files": [
+        "src/jsx/intrinsic-element/common.ts",
+        "src/jsx/intrinsic-element/components.ts"
+      ],
+      "id": "module:src/jsx/intrinsic-element",
+      "kind": "module",
+      "label": "src/jsx/intrinsic-element"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/jsx/signal/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/jsx/signal/index.ts"
+      ],
+      "id": "module:src/jsx/signal",
+      "kind": "module",
+      "label": "src/jsx/signal"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/basic-auth/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/basic-auth/index.ts"
+      ],
+      "id": "module:src/middleware/basic-auth",
+      "kind": "module",
+      "label": "src/middleware/basic-auth"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/bearer-auth/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/bearer-auth/index.ts"
+      ],
+      "id": "module:src/middleware/bearer-auth",
+      "kind": "module",
+      "label": "src/middleware/bearer-auth"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/body-limit/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/body-limit/index.ts"
+      ],
+      "id": "module:src/middleware/body-limit",
+      "kind": "module",
+      "label": "src/middleware/body-limit"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/cache/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/cache/index.ts"
+      ],
+      "id": "module:src/middleware/cache",
+      "kind": "module",
+      "label": "src/middleware/cache"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/combine/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/combine/index.ts"
+      ],
+      "id": "module:src/middleware/combine",
+      "kind": "module",
+      "label": "src/middleware/combine"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/compress/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/compress/index.ts"
+      ],
+      "id": "module:src/middleware/compress",
+      "kind": "module",
+      "label": "src/middleware/compress"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/context-storage/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/context-storage/index.ts"
+      ],
+      "id": "module:src/middleware/context-storage",
+      "kind": "module",
+      "label": "src/middleware/context-storage"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/cors/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/cors/index.ts"
+      ],
+      "id": "module:src/middleware/cors",
+      "kind": "module",
+      "label": "src/middleware/cors"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/csrf/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/csrf/index.ts"
+      ],
+      "id": "module:src/middleware/csrf",
+      "kind": "module",
+      "label": "src/middleware/csrf"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/etag/digest.ts",
+          "startLine": 1,
+          "token": "const mergeBuffers = ("
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/etag/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/etag/digest.ts",
+        "src/middleware/etag/index.ts"
+      ],
+      "id": "module:src/middleware/etag",
+      "kind": "module",
+      "label": "src/middleware/etag"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/ip-restriction/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/ip-restriction/index.ts"
+      ],
+      "id": "module:src/middleware/ip-restriction",
+      "kind": "module",
+      "label": "src/middleware/ip-restriction"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/jsx-renderer/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/jsx-renderer/index.ts"
+      ],
+      "id": "module:src/middleware/jsx-renderer",
+      "kind": "module",
+      "label": "src/middleware/jsx-renderer"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/jwk/index.ts",
+          "startLine": 1,
+          "token": "import type { JwtVariabl"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/jwk/jwk.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/jwk/index.ts",
+        "src/middleware/jwk/jwk.ts"
+      ],
+      "id": "module:src/middleware/jwk",
+      "kind": "module",
+      "label": "src/middleware/jwk"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/jwt/index.ts",
+          "startLine": 1,
+          "token": "import type { JwtVariabl"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/jwt/jwt.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/jwt/index.ts",
+        "src/middleware/jwt/jwt.ts"
+      ],
+      "id": "module:src/middleware/jwt",
+      "kind": "module",
+      "label": "src/middleware/jwt"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/language/index.ts",
+          "startLine": 1,
+          "token": "import type { LanguageVa"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/language/language.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/language/index.ts",
+        "src/middleware/language/language.ts"
+      ],
+      "id": "module:src/middleware/language",
+      "kind": "module",
+      "label": "src/middleware/language"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/logger/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/logger/index.ts"
+      ],
+      "id": "module:src/middleware/logger",
+      "kind": "module",
+      "label": "src/middleware/logger"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/method-not-allowed/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/method-not-allowed/index.ts"
+      ],
+      "id": "module:src/middleware/method-not-allowed",
+      "kind": "module",
+      "label": "src/middleware/method-not-allowed"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/method-override/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/method-override/index.ts"
+      ],
+      "id": "module:src/middleware/method-override",
+      "kind": "module",
+      "label": "src/middleware/method-override"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/mount/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/mount/index.ts"
+      ],
+      "id": "module:src/middleware/mount",
+      "kind": "module",
+      "label": "src/middleware/mount"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/powered-by/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/powered-by/index.ts"
+      ],
+      "id": "module:src/middleware/powered-by",
+      "kind": "module",
+      "label": "src/middleware/powered-by"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/pretty-json/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/pretty-json/index.ts"
+      ],
+      "id": "module:src/middleware/pretty-json",
+      "kind": "module",
+      "label": "src/middleware/pretty-json"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/request-id/index.ts",
+          "startLine": 1,
+          "token": "import type { RequestIdV"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/request-id/request-id.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/request-id/index.ts",
+        "src/middleware/request-id/request-id.ts"
+      ],
+      "id": "module:src/middleware/request-id",
+      "kind": "module",
+      "label": "src/middleware/request-id"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/secure-headers/index.ts",
+          "startLine": 1,
+          "token": "export type { ContentSec"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/secure-headers/permissions-policy.ts",
+          "startLine": 1,
+          "token": "// https://github.com/w3"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/secure-headers/secure-headers.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/secure-headers/index.ts",
+        "src/middleware/secure-headers/permissions-policy.ts",
+        "src/middleware/secure-headers/secure-headers.ts"
+      ],
+      "id": "module:src/middleware/secure-headers",
+      "kind": "module",
+      "label": "src/middleware/secure-headers"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/serve-static/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/serve-static/path.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/serve-static/index.ts",
+        "src/middleware/serve-static/path.ts"
+      ],
+      "id": "module:src/middleware/serve-static",
+      "kind": "module",
+      "label": "src/middleware/serve-static"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/timeout/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/timeout/index.ts"
+      ],
+      "id": "module:src/middleware/timeout",
+      "kind": "module",
+      "label": "src/middleware/timeout"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/timing/index.ts",
+          "startLine": 1,
+          "token": "import type { TimingVari"
+        },
+        {
+          "endLine": 1,
+          "path": "src/middleware/timing/timing.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/timing/index.ts",
+        "src/middleware/timing/timing.ts"
+      ],
+      "id": "module:src/middleware/timing",
+      "kind": "module",
+      "label": "src/middleware/timing"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/middleware/trailing-slash/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/middleware/trailing-slash/index.ts"
+      ],
+      "id": "module:src/middleware/trailing-slash",
+      "kind": "module",
+      "label": "src/middleware/trailing-slash"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/preset/quick.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/preset/tiny.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/preset/quick.ts",
+        "src/preset/tiny.ts"
+      ],
+      "id": "module:src/preset",
+      "kind": "module",
+      "label": "src/preset"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/request/constants.ts",
+          "startLine": 1,
+          "token": "export const GET_MATCH_R"
+        }
+      ],
+      "files": [
+        "src/request/constants.ts"
+      ],
+      "id": "module:src/request",
+      "kind": "module",
+      "label": "src/request"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/utils.ts",
+          "startLine": 1,
+          "token": "import { UnsupportedPath"
+        }
+      ],
+      "files": [
+        "src/router/utils.ts"
+      ],
+      "id": "module:src/router",
+      "kind": "module",
+      "label": "src/router"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/linear-router/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/linear-router/router.ts",
+          "startLine": 1,
+          "token": "import type { Params, Re"
+        }
+      ],
+      "files": [
+        "src/router/linear-router/index.ts",
+        "src/router/linear-router/router.ts"
+      ],
+      "id": "module:src/router/linear-router",
+      "kind": "module",
+      "label": "src/router/linear-router"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/pattern-router/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/pattern-router/router.ts",
+          "startLine": 1,
+          "token": "import type { Params, Re"
+        }
+      ],
+      "files": [
+        "src/router/pattern-router/index.ts",
+        "src/router/pattern-router/router.ts"
+      ],
+      "id": "module:src/router/pattern-router",
+      "kind": "module",
+      "label": "src/router/pattern-router"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/matcher.ts",
+          "startLine": 1,
+          "token": "import type { ParamIndex"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/node.ts",
+          "startLine": 1,
+          "token": "import { createNullObjec"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/prepared-router.ts",
+          "startLine": 1,
+          "token": "import type { ParamIndex"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/router.ts",
+          "startLine": 1,
+          "token": "import type { Router } f"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/reg-exp-router/trie.ts",
+          "startLine": 1,
+          "token": "import { createNullObjec"
+        }
+      ],
+      "files": [
+        "src/router/reg-exp-router/index.ts",
+        "src/router/reg-exp-router/matcher.ts",
+        "src/router/reg-exp-router/node.ts",
+        "src/router/reg-exp-router/prepared-router.ts",
+        "src/router/reg-exp-router/router.ts",
+        "src/router/reg-exp-router/trie.ts"
+      ],
+      "id": "module:src/router/reg-exp-router",
+      "kind": "module",
+      "label": "src/router/reg-exp-router"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/smart-router/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/smart-router/router.ts",
+          "startLine": 1,
+          "token": "import type { Result, Ro"
+        }
+      ],
+      "files": [
+        "src/router/smart-router/index.ts",
+        "src/router/smart-router/router.ts"
+      ],
+      "id": "module:src/router/smart-router",
+      "kind": "module",
+      "label": "src/router/smart-router"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/router/trie-router/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/trie-router/node.ts",
+          "startLine": 1,
+          "token": "import type { Params } f"
+        },
+        {
+          "endLine": 1,
+          "path": "src/router/trie-router/router.ts",
+          "startLine": 1,
+          "token": "import type { Result, Ro"
+        }
+      ],
+      "files": [
+        "src/router/trie-router/index.ts",
+        "src/router/trie-router/node.ts",
+        "src/router/trie-router/router.ts"
+      ],
+      "id": "module:src/router/trie-router",
+      "kind": "module",
+      "label": "src/router/trie-router"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/utils/accept.ts",
+          "startLine": 1,
+          "token": "export interface Accept "
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/basic-auth.ts",
+          "startLine": 1,
+          "token": "import { decodeBase64 } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/body.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/buffer.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/color.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/compress.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/concurrent.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/constants.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/cookie.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/crypto.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/encode.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/filepath.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/handler.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/headers.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/html.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/http-status.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/ipaddr.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/mime.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/mount.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/stream.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/types.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/url.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/utils/accept.ts",
+        "src/utils/basic-auth.ts",
+        "src/utils/body.ts",
+        "src/utils/buffer.ts",
+        "src/utils/color.ts",
+        "src/utils/compress.ts",
+        "src/utils/concurrent.ts",
+        "src/utils/constants.ts",
+        "src/utils/cookie.ts",
+        "src/utils/crypto.ts",
+        "src/utils/encode.ts",
+        "src/utils/filepath.ts",
+        "src/utils/handler.ts",
+        "src/utils/headers.ts",
+        "src/utils/html.ts",
+        "src/utils/http-status.ts",
+        "src/utils/ipaddr.ts",
+        "src/utils/mime.ts",
+        "src/utils/mount.ts",
+        "src/utils/stream.ts",
+        "src/utils/types.ts",
+        "src/utils/url.ts"
+      ],
+      "id": "module:src/utils",
+      "kind": "module",
+      "label": "src/utils"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/utils/jwt/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/jwt/jwa.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/jwt/jws.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/jwt/jwt.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/jwt/types.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/utils/jwt/utf8.ts",
+          "startLine": 1,
+          "token": "/**"
+        }
+      ],
+      "files": [
+        "src/utils/jwt/index.ts",
+        "src/utils/jwt/jwa.ts",
+        "src/utils/jwt/jws.ts",
+        "src/utils/jwt/jwt.ts",
+        "src/utils/jwt/types.ts",
+        "src/utils/jwt/utf8.ts"
+      ],
+      "id": "module:src/utils/jwt",
+      "kind": "module",
+      "label": "src/utils/jwt"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "src/validator/index.ts",
+          "startLine": 1,
+          "token": "/**"
+        },
+        {
+          "endLine": 1,
+          "path": "src/validator/utils.ts",
+          "startLine": 1,
+          "token": "import type { FormValue,"
+        },
+        {
+          "endLine": 1,
+          "path": "src/validator/validator.ts",
+          "startLine": 1,
+          "token": "import type { Context } "
+        }
+      ],
+      "files": [
+        "src/validator/index.ts",
+        "src/validator/utils.ts",
+        "src/validator/validator.ts"
+      ],
+      "id": "module:src/validator",
+      "kind": "module",
+      "label": "src/validator"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 3,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 4,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 5,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/ant/src/server.ts",
+          "startLine": 5,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/ssg.ts",
+          "startLine": 2,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/ant/src/ssg.ts",
+          "startLine": 3,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/aws-lambda/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 3,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 4,
+          "token": "hono/utils/encode"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 4,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 5,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 6,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 6,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/bun/src/server.ts",
+          "startLine": 5,
+          "token": "hono"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/bun/src/ssg.ts",
+          "startLine": 3,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/bun/src/ssg.ts",
+          "startLine": 4,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/cloudflare-workers/src/serve-static-module.ts",
+          "startLine": 2,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/serve-static.ts",
+          "startLine": 1,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/cloudflare-workers/src/serve-static.ts",
+          "startLine": 2,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/cloudflare-workers/src/serve-static.ts",
+          "startLine": 3,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/cloudflare-workers/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 2,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 3,
+          "token": "hono/serve-static"
+        },
+        {
+          "endLine": 4,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 4,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/ssg.ts",
+          "startLine": 1,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/deno/src/ssg.ts",
+          "startLine": 2,
+          "token": "hono/ssg"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/websocket.ts",
+          "startLine": 1,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/deno/src/websocket.ts",
+          "startLine": 2,
+          "token": "hono/ws"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/lambda-edge/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/lambda-edge/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/lambda-edge/src/handler.ts",
+          "startLine": 3,
+          "token": "hono/utils/encode"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/netlify/src/conninfo.ts",
+          "startLine": 2,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/netlify/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        },
+        {
+          "endLine": 6,
+          "path": "adapters/service-worker/src/handler.ts",
+          "startLine": 6,
+          "token": "hono"
+        },
+        {
+          "endLine": 7,
+          "path": "adapters/service-worker/src/handler.ts",
+          "startLine": 7,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 5,
+          "path": "adapters/service-worker/src/index.ts",
+          "startLine": 5,
+          "token": "hono"
+        },
+        {
+          "endLine": 6,
+          "path": "adapters/service-worker/src/index.ts",
+          "startLine": 6,
+          "token": "hono/types"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/src/conninfo.ts",
+          "startLine": 1,
+          "token": "hono/conninfo"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/vercel/src/handler.ts",
+          "startLine": 2,
+          "token": "hono"
+        }
+      ],
+      "files": [
+        "adapters/ant/src/conninfo.ts",
+        "adapters/ant/src/serve-static.ts",
+        "adapters/ant/src/server.ts",
+        "adapters/ant/src/ssg.ts",
+        "adapters/ant/src/websocket.ts",
+        "adapters/aws-lambda/src/conninfo.ts",
+        "adapters/aws-lambda/src/handler.ts",
+        "adapters/bun/src/conninfo.ts",
+        "adapters/bun/src/serve-static.ts",
+        "adapters/bun/src/server.ts",
+        "adapters/bun/src/ssg.ts",
+        "adapters/bun/src/websocket.ts",
+        "adapters/cloudflare-workers/src/conninfo.ts",
+        "adapters/cloudflare-workers/src/serve-static-module.ts",
+        "adapters/cloudflare-workers/src/serve-static.ts",
+        "adapters/cloudflare-workers/src/websocket.ts",
+        "adapters/deno/src/conninfo.ts",
+        "adapters/deno/src/serve-static.ts",
+        "adapters/deno/src/ssg.ts",
+        "adapters/deno/src/websocket.ts",
+        "adapters/lambda-edge/src/conninfo.ts",
+        "adapters/lambda-edge/src/handler.ts",
+        "adapters/netlify/src/conninfo.ts",
+        "adapters/netlify/src/handler.ts",
+        "adapters/service-worker/src/handler.ts",
+        "adapters/service-worker/src/index.ts",
+        "adapters/vercel/src/conninfo.ts",
+        "adapters/vercel/src/handler.ts"
+      ],
+      "id": "package:hono",
+      "kind": "package",
+      "label": "hono"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 6,
+          "path": "src/middleware/context-storage/index.ts",
+          "startLine": 6,
+          "token": "node:async_hooks"
+        }
+      ],
+      "files": [
+        "src/middleware/context-storage/index.ts"
+      ],
+      "id": "package:node:async_hooks",
+      "kind": "package",
+      "label": "node:async_hooks"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/src/handler.ts",
+          "startLine": 1,
+          "token": "node:crypto"
+        }
+      ],
+      "files": [
+        "adapters/lambda-edge/src/handler.ts"
+      ],
+      "id": "package:node:crypto",
+      "kind": "package",
+      "label": "node:crypto"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 1,
+          "token": "node:fs/promises"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/ant/src/ssg.ts",
+          "startLine": 1,
+          "token": "node:fs/promises"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 2,
+          "token": "node:fs/promises"
+        },
+        {
+          "endLine": 2,
+          "path": "adapters/bun/src/ssg.ts",
+          "startLine": 2,
+          "token": "node:fs/promises"
+        }
+      ],
+      "files": [
+        "adapters/ant/src/serve-static.ts",
+        "adapters/ant/src/ssg.ts",
+        "adapters/bun/src/serve-static.ts",
+        "adapters/bun/src/ssg.ts"
+      ],
+      "id": "package:node:fs",
+      "kind": "package",
+      "label": "node:fs"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 2,
+          "path": "adapters/ant/src/serve-static.ts",
+          "startLine": 2,
+          "token": "node:path"
+        },
+        {
+          "endLine": 3,
+          "path": "adapters/bun/src/serve-static.ts",
+          "startLine": 3,
+          "token": "node:path"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/src/serve-static.ts",
+          "startLine": 1,
+          "token": "node:path"
+        }
+      ],
+      "files": [
+        "adapters/ant/src/serve-static.ts",
+        "adapters/bun/src/serve-static.ts",
+        "adapters/deno/src/serve-static.ts"
+      ],
+      "id": "package:node:path",
+      "kind": "package",
+      "label": "node:path"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/src/handler.ts",
+          "startLine": 1,
+          "token": "node:stream/promises"
+        }
+      ],
+      "files": [
+        "adapters/aws-lambda/src/handler.ts"
+      ],
+      "id": "package:node:stream",
+      "kind": "package",
+      "label": "node:stream"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "vite.config.ts",
+          "startLine": 1,
+          "token": "rolldown"
+        },
+        {
+          "endLine": 2,
+          "path": "vite.config.ts",
+          "startLine": 2,
+          "token": "rolldown/utils"
+        }
+      ],
+      "files": [
+        "vite.config.ts"
+      ],
+      "id": "package:rolldown",
+      "kind": "package",
+      "label": "rolldown"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "adapters/ant/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/aws-lambda/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/bun/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/cloudflare-workers/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/deno/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/lambda-edge/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/netlify/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/service-worker/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 1,
+          "path": "adapters/vercel/vite.config.ts",
+          "startLine": 1,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 3,
+          "path": "vite.config.ts",
+          "startLine": 3,
+          "token": "vite-plus"
+        },
+        {
+          "endLine": 4,
+          "path": "vite.config.ts",
+          "startLine": 4,
+          "token": "vite-plus/pack"
+        }
+      ],
+      "files": [
+        "adapters/ant/vite.config.ts",
+        "adapters/aws-lambda/vite.config.ts",
+        "adapters/bun/vite.config.ts",
+        "adapters/cloudflare-workers/vite.config.ts",
+        "adapters/deno/vite.config.ts",
+        "adapters/lambda-edge/vite.config.ts",
+        "adapters/netlify/vite.config.ts",
+        "adapters/service-worker/vite.config.ts",
+        "adapters/vercel/vite.config.ts",
+        "vite.config.ts"
+      ],
+      "id": "package:vite-plus",
+      "kind": "package",
+      "label": "vite-plus"
+    },
+    {
+      "evidence": [
+        {
+          "endLine": 1,
+          "path": "vitest.config.ts",
+          "startLine": 1,
+          "token": "vitest/config"
+        }
+      ],
+      "files": [
+        "vitest.config.ts"
+      ],
+      "id": "package:vitest",
+      "kind": "package",
+      "label": "vitest"
+    }
+  ]
+}
