@@ -1,6 +1,6 @@
-# arch-canvas C3 low-level design
+# arch-canvas C3.1 low-level design
 
-This document matches the C3 code.
+This document matches the C3.1 code.
 
 ## Modules
 
@@ -9,7 +9,7 @@ This document matches the C3 code.
 | `src/keyStore.ts` | browser key storage | `createKeyStore({session, local})` with `get/set/forget/remember/remembered` |
 | `src/provider.ts` | provider HTTP adapters | `createProvider(kind, {fetch, baseUrl, apiKey, model}).chat(messages, tools)` |
 | `src/graphTools.ts` | read-only graph tools | `graphTools(graph, sourceCache)` and `executeTool` |
-| `src/validatePath.ts` | drop unknown or unevidenced edges | `validatePath(graph, edgeIds)` |
+| `src/validatePath.ts` | drop unknown, unevidenced, or disconnected edges | `validatePath(graph, edgeIds)` |
 | `src/runTrace.ts` | tool-calling loop | `runTrace({provider, tools, graph, question, maxTurns, signal})` |
 | `src/sceneFile.ts` | `.excalidraw` export and import | `exportScene(scene)`, `importScene(json)` |
 | `src/scoreTrace.ts` | eval scorer | `scoreTrace(predicted, expected)` |
@@ -38,7 +38,7 @@ sequenceDiagram
   Loop->>Provider: chat with read-only tools
   Provider-->>Loop: tool calls or final JSON path
   Loop->>Tools: find_nodes, neighbors, get_evidence, read_span, find_paths
-  Loop->>Loop: validatePath drops unknown edge ids
+  Loop->>Loop: validatePath keeps one connected evidenced chain
   Loop-->>Page: verifiedPath and unverified hops
   Page->>Canvas: animate verified hops every 250 ms
 ```
@@ -76,7 +76,12 @@ stateDiagram-v2
 
 - Trace does not retry a provider error. The page shows the typed message.
 - Cancel aborts the `AbortSignal`. The loop returns `cancelled` if the signal is aborted before or after a turn.
-- Turn cap is 8. `read_span` returns at most 40 lines and 4000 characters. `find_paths` caps `maxHops` at 8.
+- Turn cap is 8. `read_span` returns at most 40 lines and 4000 characters. `find_paths` caps `maxHops` at 8, returns at most 8 paths, and explores at most 4096 states. Each candidate path stores the nodes already on that path and skips a node it has already visited.
+- Anthropic packing walks the chat list. Consecutive `tool` messages become one user message whose `content` is the `tool_result` blocks in the same order.
+- Ollama tool messages send `role: "tool"`, `tool_name`, and `content`.
+- `validatePath` walks the model edge ids in order. After the first kept hop, a later hop stays only when its `from` equals the previous kept hop's `to`.
+- `importScene` throws `SceneFileError` for invalid JSON or a file that is not Excalidraw JSON. The page catches that error and shows `invalid excalidraw file`.
+- The mock provider in `scripts/traceEvalLib.ts` issues `find_nodes` and `find_paths` calls. It reads the returned paths and never copies `expectedPath` into the model reply.
 - Missing key for OpenRouter, OpenAI, or Anthropic stops before any provider request.
 - Ollama needs no key. The default base URL is `http://localhost:11434`.
 

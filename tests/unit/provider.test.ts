@@ -119,6 +119,33 @@ describe("createProvider", () => {
     expect(turn.toolCalls?.[0]?.arguments).toEqual({ query: "login" });
   });
 
+  it("sends Ollama tool results with tool_name", async () => {
+    const bodies: unknown[] = [];
+    const provider = createProvider("ollama", {
+      fetch: async (_url, init) => {
+        bodies.push(JSON.parse(String(init?.body)));
+        return jsonResponse(200, (load("ollama-tool.json") as { response: unknown }).response);
+      },
+      baseUrl: "http://localhost:11434",
+      model: "llama3.2",
+    });
+    await provider.chat(
+      [
+        { role: "user", content: "find login" },
+        {
+          role: "assistant",
+          content: "",
+          toolCalls: [{ id: "call_1", name: "find_nodes", arguments: { query: "login" } }],
+        },
+        { role: "tool", toolCallId: "call_1", name: "find_nodes", content: "[]" },
+      ],
+      tools,
+    );
+    const body = bodies[0] as { messages: { role: string; tool_name?: string }[] };
+    const tool = body.messages.find((message) => message.role === "tool");
+    expect(tool?.tool_name).toBe("find_nodes");
+  });
+
   it("maps 401 and 429", async () => {
     const unauthorized = createProvider("openai", {
       fetch: async () => jsonResponse(401, { error: "no" }),

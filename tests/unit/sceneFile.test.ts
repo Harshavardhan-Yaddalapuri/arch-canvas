@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { exportScene, importScene } from "../../src/sceneFile.ts";
+import { exportScene, importScene, SceneFileError } from "../../src/sceneFile.ts";
 import type { Graph } from "../../src/types.ts";
 import type { SceneElement } from "../../src/scene.ts";
 
@@ -76,5 +76,15 @@ describe("scene file", () => {
     });
     expect(json.includes("fixture-secret-seed")).toBe(false);
     expect(json.toLowerCase().includes("apikey")).toBe(false);
+  });
+
+  it("rejects malformed json with a typed error", () => {
+    expect(() => importScene("{not json")).toThrow(SceneFileError);
+  });
+
+  it("rejects a hostile graph payload with a typed error", () => {
+    expect(() =>
+      importScene(JSON.stringify({ type: "excalidraw", elements: [], archCanvas: { graph: { nodes: "nope" } } })),
+    ).toThrow(SceneFileError);
   });
 });

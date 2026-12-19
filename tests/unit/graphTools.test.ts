@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { graphTools, READ_SPAN_MAX_CHARS, READ_SPAN_MAX_LINES } from "../../src/graphTools.ts";
-import type { Graph } from "../../src/types.ts";
+import * as fc from "fast-check";
+import {
+  FIND_PATHS_MAX_HOPS,
+  graphTools,
+  READ_SPAN_MAX_CHARS,
+  READ_SPAN_MAX_LINES,
+} from "../../src/graphTools.ts";
+import type { Graph, GraphEdge, GraphNode } from "../../src/types.ts";
 
 const graph: Graph = {
   meta: { owner: "acme", repo: "demo", sha: "abc" },
@@ -106,4 +112,82 @@ describe("graphTools", () => {
   it("rejects a bad neighbor id", () => {
     expect(tools.neighbors({ nodeId: "missing", direction: "out" })).toEqual({ error: "unknown node" });
   });
+
+  it("returns only simple paths and finishes on random cyclic graphs", () => {
+    fc.assert(
+      fc.property(cyclicGraphArb, ({ graph, fromId, toId }) => {
+        const started = Date.now();
+        const result = graphTools(graph, {}).find_paths({ fromId, toId, maxHops: FIND_PATHS_MAX_HOPS });
+        expect(Date.now() - started).toBeLessThan(500);
+        expect("paths" in result).toBe(true);
+        if (!("paths" in result)) return;
+        const edges = new Map(graph.edges.map((edge) => [edge.id, edge]));
+        for (const path of result.paths) {
+          const seen = new Set<string>([fromId]);
+          let node = fromId;
+          for (const edgeId of path) {
+            const edge = edges.get(edgeId);
+            expect(edge?.from).toBe(node);
+            expect(seen.has(edge!.to)).toBe(false);
+            seen.add(edge!.to);
+            node = edge!.to;
+          }
+          expect(node).toBe(toId);
+        }
+      }),
+      { numRuns: 40 },
+    );
+  });
 });
+
+const cyclicGraphArb = fc
+  .integer({ min: 3, max: 8 })
+  .chain((count) =>
+    fc.record({
+      count: fc.constant(count),
+      edges: fc.array(fc.tuple(fc.integer({ min: 0, max: count - 1 }), fc.integer({ min: 0, max: count - 1 })), {
+        minLength: count,
+        maxLength: count * 3,
+      }),
+      from: fc.integer({ min: 0, max: count - 1 }),
+      to: fc.integer({ min: 0, max: count - 1 }),
+    }),
+  )
+  .map(({ count, edges, from, to }) => {
+    const nodes: GraphNode[] = Array.from({ length: count }, (_, i) => ({
+      id: `n${i}`,
+      kind: "module",
+      label: `n${i}`,
+      files: ["a.ts"],
+      evidence: [{ path: "a.ts", startLine: 1, endLine: 1, token: "n" }],
+    }));
+    const graphEdges: GraphEdge[] = [];
+    for (let i = 0; i < count; i += 1) {
+      graphEdges.push({
+        id: `cycle-${i}`,
+        from: `n${i}`,
+        to: `n${(i + 1) % count}`,
+        kind: "imports",
+        weight: 1,
+        evidence: [{ path: "a.ts", startLine: 1, endLine: 1, token: "n" }],
+      });
+    }
+    for (const [a, b] of edges) {
+      if (a === b) continue;
+      graphEdges.push({
+        id: `e${a}-${b}-${graphEdges.length}`,
+        from: `n${a}`,
+        to: `n${b}`,
+        kind: "imports",
+        weight: 1,
+        evidence: [{ path: "a.ts", startLine: 1, endLine: 1, token: "n" }],
+      });
+    }
+    const graph: Graph = {
+      meta: { owner: "acme", repo: "cycle", sha: "abc" },
+      nodes,
+      edges: graphEdges,
+      errors: [],
+    };
+    return { graph, fromId: `n${from}`, toId: `n${to}` };
+  });

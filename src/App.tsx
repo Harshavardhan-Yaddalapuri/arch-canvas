@@ -13,7 +13,7 @@ import { browserKeyStore } from "./keyStore.ts";
 import { createProvider, ProviderError } from "./provider.ts";
 import { graphTools } from "./graphTools.ts";
 import { runTrace } from "./runTrace.ts";
-import { exportScene, importScene } from "./sceneFile.ts";
+import { exportScene, importScene, SceneFileError } from "./sceneFile.ts";
 import { defaultModel, SettingsPanel, type SettingsValue } from "./SettingsPanel.tsx";
 import { TracePanel } from "./TracePanel.tsx";
 import type { ProviderKind, SourceCache, UnverifiedHop } from "./traceTypes.ts";
@@ -101,6 +101,7 @@ export function App() {
   const [unverified, setUnverified] = useState<UnverifiedHop[]>([]);
   const [animated, setAnimated] = useState<string[]>([]);
   const [canvasReady, setCanvasReady] = useState(false);
+  const [importError, setImportError] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -456,21 +457,26 @@ export function App() {
   }
 
   async function openSceneFile(file: File) {
-    const text = await file.text();
-    const restored = importScene(text);
-    importedScene.current = true;
-    previousScene.current = restored.elements;
-    setSceneEls(restored.elements);
-    if (restored.graph) {
-      const ready: LoadState = {
-        status: "ready",
-        label: `${restored.graph.meta.owner}/${restored.graph.meta.repo}`,
-        graph: restored.graph,
-        trimmed: [],
-        files: state.status === "ready" ? state.files : {},
-      };
-      lastReady.current = ready;
-      setState(ready);
+    try {
+      const text = await file.text();
+      const restored = importScene(text);
+      importedScene.current = true;
+      previousScene.current = restored.elements;
+      setSceneEls(restored.elements);
+      setImportError("");
+      if (restored.graph) {
+        const ready: LoadState = {
+          status: "ready",
+          label: `${restored.graph.meta.owner}/${restored.graph.meta.repo}`,
+          graph: restored.graph,
+          trimmed: [],
+          files: state.status === "ready" ? state.files : {},
+        };
+        lastReady.current = ready;
+        setState(ready);
+      }
+    } catch (err) {
+      setImportError(err instanceof SceneFileError ? err.message : "invalid excalidraw file");
     }
   }
 
@@ -537,6 +543,7 @@ export function App() {
           Re-derive in browser
         </button>
         <span data-testid="load-status">{state.status}</span>
+        <span data-testid="import-error">{importError}</span>
         <span data-testid="load-notice">{state.status === "ready" ? (state.notice ?? "") : ""}</span>
         <span data-testid="node-count">
           {state.status === "ready" ? String(state.graph.nodes.length) : "0"}
