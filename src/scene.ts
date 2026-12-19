@@ -12,7 +12,7 @@ export type SceneElement = {
   backgroundColor: string;
   fillStyle: string;
   label?: { text: string };
-  customData: { archId: string; archRole: "node" | "edge" | "group" };
+  customData: { archId: string; archRole: "node" | "edge" | "group"; traceHop?: number };
   startId?: string;
   endId?: string;
 };
@@ -89,7 +89,7 @@ export function graphToScene(
     const from = placed.get(fromId);
     const to = placed.get(toId);
     if (!from || !to) continue;
-    const archId = layout.nodes[edge.from] && layout.nodes[edge.to] ? edge.id : `edge:${edge.kind}:${fromId}->${toId}`;
+    const archId = sceneEdgeId(edge, layout);
     if (elements.some((el) => el.customData.archId === archId)) continue;
     const x = from.x + from.width;
     const y = from.y + from.height / 2;
@@ -110,6 +110,12 @@ export function graphToScene(
     });
   }
   return elements;
+}
+
+export function sceneEdgeId(edge: { id: string; from: string; to: string; kind: string }, layout: Layout): string {
+  const fromId = layout.nodes[edge.from] ? edge.from : remapCollapsed(edge.from, layout);
+  const toId = layout.nodes[edge.to] ? edge.to : remapCollapsed(edge.to, layout);
+  return layout.nodes[edge.from] && layout.nodes[edge.to] ? edge.id : `edge:${edge.kind}:${fromId}->${toId}`;
 }
 
 function remapCollapsed(nodeId: string, layout: Layout): string {

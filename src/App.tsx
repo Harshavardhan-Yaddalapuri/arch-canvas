@@ -1,6 +1,5 @@
-import { Excalidraw, convertToExcalidrawElements } from "@excalidraw/excalidraw";
-import "@excalidraw/excalidraw/index.css";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import type { convertToExcalidrawElements } from "@excalidraw/excalidraw";
 import { createRepoCache, type RepoCache } from "./cache.ts";
 import { githubBlobUrl } from "./github.ts";
 import { groupIds, layoutGraph } from "./layout.ts";
@@ -8,9 +7,26 @@ import { loadBundledGraph, loadManifest } from "./loadBundled.ts";
 import { graphFromLoaded } from "./loadRemote.ts";
 import { createLoader, LoaderError, type LoadProgress } from "./loader.ts";
 import { parseRepoUrl } from "./parseRepoUrl.ts";
-import { rederiveBundledGraph } from "./rederive.ts";
+import { rederiveBundledGraph, loadBundledSources } from "./rederive.ts";
 import { graphToScene, rememberPositions, sceneScope, type SceneElement } from "./scene.ts";
-import type { BundledRepoId, Graph, GraphEdge, GraphNode, Manifest, ManifestRepo } from "./types.ts";
+import { browserKeyStore } from "./keyStore.ts";
+import { createProvider, ProviderError } from "./provider.ts";
+import { graphTools } from "./graphTools.ts";
+import { runTrace } from "./runTrace.ts";
+import { exportScene, importScene } from "./sceneFile.ts";
+import { defaultModel, SettingsPanel, type SettingsValue } from "./SettingsPanel.tsx";
+import { TracePanel } from "./TracePanel.tsx";
+import type { ProviderKind, SourceCache, UnverifiedHop } from "./traceTypes.ts";
+import type { BundledRepoId, Graph, GraphEdge, GraphNode, Layout, Manifest, ManifestRepo } from "./types.ts";
+import { sceneEdgeId } from "./scene.ts";
+
+const Excalidraw = lazy(async () => {
+  const mod = await import("./canvasApi.ts");
+  convertElements = mod.convertToExcalidrawElements;
+  return { default: mod.Excalidraw };
+});
+
+let convertElements: typeof convertToExcalidrawElements | null = null;
 
 type LoadState =
   | { status: "idle" }
@@ -20,6 +36,7 @@ type LoadState =
       label: string;
       graph: Graph;
       trimmed: { path: string; reason: string }[];
+      files: SourceCache;
       notice?: string;
     }
   | { status: "error"; message: string };
@@ -54,7 +71,7 @@ export function App() {
   const loadGen = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
   const apiRef = useRef<{
-    updateScene: (scene: { elements: ReturnType<typeof convertToExcalidrawElements> }) => void;
+    updateScene: (scene: { elements: ReturnType<typeof toExcalidraw> }) => void;
     getSceneElements: () => readonly {
       customData?: Record<string, unknown>;
       x: number;
@@ -66,6 +83,24 @@ export function App() {
   } | null>(null);
   const [viewport, setViewport] = useState({ scrollX: 0, scrollY: 0, zoom: 1 });
   const lastReady = useRef<LoadState | null>(null);
+  const layoutRef = useRef<Layout | null>(null);
+  const importedScene = useRef(false);
+  const traceAbort = useRef<AbortController | null>(null);
+  const [settings, setSettings] = useState<SettingsValue>({
+    kind: "openai",
+    model: defaultModel("openai"),
+    baseUrl: "http://localhost:11434",
+    keyDraft: "",
+    remember: false,
+    hasKey: false,
+  });
+  const [question, setQuestion] = useState("");
+  const [traceRunning, setTraceRunning] = useState(false);
+  const [traceError, setTraceError] = useState("");
+  const [verifiedPath, setVerifiedPath] = useState<string[]>([]);
+  const [unverified, setUnverified] = useState<UnverifiedHop[]>([]);
+  const [animated, setAnimated] = useState<string[]>([]);
+  const [canvasReady, setCanvasReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -88,16 +123,54 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    if (!apiRef.current || sceneEls.length === 0) return;
+    void import("./canvasApi.ts").then((mod) => {
+      convertElements = mod.convertToExcalidrawElements;
+      setCanvasReady(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    const labelMenu = () => {
+      const menu = document.querySelector('[data-testid="main-menu-trigger"]');
+      if (menu && !menu.getAttribute("aria-label")) menu.setAttribute("aria-label", "canvas menu");
+    };
+    labelMenu();
+    const timer = window.setInterval(labelMenu, 500);
+    return () => window.clearInterval(timer);
+  }, [sceneEls]);
+
+  useEffect(() => {
+    const store = browserKeyStore();
+    const savedKind = sessionStorage.getItem("arch-canvas:provider");
+    const kind: ProviderKind =
+      savedKind === "openrouter" || savedKind === "openai" || savedKind === "anthropic" || savedKind === "ollama"
+        ? savedKind
+        : "openai";
+    setSettings({
+      kind,
+      model: sessionStorage.getItem("arch-canvas:model") ?? defaultModel(kind),
+      baseUrl: sessionStorage.getItem("arch-canvas:ollamaBase") ?? "http://localhost:11434",
+      keyDraft: "",
+      remember: store.remembered(),
+      hasKey: store.get() !== "",
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!apiRef.current || sceneEls.length === 0 || !canvasReady) return;
     apiRef.current.updateScene({
       elements: toExcalidraw(sceneEls),
     });
     apiRef.current.scrollToContent();
-  }, [sceneEls]);
+  }, [sceneEls, canvasReady]);
 
   useEffect(() => {
     if (state.status !== "ready") {
       setSceneEls([]);
+      return;
+    }
+    if (importedScene.current) {
+      importedScene.current = false;
       return;
     }
     let cancelled = false;
@@ -118,6 +191,7 @@ export function App() {
             sceneScope(graph),
           );
         }
+        layoutRef.current = next;
         const scene = graphToScene(graph, next, previousScene.current);
         previousScene.current = scene;
         setSceneEls(scene);
@@ -143,7 +217,7 @@ export function App() {
       const graph = await loadBundledGraph(id);
       if (gen !== loadGen.current) return;
       setCollapsed(new Set(groupIds(graph)));
-      const ready: LoadState = { status: "ready", label: id, graph, trimmed: [] };
+      const ready: LoadState = { status: "ready", label: id, graph, trimmed: [], files: {} };
       lastReady.current = ready;
       setState(ready);
     } catch (err) {
@@ -201,11 +275,14 @@ export function App() {
         loaded.emptySource ? "no supported source files" : "",
       ].filter((item) => item !== "");
       setCollapsed(new Set(groupIds(graph)));
+      const files: SourceCache = {};
+      for (const file of loaded.files) files[file.path] = file.source;
       const ready: LoadState = {
         status: "ready",
         label: `${loaded.owner}/${loaded.repo}`,
         graph,
         trimmed: loaded.trimmed,
+        files,
         notice: notices.join(". ") || undefined,
       };
       lastReady.current = ready;
@@ -235,18 +312,40 @@ export function App() {
       });
       if (result.equal) {
         setCollapsed(new Set(groupIds(result.graph)));
-        setState({ status: "ready", label: repo.id, graph: result.graph, trimmed: [] });
+        setState({ status: "ready", label: repo.id, graph: result.graph, trimmed: [], files: {} });
       }
     } catch (err) {
       setRederive({ status: "error", message: err instanceof Error ? err.message : String(err) });
     }
   }
 
-  const scene = useMemo(
-    () =>
-      toExcalidraw(sceneEls),
-    [sceneEls],
-  );
+  const painted = useMemo(() => {
+    if (animated.length === 0) return sceneEls;
+    const hops = new Map<string, number>();
+    animated.forEach((id, index) => {
+      hops.set(id, index + 1);
+      const edge = state.status === "ready" ? state.graph.edges.find((item) => item.id === id) : undefined;
+      if (edge && layoutRef.current) hops.set(sceneEdgeId(edge, layoutRef.current), index + 1);
+    });
+    return sceneEls.map((el) => {
+      const hop = hops.get(el.customData.archId);
+      if (!hop) return el;
+      return {
+        ...el,
+        strokeColor: "#e03131",
+        customData: { ...el.customData, traceHop: hop },
+      };
+    });
+  }, [sceneEls, animated, state]);
+
+  const scene = useMemo(() => toExcalidraw(painted), [painted, canvasReady]);
+
+  useEffect(() => {
+    if (!apiRef.current || painted.length === 0 || !canvasReady) return;
+    apiRef.current.updateScene({
+      elements: toExcalidraw(painted),
+    });
+  }, [painted, canvasReady]);
 
   const activeRepo =
     manifest && (state.status === "ready" || state.status === "loading")
@@ -254,6 +353,126 @@ export function App() {
       : undefined;
 
   const groups = state.status === "ready" ? groupIds(state.graph) : [];
+
+  function saveSettings() {
+    const store = browserKeyStore();
+    sessionStorage.setItem("arch-canvas:provider", settings.kind);
+    sessionStorage.setItem("arch-canvas:model", settings.model);
+    sessionStorage.setItem("arch-canvas:ollamaBase", settings.baseUrl);
+    store.remember(settings.remember);
+    if (settings.keyDraft !== "") store.set(settings.keyDraft);
+    setSettings((prev) => ({ ...prev, keyDraft: "", hasKey: store.get() !== "" || prev.kind === "ollama" }));
+  }
+
+  function forgetKey() {
+    browserKeyStore().forget();
+    setSettings((prev) => ({ ...prev, keyDraft: "", remember: false, hasKey: false }));
+  }
+
+  async function ensureSources(): Promise<SourceCache> {
+    if (state.status !== "ready") return {};
+    if (Object.keys(state.files).length > 0) return state.files;
+    if (!isRepoId(state.label)) return state.files;
+    const loaded = await loadBundledSources(state.label);
+    const files: SourceCache = {};
+    for (const file of loaded) files[file.path] = file.source;
+    setState((prev) => (prev.status === "ready" ? { ...prev, files } : prev));
+    return files;
+  }
+
+  async function runTraceAsk() {
+    if (state.status !== "ready") return;
+    const store = browserKeyStore();
+    const key = store.get();
+    const kind = savedProvider();
+    if (kind !== "ollama" && key === "") {
+      setTraceError("no key");
+      return;
+    }
+    traceAbort.current?.abort();
+    const controller = new AbortController();
+    traceAbort.current = controller;
+    setTraceRunning(true);
+    setTraceError("");
+    setVerifiedPath([]);
+    setUnverified([]);
+    setAnimated([]);
+    try {
+      const files = await ensureSources();
+      const kind = savedProvider();
+      const model = sessionStorage.getItem("arch-canvas:model") ?? defaultModel(kind);
+      const baseUrl = sessionStorage.getItem("arch-canvas:ollamaBase") ?? "http://localhost:11434";
+      const provider = createProvider(kind, {
+        fetch: globalThis.fetch.bind(globalThis),
+        baseUrl: kind === "ollama" ? baseUrl : undefined,
+        apiKey: key,
+        model,
+        signal: controller.signal,
+      });
+      const result = await runTrace({
+        provider,
+        tools: graphTools(state.graph, files),
+        graph: state.graph,
+        question,
+        maxTurns: 8,
+        signal: controller.signal,
+      });
+      if (result.error) {
+        setTraceError(formatTraceError(result.error.kind));
+        return;
+      }
+      setVerifiedPath(result.verifiedPath);
+      setUnverified(result.unverified);
+      for (let i = 0; i < result.verifiedPath.length; i += 1) {
+        if (controller.signal.aborted) break;
+        setAnimated(result.verifiedPath.slice(0, i + 1));
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+    } catch (err) {
+      if (err instanceof ProviderError) setTraceError(formatTraceError(err.kind === "unauthorized" ? "unauthorized" : err.kind === "rateLimited" ? "rateLimited" : "network"));
+      else setTraceError("network or CORS failure");
+    } finally {
+      setTraceRunning(false);
+    }
+  }
+
+  function cancelTrace() {
+    traceAbort.current?.abort();
+    setTraceRunning(false);
+    setTraceError("trace cancelled");
+  }
+
+  function downloadScene() {
+    if (state.status !== "ready") return;
+    const elements = sceneEls.length > 0 ? sceneEls : previousScene.current;
+    const json = exportScene({ elements, graph: state.graph });
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "arch-canvas.excalidraw";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function openSceneFile(file: File) {
+    const text = await file.text();
+    const restored = importScene(text);
+    importedScene.current = true;
+    previousScene.current = restored.elements;
+    setSceneEls(restored.elements);
+    if (restored.graph) {
+      const ready: LoadState = {
+        status: "ready",
+        label: `${restored.graph.meta.owner}/${restored.graph.meta.repo}`,
+        graph: restored.graph,
+        trimmed: [],
+        files: state.status === "ready" ? state.files : {},
+      };
+      lastReady.current = ready;
+      setState(ready);
+    }
+  }
 
   return (
     <div className="app">
@@ -291,6 +510,22 @@ export function App() {
         <button type="button" data-testid="clear-cache" onClick={() => void clearCache()}>
           Clear cache
         </button>
+        <button type="button" data-testid="export-scene" onClick={downloadScene}>
+          Export
+        </button>
+        <label>
+          Open
+          <input
+            aria-label="open excalidraw"
+            data-testid="import-scene"
+            type="file"
+            accept=".excalidraw,application/json"
+            onChange={(e) => {
+              const file = e.currentTarget.files?.[0];
+              if (file) void openSceneFile(file);
+            }}
+          />
+        </label>
         <button
           type="button"
           data-testid="rederive"
@@ -317,6 +552,18 @@ export function App() {
               : rederive.status}
         </span>
       </div>
+      <SettingsPanel value={settings} onChange={setSettings} onSave={saveSettings} onForget={forgetKey} />
+      <TracePanel
+        question={question}
+        onQuestion={setQuestion}
+        onTrace={() => void runTraceAsk()}
+        onCancel={cancelTrace}
+        running={traceRunning}
+        error={traceError}
+        verifiedPath={verifiedPath}
+        unverified={unverified}
+        animated={animated}
+      />
       {groups.length > 0 ? (
         <div className="groups" data-testid="group-bar">
           {groups.map((group) => {
@@ -343,8 +590,9 @@ export function App() {
         </div>
       ) : null}
       <div className="workspace">
-        <div className="canvas" data-testid="canvas">
-          {state.status === "ready" && sceneEls.length > 0 ? (
+        <div className="canvas" data-testid="canvas" data-trace-edges={animated.join(",")}>
+          {state.status === "ready" && sceneEls.length > 0 && canvasReady ? (
+            <Suspense fallback={<p>Loading canvas…</p>}>
             <Excalidraw
               key={`${state.label}:${state.graph.meta.sha}`}
               initialData={{ elements: scene }}
@@ -383,6 +631,7 @@ export function App() {
                         : el.customData?.archRole === "group"
                           ? "group"
                           : "node",
+                    traceHop: typeof el.customData?.traceHop === "number" ? el.customData.traceHop : undefined,
                   },
                 }));
                 if (state.status !== "ready") return;
@@ -398,6 +647,7 @@ export function App() {
                 }
               }}
             />
+            </Suspense>
           ) : (
             <p data-testid="load-error">{state.status === "error" ? state.message : "Loading map…"}</p>
           )}
@@ -559,7 +809,8 @@ function NodeList(props: {
 }
 
 function toExcalidraw(sceneEls: SceneElement[]) {
-  return convertToExcalidrawElements(
+  if (!convertElements) return [];
+  return convertElements(
     sceneEls.map((el) => ({
       type: el.type,
       id: el.id,
@@ -574,6 +825,23 @@ function toExcalidraw(sceneEls: SceneElement[]) {
         : {}),
     })),
   );
+}
+
+function savedProvider(): ProviderKind {
+  const saved = sessionStorage.getItem("arch-canvas:provider");
+  if (saved === "openrouter" || saved === "openai" || saved === "anthropic" || saved === "ollama") return saved;
+  return "openai";
+}
+
+function formatTraceError(kind: string): string {
+  if (kind === "noKey") return "no key";
+  if (kind === "unauthorized") return "provider rejected the key";
+  if (kind === "rateLimited") return "provider rate limit exceeded";
+  if (kind === "network") return "network or CORS failure";
+  if (kind === "malformedTool") return "malformed tool call";
+  if (kind === "turnCap") return "trace hit the turn cap";
+  if (kind === "cancelled") return "trace cancelled";
+  return kind;
 }
 
 function formatLoadError(err: unknown): string {
