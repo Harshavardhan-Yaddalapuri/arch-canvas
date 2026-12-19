@@ -1,6 +1,6 @@
 # Data formats
 
-arch-canvas has no database. Bundled files and in-memory objects use the shapes below.
+arch-canvas has no server database. Bundled files, in-memory objects, and IndexedDB use the shapes below.
 
 ```mermaid
 erDiagram
@@ -13,6 +13,8 @@ erDiagram
   EVIDENCE ||--|| SPAN : extends
   FILEFACTS ||--|{ SPAN : cites
   FILEFACTS }|--|| GRAPH : builds
+  SNAPSHOT ||--|{ SOURCEFILE : stores
+  SNAPSHOT ||--|| GRAPH : caches
 ```
 
 ## Span
@@ -85,6 +87,18 @@ Span plus `token: string`. Citation requires `token` on `startLine` as a whole t
 | queue | `queue:<name>` | queue or task name comes from source |
 | package | `package:<name>` | npm or PyPI package name |
 | edge | `edge:<kind>:<from>-><to>` | derived from endpoint ids and kind |
+| collapsed group | `group:<first-segment>` | first path segment of a module directory |
+
+## IndexedDB
+
+Database `arch-canvas`, version 1.
+
+| store | key | value | why |
+|---|---|---|---|
+| `snapshots` | `owner/repo@sha` | tree, files, graph, bytes, accessedAt, ref | one immutable commit is the cache unit |
+| `refs` | `owner/repo@ref` | sha | a repeated paste of the same branch or `HEAD` can skip GitHub |
+
+`snapshots` has no secondary index. Eviction scans all rows and drops the lowest `accessedAt`. The byte budget is 50000000.
 
 ## Manifest
 

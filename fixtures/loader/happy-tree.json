@@ -1,0 +1,10 @@
+{
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "truncated": false,
+  "tree": [
+    { "path": "src", "type": "tree", "sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+    { "path": "src/app.js", "type": "blob", "size": 42, "sha": "cccccccccccccccccccccccccccccccccccccccc" },
+    { "path": "README.md", "type": "blob", "size": 12, "sha": "dddddddddddddddddddddddddddddddddddddddd" },
+    { "path": "src/huge.js", "type": "blob", "size": 1000001, "sha": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" }
+  ]
+}

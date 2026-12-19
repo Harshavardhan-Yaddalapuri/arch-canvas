@@ -1,0 +1,5 @@
+{
+  "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "truncated": true,
+  "tree": [{ "path": "src/app.js", "type": "blob", "size": 42 }]
+}

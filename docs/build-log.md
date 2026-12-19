@@ -1,4 +1,4 @@
-# C1 build log
+# C2 build log
 
 ## Skill install
 
@@ -8,31 +8,30 @@
 
 ## Context7
 
-Context7 returned "Monthly quota exceeded" on the first resolve-library-id calls. Library APIs were checked from package docs and installed package source instead.
+Context7 returned "Monthly quota exceeded" on resolve-library-id. elkjs and GitHub tree API details were read from the elkjs README, GitHub REST docs, and installed package files.
 
-## Label independence
+## Caps
 
-Labels are written from the pinned source trees under `/tmp/bundled-src/` before `extract` or `buildGraph` is run on those four repos. Unit tests use small inline fixtures, not the bundled repos. After labels are committed, metrics compare graph edges to those labels. Labels are not edited to raise a score.
+- per file: 1,000,000 bytes
+- per repo: 12,000,000 source bytes or 800 kept files
+- fetch concurrency: 8
+- IndexedDB budget: 50,000,000 bytes
 
-## Metrics after C1.2
+## Cold mid-size timing
 
-From `metrics/latest.json` after `pnpm metrics`:
+Manual live load of `fastify/fastify` on 2026-12-19:
 
-- fastapi precision 1.000 recall 1.000 citation 1.000 determinism true labeled 83 declared files 17
-- hono precision 1.000 recall 1.000 citation 1.000 determinism true labeled 55 declared files 37
-- fastify precision 1.000 recall 1.000 citation 1.000 determinism true labeled 51 declared files 23
-- flask precision 1.000 recall 1.000 citation 1.000 determinism true labeled 71 declared files 16
-- overall precision 1.000 recall 1.000 citation 1.000 determinism true
+- SHA `af612e69ae7fcd8bdc797e53922dc11f9066e663`
+- kept files: 71
+- cold total: 6.223 s (fetch 6.004 s, parse 0.215 s)
+- date: 2026-12-19
 
-Scores use every labeled edge, including package edges. Labels were written from declared source files. They were not edited to raise a score after seeing extractor output.
+The shared collector keeps 71 files from that tree. CI does not call GitHub.
 
-## E2E switch timings
+## Dist
 
-Latest Playwright run: hono 93ms, fastify 27ms, flask 751ms, fastapi 35ms. An earlier run recorded hono 43ms, fastify 115ms, flask 271ms, fastapi 653ms. Both runs stayed under 3 s.
+`pnpm build` produced `dist/` at 8932000 bytes on this machine after prune.
 
-## Pinned SHAs
+## Audit
 
-- fastapi/full-stack-fastapi-template `a79cf1cd4c4b3884b24a9361844726736ae423fb` (MIT)
-- honojs/hono `aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6` (MIT)
-- fastify/fastify `af612e69ae7fcd8bdc797e53922dc11f9066e663` (MIT)
-- pallets/flask `49943b5a94413a530761350f04e896f76e8d620e` (BSD-3-Clause)
+`pnpm audit --prod --audit-level high` exited 0 and reported 1 low finding.

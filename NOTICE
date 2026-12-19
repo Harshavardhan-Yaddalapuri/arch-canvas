@@ -1,0 +1,6 @@
+arch-canvas
+
+elkjs 0.12.2
+License: EPL-2.0 OR GPL-3.0-or-later
+https://github.com/kieler/elkjs
+Used unmodified as a layout dependency.

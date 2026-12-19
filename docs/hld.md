@@ -1,6 +1,6 @@
-# arch-canvas C1 high-level design
+# arch-canvas C2 high-level design
 
-This is the C1 plan. C1 covers spec milestones M1 and M2: a static site that draws a bundled architecture map, plus the parser, extractors, and graph builder that produce that map.
+This is the C2 plan. C2 covers spec milestone M3: load a public GitHub repo from a pasted URL, cache it, lay the graph out with ELK, draw a hand-drawn Excalidraw scene, and inspect file:line evidence. C1 already ships bundled maps, the parser worker, extractors, and the graph builder.
 
 ## Problem and users
 
@@ -12,35 +12,38 @@ Users:
 - Reviewers checking what a change touches
 - OSS maintainers who keep architecture docs current
 
-C1 ships the first 30 seconds of the product: the page opens on a bundled map, a click shows file:line evidence, and switching bundled repos redraws the map. Public URL loading, ELK layout, and BYOK trace are later milestones.
+C2 adds the paste-a-URL path. The visitor pastes a public GitHub URL. The page resolves the ref to a commit SHA, fetches source, parses in the existing worker, lays the graph out, and draws the map. A second open of the same `owner/repo@sha` hits IndexedDB and makes 0 network calls.
 
 ## Requirements
 
-### Functional (C1)
+### Functional (C2)
 
-- Vite + React + TypeScript static site with pnpm
-- Excalidraw canvas
-- Bundled-repo picker for fastapi/full-stack-fastapi-template, honojs/hono, fastify/fastify, pallets/flask
-- URL bar present. It may say that public URLs arrive in C2
-- web-tree-sitter 0.27.3 in a Web Worker. Grammars load lazily. Wasm files are served from the static site
-- TS/JS and Python extractors that emit FileFacts with a Span on every fact
-- Graph builder: modules, import resolution, lifted module edges with counts, route/store/external/queue nodes, Evidence on every node and edge
-- Same input produces byte-identical graph JSON
-- Bundled graphs and trimmed source committed so the site makes 0 GitHub calls for bundled repos
-- Simple deterministic layout
-- Inspector with github.com file:line links at the pinned SHA
-- Page opens on the FastAPI template map
-- Hand labels and `pnpm metrics`
-- CI: install, lint, typecheck, unit, integration, Playwright e2e, build, metrics
+- URL bar accepts `owner/repo`, `https://github.com/owner/repo`, and `.../tree/<ref>`
+- Resolve the ref to a commit SHA and list the tree in at most 2 unauthenticated `api.github.com` calls per new repo
+- Fetch files by SHA from `cdn.jsdelivr.net/gh/owner/repo@sha/path`, with `raw.githubusercontent.com` fallback
+- Bound fetch concurrency
+- Filter to TS/JS/Python source with the same collector rules the bundle script uses, through one shared function
+- Per-file and per-repo size caps, with a trimmed notice
+- Typed errors for private or missing repos (404), rate limits (403/429 with reset time), truncated trees, oversized repos, and network failure
+- IndexedDB cache keyed by `owner/repo@sha` for tree, file bytes, and graph JSON
+- Second open of the same `owner/repo@sha` makes 0 network calls
+- Size-bounded LRU eviction and a clear-cache control
+- Parse loaded files in the existing worker and build the graph with the same builder
+- Progress for files fetched and files parsed
+- ELK.js layered layout with module groups, collapse and expand, deterministic for the same graph
+- Excalidraw scene generator, hand-drawn style, node and edge ids in `customData`
+- Regeneration keeps the user's manual moves of existing nodes
+- Inspector works for loaded repos and bundled repos. Links pin to the resolved SHA. The panel shows `prefixUnresolved` and trimmed or skipped-file notices
+- Bundled first diagram stays at or under 3 s
+- Mid-size public repo cold load target is 15 s on broadband. Measure once by hand. Never in CI
 
-### Non-functional (spec numbers)
+### Non-functional
 
-- Bundled diagram in <= 3 s
-- <= 2 GitHub API calls per new repo (C2 loader; C1 bundled path uses 0)
-- Lighthouse performance >= 85, accessibility >= 90 (measured on a deployed URL in a later milestone; C1 does not deploy)
-- $0 server spend
-- Deterministic output
-- Production build is a plain static `dist/` that deploys to Vercel Hobby or Cloudflare Pages with the build command only
+- <= 2 GitHub API calls per new repo
+- 0 GitHub, jsDelivr, or raw.githubusercontent.com requests for bundled repos
+- $0 server spend. No LLM key. No model calls
+- Production build is a plain static `dist/` under 10 MB
+- Fetched repo source is untrusted
 
 ## Architecture
 
@@ -48,83 +51,107 @@ C1 ships the first 30 seconds of the product: the page opens on a bundled map, a
 flowchart LR
   subgraph Browser
     UI[React app + URL bar + bundled picker]
+    L[repo loader]
+    IDB[(IndexedDB cache)]
     BA[bundled graph JSON + trimmed source]
     W[Web Worker: web-tree-sitter]
     X[extractors TS/JS + Python]
     G[graph builder]
-    Y[simple layout]
+    Y[ELK.js layout worker]
     S[scene generator]
     C[Excalidraw canvas]
     I[inspector]
   end
-  subgraph C2["later: C2"]
-    L[repo loader]
-    GH[api.github.com]
-    CDN[jsDelivr / raw.githubusercontent.com]
-    ELK[ELK.js layout]
-  end
+  GH[api.github.com: commit + tree]
+  CDN[cdn.jsdelivr.net]
+  RAW[raw.githubusercontent.com]
 
   UI --> BA
-  BA --> Y --> S --> C
+  UI --> L
+  L --> IDB
+  L --> GH
+  L --> CDN
+  L --> RAW
+  BA --> Y
+  L --> W --> X --> G --> Y --> S --> C
   C --> I
-  UI --> W --> X --> G --> Y
-  UI -. C2 .-> L
-  L -.-> GH
-  L -.-> CDN
 ```
 
-C1 draws committed graph JSON for first paint. The page then offers **Re-derive in browser**, which starts the parser worker, loads only the grammars for languages in that repo, and rebuilds the graph from the bundled source. The rebuilt bytes must match `graph.json`.
+Bundled repos still load committed graph JSON for first paint. Pasted URLs go through the loader. Both paths share layout, scene generation, and the inspector.
 
 ## Key decisions
 
 | Decision | Choice | Rejected |
 |---|---|---|
-| Hosting shape | Static `dist/` only | Any server parse or API |
-| Parser | web-tree-sitter 0.27.3, wasm from the site | CDN wasm, server parse |
-| Diagram source in C1 | Prebuilt bundled graphs for first paint, plus a browser re-derive | Parse bundled source in the browser before first paint |
-| Layout in C1 | Deterministic layered grid | ELK.js (C2). dagre unused |
-| Module grouping | Directory of the file. Root files use `.` | One node per file (too many nodes). First-segment grouping (too coarse for hono helpers) |
-| Bundle trim | Skip tests, docs, benchmarks, runtime-tests, perf-measures, build, hidden dirs, empty files, files over 1 MB. Keep flask examples | Shipping the full clone |
-| Import edges | File import resolved to a file, then lifted to module-to-module with a count | File-level edges on the canvas |
-| Evidence | Every node and edge carries spans. An edge with no evidence is dropped | Edges inferred from names alone |
-| Labels | `labels/<repo>.json`, written from source before extractor output for that repo | Tuning labels to extractor output |
-| Excalidraw | 0.18.1 with pnpm overrides nanoid@3=3.3.18, nanoid@>=4=5.1.16, lodash-es=4.18.1 so `pnpm audit --prod --audit-level high` passes | Leaving mermaid-to-excalidraw unpatched |
-| URL bar | Visible, disabled, copy says public URLs arrive in C2 | Hide the bar |
-| Skills | Installed under `.agents/` and gitignored | Commit skill libraries |
+| Hosting shape | Static `dist/` only | Zip proxy, server parse |
+| GitHub calls | One commit resolve, one recursive tree | Contents API per directory |
+| File bytes | jsDelivr by SHA, raw fallback | GitHub blobs API (counts against the API limit) |
+| Collector | Shared `keepCollectedFile` / `skipDirName` used by bundle and loader | Duplicate skip lists |
+| Cache | IndexedDB, key `owner/repo@sha`, LRU by byte size | localStorage, Cache API only |
+| Layout | elkjs layered, left to right, compound groups, elk-worker.min.js | Keep the C1 grid. dagre unused unless ELK fails to load |
+| Groups | First path segment of each module. Default collapsed | One node per file |
+| Scene | `graphToScene` writes Excalidraw elements with `customData.archId` | Keep skeleton-only drawing |
+| Manual moves | Match previous elements by `customData.archId` and keep `x`,`y` | Re-layout every node on expand |
+| Parse progress | One worker parse of the loaded files, with fetch progress during download | New worker protocol in this milestone |
+| Token | No visitor GitHub token in C2 | Optional token UI |
+| Skills | `.agents/` gitignored | Commit skill libraries |
 
 Ambiguity calls, simplest reading:
 
-- Labels live at `labels/<repo>.json` as the C1 brief says, not `fixtures/labels/`.
-- Citation validity requires the token on the span start line, or inside a recorded multi-line span. A span longer than 30 lines fails unless the fact is a definition.
-- Metrics precision and recall score every labeled edge, including package edges. A predicted edge counts when its evidence path is in the declared `files` list. `(from, to, kind)` is the key. `pnpm metrics` re-extracts each bundled repo from committed source in shuffled file order and compares bytes with `graph.json`.
-- `pnpm bundle` may use the network. CI does not run it.
-- Go extraction is out of C1.
-- ELK, collapse/expand, loader, BYOK, and export are out of C1.
+- Per-file cap is 1_000_000 bytes, matching the bundle collector. A larger file is skipped and listed in the trimmed notice.
+- Per-repo cap is 12_000_000 source bytes or 800 kept source files. Crossing either cap is the typed `oversized` error. The map does not draw a partial oversized repo.
+- Fetch concurrency is 8.
+- IndexedDB budget is 50_000_000 bytes. Eviction drops least-recently-used snapshots until the store is under budget.
+- A pasted URL with a branch or tag still resolves the SHA (1 or 2 API calls). After that, a cache hit for that SHA makes 0 further network calls. Pasting the same URL again uses a ref-to-SHA record so the second open of that URL also makes 0 network calls.
+- `layoutGraph(graph, collapsed)` returns a Promise because ELK is async. Tests await it.
+- Default view collapses every module group. Expand shows the modules in that group.
+- Group id is the first path segment of the module directory. Root modules use `.`.
+- `graphToScene` is the scene seam.
+- A 40-character hex ref is treated as a commit SHA. Resolve still calls the commits endpoint so a missing SHA is a 404.
+- `/tree/<ref>` takes the rest of the path as the ref, including slashes in branch names.
+- Zip proxy, visitor token, BYOK, and export stay out of C2.
+- Live mid-size timing is a manual measurement recorded in `docs/build-log.md`. CI never calls GitHub.
+
+## Load path
+
+1. `parseRepoUrl` turns the paste into `{owner, repo, ref?}`.
+2. Cache lookup by ref, then by `owner/repo@sha`.
+3. On miss: `GET /repos/{owner}/{repo}/commits/{ref}` (or `commits?per_page=1` when ref is omitted), then `GET /repos/{owner}/{repo}/git/trees/{sha}?recursive=1`.
+4. Filter the tree with the shared collector. Apply size caps.
+5. Fetch kept files with concurrency 8 from jsDelivr. On jsDelivr failure, fetch that file from raw.githubusercontent.com.
+6. Parse in the worker in batches. Build the graph. Store tree, files, and graph.
+7. Layout with ELK. Draw the scene. Inspector links use the resolved SHA.
 
 ## Scaling and failure modes
 
-- Visible nodes stay at or under 150 by grouping into modules. A repo that still exceeds the cap keeps the 150 nodes with the most evidence and records the cut in the graph meta.
-- Parse errors in one file do not stop the rest. The extractor emits no facts from that file. The path is listed in `graph.errors` and `graph.meta.skipped`.
+- Visible nodes stay at or under 150. Collapsed groups keep most repos under that cap. The graph builder still caps at 150 nodes by evidence count.
+- Parse errors in one file do not stop the rest. The path is listed in `graph.errors` and `graph.meta.skipped`.
+- Truncated GitHub tree: typed error. The loader does not draw a partial tree.
+- Rate limit: typed error that includes the reset time from `x-ratelimit-reset` when GitHub sends it.
+- jsDelivr miss: retry that file on raw.githubusercontent.com. If both fail, typed network error.
 - Worker crash: the UI shows the error and keeps the last good map.
-- Missing bundled asset: the UI shows a load error. It does not fall back to GitHub in C1.
-- Grammar wasm 404: parse fails closed with a typed worker error.
+- Cache quota or IndexedDB failure: load continues without cache. The UI can still draw.
+- ELK failure: fall back to the C1 grid so a map still appears. Record the fallback in the load status.
 
 ## Trust boundaries
 
-- Repo source is untrusted. The worker parses it with tree-sitter and never executes it.
+- Fetched repo source is untrusted. The worker parses it with tree-sitter and never executes it.
 - Bundled source is committed and treated as untrusted input to the same parser.
-- C1 has no keys. Future BYOK keys stay in the browser and never enter URLs, exports, or logs.
+- The loader talks only to `api.github.com`, `cdn.jsdelivr.net`, and `raw.githubusercontent.com`.
+- GitHub rate limits are a failure mode. The page shows the typed error. It does not retry in a loop.
+- C2 has no keys. Future BYOK keys stay in the browser and never enter URLs, exports, or logs.
 - The public site makes no model-provider requests.
 
 ## Test seams
 
-- `extract(lang, path, source): FileFacts`
-- `buildGraph(files, meta): Graph`
-- `graphToSkeletons(graph, layout)` is the only scene seam. The page converts those skeletons with Excalidraw.
-- Worker messages `{type:'parse', files}` to `{type:'facts'}` or `{type:'error'}`
-- `pnpm bundle` on a fixture dir with no network
-- Playwright against `vite preview` of `dist/`
+- `parseRepoUrl(input): {owner, repo, ref?} | {error}`
+- `createLoader(deps: {fetch, cache, now})` with `load(owner, repo, ref?, onProgress) -> Promise<LoadedRepo>`
+- `createRepoCache(idb)` with get/put/evict
+- `layoutGraph(graph, collapsed: Set<string>): Layout`
+- `graphToScene(graph, layout, previous?: ExcalidrawElement[])`
+- Recorded GitHub and CDN fixtures. No live GitHub in CI
+- Playwright against `vite preview` of `dist/`, with GitHub and jsDelivr mocked at the network layer
 
 ## Done predicate
 
-C1.2 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c1.2`. Precision and recall are reported. Citation validity below 100% or a graph determinism mismatch fails CI.
+C2 is done only when a fresh clone, the README quickstart, and the full suite pass, CI on the PR is green, and the merge commit is tagged `c2`.

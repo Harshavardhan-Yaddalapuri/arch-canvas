@@ -1,5 +1,13 @@
 # Changelog
 
+## C2
+
+- Paste a public GitHub URL to load a repo. The loader resolves the ref to a SHA, lists the tree, and fetches files by SHA.
+- IndexedDB cache keyed by `owner/repo@sha`. A second open of the same URL makes 0 network calls. Clear cache is on the toolbar.
+- ELK layered layout with collapsible module groups. Scene regeneration keeps manual moves of existing nodes.
+- Inspector links for loaded repos use the resolved SHA. Trimmed and skipped files show in the inspector.
+- Shared collector rules for the bundle script and the loader.
+
 ## C1.2
 
 - Metrics score every labeled edge, including package edges, against a declared file list.

@@ -1,6 +1,7 @@
 .agents/
 skills-lock.json
 public/wasm/
+public/elk-worker.min.js
 public/fonts/
 public/bundled/
 node_modules/
