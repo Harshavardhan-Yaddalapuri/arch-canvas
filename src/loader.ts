@@ -144,14 +144,23 @@ async function loadRepo(
   const files: { path: string; source: string }[] = [];
   const trimmed = [...selected.trimmed];
   let done = 0;
+  let fetchedBytes = 0;
+  let overCap = false;
   onProgress?.({ phase: "fetch", done, total: selected.kept.length });
   await mapPool(selected.kept, FETCH_CONCURRENCY, async (entry) => {
+    if (overCap) return;
     const source = await fetchFile(deps, owner, repo, sha, entry.path);
-    if (source.length > MAX_FILE_BYTES) {
+    const size = utf8Bytes(source);
+    if (size > MAX_FILE_BYTES) {
       trimmed.push({ path: entry.path, reason: "file-size" });
     } else if (source.trim() === "") {
       trimmed.push({ path: entry.path, reason: "empty" });
     } else {
+      fetchedBytes += size;
+      if (fetchedBytes > MAX_REPO_BYTES) {
+        overCap = true;
+        throw new LoaderError("oversized", "repository exceeds the source size cap");
+      }
       files.push({ path: entry.path, source });
     }
     done += 1;
@@ -164,7 +173,7 @@ async function loadRepo(
   let bytes = 0;
   for (const file of files) {
     fileMap[file.path] = file.source;
-    bytes += file.source.length;
+    bytes += utf8Bytes(file.source);
   }
   let cacheNotice: string | undefined;
   try {
@@ -363,7 +372,7 @@ async function fetchFile(
     const res = await timedFetch(deps, cdn);
     if (res.ok) return res.text();
   } catch (err) {
-    if (err instanceof LoaderError && (err.kind === "timeout" || err.kind === "aborted")) throw err;
+    if (err instanceof LoaderError && err.kind === "aborted") throw err;
   }
   const raw = `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${encoded}`;
   try {
@@ -432,4 +441,8 @@ function isSha(value: string): boolean {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
+}
+
+function utf8Bytes(source: string): number {
+  return new TextEncoder().encode(source).length;
 }

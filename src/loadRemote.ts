@@ -17,8 +17,9 @@ export async function graphFromLoaded(
   }
   onProgress?.({ phase: "parse", done: 0, total: loaded.files.length });
   const worker = parserWorker();
-  const facts = await parseInWorker(worker, loaded.files);
-  onProgress?.({ phase: "parse", done: loaded.files.length, total: loaded.files.length });
+  const facts = await parseInWorker(worker, loaded.files, (done, total) => {
+    onProgress?.({ phase: "parse", done, total });
+  });
   const prefixed = applyMountPrefixes(facts, loaded.files);
   const skipped = loaded.trimmed.map((item) => item.path);
   const meta: GraphMeta = {
@@ -28,7 +29,7 @@ export async function graphFromLoaded(
     skipped,
   };
   const graph = buildGraph(prefixed, meta, tsconfigFromFiles(loaded.files));
-  const bytes = loaded.files.reduce((sum, file) => sum + file.source.length, 0);
+  const bytes = loaded.files.reduce((sum, file) => sum + new TextEncoder().encode(file.source).length, 0);
   const files: Record<string, string> = {};
   for (const file of loaded.files) files[file.path] = file.source;
   try {
@@ -37,7 +38,7 @@ export async function graphFromLoaded(
       repo: loaded.repo,
       sha: loaded.sha,
       ref: loaded.ref,
-      tree: loaded.files.map((file) => ({ path: file.path, size: file.source.length })),
+      tree: loaded.files.map((file) => ({ path: file.path, size: new TextEncoder().encode(file.source).length })),
       files,
       graph,
       trimmed: loaded.trimmed,

@@ -9,8 +9,8 @@ import { graphFromLoaded } from "./loadRemote.ts";
 import { createLoader, LoaderError, type LoadProgress } from "./loader.ts";
 import { parseRepoUrl } from "./parseRepoUrl.ts";
 import { rederiveBundledGraph } from "./rederive.ts";
-import { graphToScene, rememberPositions, type SceneElement } from "./scene.ts";
-import type { BundledRepoId, Graph, GraphEdge, GraphNode, Layout, Manifest, ManifestRepo } from "./types.ts";
+import { graphToScene, rememberPositions, sceneScope, type SceneElement } from "./scene.ts";
+import type { BundledRepoId, Graph, GraphEdge, GraphNode, Manifest, ManifestRepo } from "./types.ts";
 
 type LoadState =
   | { status: "idle" }
@@ -48,7 +48,6 @@ export function App() {
   const [rederive, setRederive] = useState<RederiveState>({ status: "idle" });
   const [urlValue, setUrlValue] = useState("");
   const [progress, setProgress] = useState<LoadProgress | null>(null);
-  const [layout, setLayout] = useState<Layout>({ nodes: {} });
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const [sceneEls, setSceneEls] = useState<SceneElement[]>([]);
   const previousScene = useRef<SceneElement[]>([]);
@@ -63,7 +62,9 @@ export function App() {
       width: number;
       height: number;
     }[];
+    scrollToContent: () => void;
   } | null>(null);
+  const [viewport, setViewport] = useState({ scrollX: 0, scrollY: 0, zoom: 1 });
   const lastReady = useRef<LoadState | null>(null);
 
   useEffect(() => {
@@ -89,24 +90,13 @@ export function App() {
   useEffect(() => {
     if (!apiRef.current || sceneEls.length === 0) return;
     apiRef.current.updateScene({
-      elements: convertToExcalidrawElements(
-        sceneEls.map((el) => ({
-          type: el.type,
-          id: el.id,
-          x: el.x,
-          y: el.y,
-          width: el.width,
-          height: el.height,
-          label: el.label,
-          customData: el.customData,
-        })),
-      ),
+      elements: toExcalidraw(sceneEls),
     });
+    apiRef.current.scrollToContent();
   }, [sceneEls]);
 
   useEffect(() => {
     if (state.status !== "ready") {
-      setLayout({ nodes: {} });
       setSceneEls([]);
       return;
     }
@@ -115,7 +105,6 @@ export function App() {
     void layoutGraph(graph, collapsed)
       .then((next) => {
         if (cancelled) return;
-        setLayout(next);
         const live = apiRef.current?.getSceneElements() ?? [];
         if (live.length > 0) {
           rememberPositions(
@@ -126,6 +115,7 @@ export function App() {
               width: el.width,
               height: el.height,
             })),
+            sceneScope(graph),
           );
         }
         const scene = graphToScene(graph, next, previousScene.current);
@@ -164,14 +154,15 @@ export function App() {
 
   async function openUrl(raw: string) {
     const parsed = parseRepoUrl(raw);
+    abortRef.current?.abort();
+    const gen = ++loadGen.current;
     if ("error" in parsed) {
+      setProgress(null);
       setState({ status: "error", message: `invalid repository URL (${parsed.error})` });
       return;
     }
-    abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
-    const gen = ++loadGen.current;
     setSelected(null);
     setSelectedEdge(null);
     setRederive({ status: "idle" });
@@ -253,18 +244,7 @@ export function App() {
 
   const scene = useMemo(
     () =>
-      convertToExcalidrawElements(
-        sceneEls.map((el) => ({
-          type: el.type,
-          id: el.id,
-          x: el.x,
-          y: el.y,
-          width: el.width,
-          height: el.height,
-          label: el.label,
-          customData: el.customData,
-        })),
-      ),
+      toExcalidraw(sceneEls),
     [sceneEls],
   );
 
@@ -373,6 +353,17 @@ export function App() {
               }}
               zenModeEnabled
               onChange={(elements, appState) => {
+                setViewport((prev) =>
+                  prev.scrollX === appState.scrollX &&
+                  prev.scrollY === appState.scrollY &&
+                  prev.zoom === appState.zoom.value
+                    ? prev
+                    : {
+                        scrollX: appState.scrollX,
+                        scrollY: appState.scrollY,
+                        zoom: appState.zoom.value,
+                      },
+                );
                 previousScene.current = elements.map((el) => ({
                   id: el.id,
                   type: el.type === "arrow" ? "arrow" : "rectangle",
@@ -411,14 +402,23 @@ export function App() {
             <p data-testid="load-error">{state.status === "error" ? state.message : "Loading map…"}</p>
           )}
           {state.status === "ready"
-            ? Object.entries(layout.nodes).map(([id, box]) => (
+            ? sceneEls
+                .filter((el) => el.type === "rectangle")
+                .map((el) => {
+                const id = el.customData.archId;
+                return (
                 <button
                   key={id}
                   type="button"
                   className="canvas-hit"
                   data-testid={`canvas-hit-${id}`}
                   aria-label={`inspect ${id}`}
-                  style={{ left: box.x, top: box.y, width: box.w, height: box.h }}
+                  style={{
+                    left: (el.x + viewport.scrollX) * viewport.zoom,
+                    top: (el.y + viewport.scrollY) * viewport.zoom,
+                    width: el.width * viewport.zoom,
+                    height: el.height * viewport.zoom,
+                  }}
                   onClick={() => {
                     const node =
                       state.graph.nodes.find((n) => n.id === id) ??
@@ -431,7 +431,8 @@ export function App() {
                     }
                   }}
                 />
-              ))
+                );
+              })
             : null}
         </div>
         <aside className="inspector" data-testid="inspector">
@@ -554,6 +555,24 @@ function NodeList(props: {
         </div>
       ) : null}
     </div>
+  );
+}
+
+function toExcalidraw(sceneEls: SceneElement[]) {
+  return convertToExcalidrawElements(
+    sceneEls.map((el) => ({
+      type: el.type,
+      id: el.id,
+      x: el.x,
+      y: el.y,
+      width: el.width,
+      height: el.height,
+      label: el.label,
+      customData: el.customData,
+      ...(el.type === "arrow" && el.startId && el.endId
+        ? { start: { id: el.startId }, end: { id: el.endId } }
+        : {}),
+    })),
   );
 }
 

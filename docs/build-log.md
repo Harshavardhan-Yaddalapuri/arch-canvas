@@ -1,3 +1,7 @@
+# C2.2 build log
+
+Round-2 reviewer tests were ported from `verify-c2-r2` unchanged.
+
 # C2.1 build log
 
 ## Reviewer test change
