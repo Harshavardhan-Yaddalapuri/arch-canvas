@@ -96,7 +96,7 @@ async function ollamaChat(deps: ProviderDeps, messages: ChatMessage[], tools: To
   const base = (deps.baseUrl ?? DEFAULT_BASE.ollama).replace(/\/$/, "");
   const body = {
     model: deps.model,
-    messages: messages.map(openaiMessage),
+    messages: messages.map(ollamaMessage),
     tools: tools.map((tool) => ({
       type: "function",
       function: {
@@ -162,14 +162,42 @@ function openaiMessage(message: ChatMessage): Record<string, unknown> {
   return { role: message.role, content: message.content };
 }
 
+function ollamaMessage(message: ChatMessage): Record<string, unknown> {
+  if (message.role === "tool") {
+    return {
+      role: "tool",
+      tool_name: message.name ?? "",
+      content: message.content,
+    };
+  }
+  if (message.role === "assistant" && message.toolCalls && message.toolCalls.length > 0) {
+    return {
+      role: "assistant",
+      content: message.content || "",
+      tool_calls: message.toolCalls.map((call) => ({
+        type: "function",
+        function: { name: call.name, arguments: call.arguments ?? {} },
+      })),
+    };
+  }
+  return { role: message.role, content: message.content };
+}
+
 function anthropicMessages(messages: ChatMessage[]): Record<string, unknown>[] {
   const out: Record<string, unknown>[] = [];
-  for (const message of messages) {
+  let index = 0;
+  while (index < messages.length) {
+    const message = messages[index];
+    if (!message) break;
     if (message.role === "tool") {
-      out.push({
-        role: "user",
-        content: [{ type: "tool_result", tool_use_id: message.toolCallId, content: message.content }],
-      });
+      const content: Record<string, unknown>[] = [];
+      while (index < messages.length && messages[index]?.role === "tool") {
+        const tool = messages[index];
+        if (!tool) break;
+        content.push({ type: "tool_result", tool_use_id: tool.toolCallId, content: tool.content });
+        index += 1;
+      }
+      out.push({ role: "user", content });
       continue;
     }
     if (message.role === "assistant" && message.toolCalls && message.toolCalls.length > 0) {
@@ -182,9 +210,11 @@ function anthropicMessages(messages: ChatMessage[]): Record<string, unknown>[] {
           input: call.arguments ?? {},
         })),
       });
+      index += 1;
       continue;
     }
     out.push({ role: message.role === "assistant" ? "assistant" : "user", content: message.content });
+    index += 1;
   }
   return out;
 }

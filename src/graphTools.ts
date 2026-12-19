@@ -4,6 +4,8 @@ import type { SourceCache } from "./traceTypes.ts";
 export const READ_SPAN_MAX_LINES = 40;
 export const READ_SPAN_MAX_CHARS = 4000;
 export const FIND_PATHS_MAX_HOPS = 8;
+export const FIND_PATHS_MAX_RESULTS = 8;
+export const FIND_PATHS_MAX_STATES = 4096;
 
 export type GraphTools = {
   find_nodes(args: { query: string }): GraphNode[];
@@ -122,15 +124,26 @@ export function graphTools(graph: Graph, sourceCache: SourceCache): GraphTools {
         outgoing.set(edge.from, list);
       }
       const paths: string[][] = [];
-      const queue: { node: string; path: string[] }[] = [{ node: args.fromId, path: [] }];
-      while (queue.length > 0 && paths.length < 8) {
+      const queue: { node: string; path: string[]; visited: Set<string> }[] = [
+        { node: args.fromId, path: [], visited: new Set([args.fromId]) },
+      ];
+      let explored = 0;
+      while (queue.length > 0 && paths.length < FIND_PATHS_MAX_RESULTS && explored < FIND_PATHS_MAX_STATES) {
         const current = queue.shift();
         if (!current) break;
+        explored += 1;
         if (current.path.length >= maxHops) continue;
         for (const edge of outgoing.get(current.node) ?? []) {
+          if (current.visited.has(edge.to)) continue;
           const nextPath = [...current.path, edge.id];
-          if (edge.to === args.toId) paths.push(nextPath);
-          else queue.push({ node: edge.to, path: nextPath });
+          if (edge.to === args.toId) {
+            paths.push(nextPath);
+            if (paths.length >= FIND_PATHS_MAX_RESULTS) break;
+            continue;
+          }
+          const visited = new Set(current.visited);
+          visited.add(edge.to);
+          queue.push({ node: edge.to, path: nextPath, visited });
         }
       }
       return { paths };

@@ -8,6 +8,7 @@ export function validatePath(
   const byId = new Map(graph.edges.map((edge) => [edge.id, edge]));
   const verifiedPath: string[] = [];
   const unverified: UnverifiedHop[] = [];
+  let previousTo: string | undefined;
   for (const edgeId of edgeIds) {
     const edge = byId.get(edgeId);
     if (!edge) {
@@ -18,7 +19,12 @@ export function validatePath(
       unverified.push({ edgeId, reason: "missing evidence" });
       continue;
     }
+    if (previousTo !== undefined && edge.from !== previousTo) {
+      unverified.push({ edgeId, reason: "disconnected hop" });
+      continue;
+    }
     verifiedPath.push(edgeId);
+    previousTo = edge.to;
   }
   return { verifiedPath, unverified };
 }

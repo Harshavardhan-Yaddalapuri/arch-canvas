@@ -41,7 +41,9 @@ Local Ollama must allow this page origin. Set `OLLAMA_ORIGINS` to the site origi
 
 Export writes `arch-canvas.excalidraw`. Open restores the scene and inspector mapping.
 
-`pnpm trace-eval:mock` scores 20 labeled questions against a scripted model. A real provider run uses `ARCH_CANVAS_PROVIDER`, `ARCH_CANVAS_MODEL`, and `ARCH_CANVAS_API_KEY` on your machine. The real accuracy number is not yet measured.
+`pnpm trace-eval:mock` runs 20 labeled questions through the trace loop with a scripted mock. The mock calls `find_nodes` and `find_paths` and builds its answer from those tool results. The mock score proves the harness. It does not measure tracing accuracy. A real provider run uses `ARCH_CANVAS_PROVIDER`, `ARCH_CANVAS_MODEL`, and `ARCH_CANVAS_API_KEY` on your machine. The real accuracy number is not yet measured.
+
+The production build writes the same Content-Security-Policy into the HTML meta tag, `dist/vercel.json`, and `dist/_headers`.
 
 ## Limits
 
@@ -56,6 +58,8 @@ Export writes `arch-canvas.excalidraw`. Open restores the scene and inspector ma
 | trace turns | 8 |
 | `read_span` | 40 lines and 4000 characters |
 | `find_paths` hops | 8 |
+| `find_paths` results | 8 |
+| `find_paths` explored states | 4096 |
 
 Private or missing repos show `repository is private or missing`. Rate limits show the reset time when GitHub sends `x-ratelimit-reset`. Trace errors are `no key`, `provider rejected the key`, `provider rate limit exceeded`, `network or CORS failure`, `malformed tool call`, and `trace hit the turn cap`.
 
@@ -79,12 +83,12 @@ C1.2 targets are precision >= 0.90 and recall >= 0.80. Scores use every labeled 
 | cold loader fetch `fastify/fastify` at `af612e69ae7fcd8bdc797e53922dc11f9066e663`, 71 kept files | 441 ms | 2026-12-19 |
 | cold loader fetch `Automattic/mongoose` at `d98b403645b17ac98efaf4d7f1ba39a60655a3c8`, 323 kept files | 1000 ms | 2026-12-19 |
 | GitHub API calls per new repo | 2 for a branch, 1 for a full SHA | 2026-12-19 |
-| `dist/` bytes | 8958379 | 2026-12-19 |
-| Lighthouse mobile, `vite preview` of `dist` | performance 88, accessibility 100, best practices 100 | 2026-12-19 |
-| mock trace eval | 20/20 | 2026-12-19 |
+| `dist/` bytes | 8960707 | 2026-12-19 |
+| Lighthouse mobile, `vite preview` of `dist` | performance 99, accessibility 100, best practices 100 | 2026-12-19 |
+| mock trace eval | 20/20 exact. This score proves the harness, not tracing accuracy | 2026-12-19 |
 | real trace accuracy | not yet measured |  |
 
-Cold loads are one run each from this machine. CI does not call GitHub. Lighthouse ran with Lighthouse 12.8.2 against `vite preview` on `http://127.0.0.1:4173`.
+Cold loads are one run each from this machine. CI does not call GitHub. Lighthouse 12.8.2 ran three times on 2026-12-19 against `vite preview` on `http://127.0.0.1:4173`. All three runs scored performance 99, accessibility 100, and best practices 100. An earlier C3 review on the same date saw performance 87, then 98, then 96.
 
 ## Docs
 

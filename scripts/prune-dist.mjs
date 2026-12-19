@@ -35,6 +35,7 @@ for (const name of readdirSync(assets)) {
 }
 
 gzipBundledSources(join(dist, "bundled"));
+writeFileSync(join(dist, "vercel.json"), readFileSync(join(process.cwd(), "vercel.json")));
 
 function gzipBundledSources(dir) {
   if (!statSync(dir, { throwIfNoEntry: false })) return;

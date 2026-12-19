@@ -1,6 +1,6 @@
-# arch-canvas C3 high-level design
+# arch-canvas C3.1 high-level design
 
-This is the C3 plan. C3 covers spec milestone M4: BYOK trace a flow, `.excalidraw` export and reopen, metrics in the README, and a local Lighthouse run. C1 and C2 already ship bundled maps, the parser, the graph builder, public URL loading, ELK layout, and the inspector.
+This is the C3.1 plan. C3 covers spec milestone M4: BYOK trace a flow, `.excalidraw` export and reopen, metrics in the README, and a local Lighthouse run. C3.1 fixes the review defects in the Anthropic tool-result shape, `find_paths` cycle bounds, path-chain checks, mock eval, import errors, and CSP headers. C1 and C2 already ship bundled maps, the parser, the graph builder, public URL loading, ELK layout, and the inspector.
 
 ## Problem and users
 
@@ -88,18 +88,23 @@ Bundled maps and pasted URLs still draw with 0 model calls. Trace starts only af
 | Loop | `runTrace` with injected provider and tools | UI-owned turn loop |
 | Path filter | Pure `validatePath` | Trust model edge ids |
 | Export | `exportScene` / `importScene` over Excalidraw JSON | PNG or Mermaid in this milestone |
-| CSP | `<meta http-equiv="Content-Security-Policy">` in `index.html` | `vercel.json` or `_headers`, because this run does not deploy |
+| CSP | Meta tag plus `vercel.json` and `public/_headers` | Header-only CSP, because a static preview still needs the meta tag |
 | Skills | `.agents/` gitignored | Commit skill libraries |
 
 Ambiguity calls, simplest reading:
 
-- CSP ships as a meta tag. `connect-src` allows `'self'`, `https://api.github.com`, `https://cdn.jsdelivr.net`, `https://raw.githubusercontent.com`, `https://openrouter.ai`, `https://api.openai.com`, `https://api.anthropic.com`, `http://localhost:*`, `http://127.0.0.1:*`, `https://localhost:*`, and `https://127.0.0.1:*`. `font-src` allows `'self'`, `data:`, and `https://esm.sh` because Excalidraw falls back to that host for Xiaolai, and shipping Xiaolai would push `dist/` over 10 MB.
-- The boot script moves from inline HTML to `/boot.js` so `script-src 'self'` holds. `style-src` keeps `'unsafe-inline'` because Excalidraw injects style tags. `worker-src` allows `'self'` and `blob:`. `script-src` also allows `'wasm-unsafe-eval'` for tree-sitter.
+- CSP ships as a meta tag in `index.html`, as a `Content-Security-Policy` header in `vercel.json`, and as the same header in `public/_headers`. The three strings match. `connect-src` allows `'self'`, `https://api.github.com`, `https://cdn.jsdelivr.net`, `https://raw.githubusercontent.com`, `https://openrouter.ai`, `https://api.openai.com`, `https://api.anthropic.com`, `http://localhost:*`, `http://127.0.0.1:*`, `https://localhost:*`, and `https://127.0.0.1:*`. `font-src` allows `'self'`, `data:`, and `https://esm.sh` because Excalidraw falls back to that host for Xiaolai, and shipping Xiaolai would push `dist/` over 10 MB.
+- Production HTML loads the hashed module from `/assets/`. There is no `/boot.js`. `script-src 'self'` holds because the page has no inline script. `style-src` keeps `'unsafe-inline'` because Excalidraw injects style tags. `worker-src` allows `'self'` and `blob:`. `script-src` also allows `'wasm-unsafe-eval'` for tree-sitter.
 - Default models: OpenRouter `openai/gpt-4o-mini`, OpenAI `gpt-4o-mini`, Anthropic `claude-3-5-haiku-latest`, Ollama `llama3.2`.
 - Ollama needs no key. OpenRouter, OpenAI, and Anthropic refuse to start a trace with an empty key.
-- Turn cap is 8. `read_span` returns at most 40 lines and 4000 characters. `find_paths` caps `maxHops` at 8.
+- Turn cap is 8. `read_span` returns at most 40 lines and 4000 characters. `find_paths` caps `maxHops` at 8, returns at most 8 paths, and explores at most 4096 states. Each path keeps a visited set, so a path never repeats a node.
+- Anthropic follow-up turns put every `tool_result` for one assistant `tool_use` turn in one user message, in call order.
+- Ollama tool results include `tool_name`.
 - The model returns JSON `{"path":[edge ids],"unverified":[{"from","to"}]}`. Unknown edge ids and asserted hops with no graph edge become unverified and are not drawn.
 - A remaining edge with empty evidence is unverified.
+- `validatePath` keeps a connected chain. Each kept hop starts where the previous kept hop ended. A real evidenced edge that does not continue that chain is unverified and is not drawn.
+- The mock eval provider calls `find_nodes` and `find_paths` through `runTrace` and builds its answer from those tool results. A mock score proves the harness, not tracing accuracy.
+- A malformed or hostile `.excalidraw` file shows `invalid excalidraw file` and leaves the current map ready.
 - Trace animation paints one verified hop every 250 ms and marks those elements with `customData.traceHop`.
 - Bundled source loads on the first trace of that map, from the same origin. First paint still fetches graph JSON only.
 - Export writes Excalidraw JSON with `customData.archId` and an `archCanvas.graph` field so reopen can restore inspector mapping. The key is absent.
@@ -115,7 +120,7 @@ Ambiguity calls, simplest reading:
 2. Visitor asks a question and presses Trace.
 3. `runTrace` calls the provider with the five read-only tools.
 4. Tool results come from the current graph and cached source.
-5. The model returns edge ids. `validatePath` keeps graph edges with evidence.
+5. The model returns edge ids. `validatePath` keeps graph edges with evidence that form one connected chain.
 6. The canvas animates verified hops. Unverified hops list beside the ask box.
 
 ## Trust boundaries

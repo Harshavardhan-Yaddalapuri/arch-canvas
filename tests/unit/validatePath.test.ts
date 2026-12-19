@@ -56,6 +56,37 @@ describe("validatePath", () => {
     ]);
   });
 
+  it("keeps a connected evidenced walk", () => {
+    const connected: Graph = {
+      ...graph,
+      nodes: [
+        ...graph.nodes,
+        {
+          id: "route:POST /login",
+          kind: "route",
+          label: "POST /login",
+          files: ["src/a.ts"],
+          evidence: [{ path: "src/a.ts", startLine: 3, endLine: 3, token: "/login" }],
+        },
+      ],
+      edges: [
+        ...graph.edges,
+        {
+          id: "edge:handles:module:src->route:POST /login",
+          from: "module:src",
+          to: "route:POST /login",
+          kind: "handles",
+          weight: 1,
+          evidence: [{ path: "src/a.ts", startLine: 3, endLine: 3, token: "/login" }],
+        },
+      ],
+    };
+    const result = validatePath(connected, [
+      "edge:handles:module:src->route:POST /login",
+    ]);
+    expect(result.verifiedPath).toEqual(["edge:handles:module:src->route:POST /login"]);
+  });
+
   it("always returns a subset of graph edges and keeps relative order", () => {
     const ids = graph.edges.map((edge) => edge.id);
     fc.assert(

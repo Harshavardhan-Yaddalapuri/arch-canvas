@@ -6,6 +6,15 @@ export type SceneFile = {
   graph?: Graph;
 };
 
+export class SceneFileError extends Error {
+  readonly kind = "invalidScene" as const;
+
+  constructor(message = "invalid excalidraw file") {
+    super(message);
+    this.name = "SceneFileError";
+  }
+}
+
 export function exportScene(scene: { elements: SceneElement[]; graph: Graph }): string {
   const payload = {
     type: "excalidraw",
@@ -50,12 +59,18 @@ export function exportScene(scene: { elements: SceneElement[]; graph: Graph }): 
 }
 
 export function importScene(json: string): SceneFile {
-  const parsed = JSON.parse(json) as unknown;
-  if (!parsed || typeof parsed !== "object") throw new Error("invalid excalidraw file");
-  const rec = parsed as { type?: unknown; elements?: unknown; archCanvas?: { graph?: Graph } };
-  if (rec.type !== "excalidraw" || !Array.isArray(rec.elements)) {
-    throw new Error("invalid excalidraw file");
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(json) as unknown;
+  } catch {
+    throw new SceneFileError();
   }
+  if (!parsed || typeof parsed !== "object") throw new SceneFileError();
+  const rec = parsed as { type?: unknown; elements?: unknown; archCanvas?: { graph?: unknown } };
+  if (rec.type !== "excalidraw" || !Array.isArray(rec.elements)) {
+    throw new SceneFileError();
+  }
+  const graph = rec.archCanvas?.graph === undefined ? undefined : parseGraph(rec.archCanvas.graph);
   const elements: SceneElement[] = [];
   for (const item of rec.elements) {
     if (!item || typeof item !== "object") continue;
@@ -82,7 +97,33 @@ export function importScene(json: string): SceneFile {
       ...(bindingId(el.endBinding) ? { endId: bindingId(el.endBinding) } : {}),
     });
   }
-  return { elements, graph: rec.archCanvas?.graph };
+  return { elements, graph };
+}
+
+function parseGraph(value: unknown): Graph {
+  if (!value || typeof value !== "object") throw new SceneFileError();
+  const rec = value as { meta?: unknown; nodes?: unknown; edges?: unknown; errors?: unknown };
+  if (!rec.meta || typeof rec.meta !== "object") throw new SceneFileError();
+  const meta = rec.meta as { owner?: unknown; repo?: unknown; sha?: unknown };
+  if (typeof meta.owner !== "string" || typeof meta.repo !== "string" || typeof meta.sha !== "string") {
+    throw new SceneFileError();
+  }
+  if (!Array.isArray(rec.nodes) || !Array.isArray(rec.edges) || !Array.isArray(rec.errors)) {
+    throw new SceneFileError();
+  }
+  for (const node of rec.nodes) {
+    if (!node || typeof node !== "object" || typeof (node as { id?: unknown }).id !== "string") {
+      throw new SceneFileError();
+    }
+  }
+  for (const edge of rec.edges) {
+    if (!edge || typeof edge !== "object") throw new SceneFileError();
+    const item = edge as { id?: unknown; from?: unknown; to?: unknown };
+    if (typeof item.id !== "string" || typeof item.from !== "string" || typeof item.to !== "string") {
+      throw new SceneFileError();
+    }
+  }
+  return value as Graph;
 }
 
 function bindingId(value: unknown): string | undefined {

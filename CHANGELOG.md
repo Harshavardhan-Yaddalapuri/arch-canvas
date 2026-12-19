@@ -1,5 +1,15 @@
 # Changelog
 
+## C3.1
+
+- Anthropic follow-up turns put every `tool_result` for one assistant tool-use turn in one user message.
+- `find_paths` walks simple paths only, caps hops, results, and explored states, and returns quickly when the target is unreachable on a cyclic graph.
+- `validatePath` keeps only a connected chain of evidenced edges.
+- The mock eval provider drives the real tool loop and builds its answer from tool results.
+- A malformed `.excalidraw` import shows a typed error and does not throw an uncaught page error.
+- CSP ships as a meta tag and as response-header files for Vercel and Cloudflare Pages.
+- Ollama tool results include `tool_name`.
+
 ## C3
 
 - Provider settings store a visitor key in `sessionStorage` by default. Remember writes `localStorage`. Forget key clears both.
