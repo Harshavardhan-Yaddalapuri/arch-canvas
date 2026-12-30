@@ -100,6 +100,8 @@ code, pre { font-family: var(--code); }
 .canvas[data-drawing="false"] .excalidraw .App-toolbar-container,
 .canvas[data-drawing="false"] .excalidraw .App-menu_top,
 .canvas .excalidraw .help-icon { display: none; }
+/* On a narrow map Excalidraw swaps its tools for a bar across the bottom, which would cover the boxes while you read. */
+.canvas[data-drawing="false"] .App-bottom-bar { display: none; }
 .canvas-hit { position: absolute; z-index: 5; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 10px; }
 .canvas-hit[data-frame="true"] { z-index: 4; }
 .canvas-hit:hover { box-shadow: 0 0 0 2px var(--shell); }
