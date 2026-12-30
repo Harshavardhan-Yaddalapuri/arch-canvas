@@ -16,6 +16,12 @@ importers:
       '@excalidraw/excalidraw':
         specifier: 0.18.1
         version: 0.18.1(@types/react-dom@18.3.7(@types/react@18.3.27))(@types/react@18.3.27)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@fontsource-variable/jetbrains-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource-variable/onest':
+        specifier: ^6.0.2
+        version: 6.0.2
       elkjs:
         specifier: 0.12.2
         version: 0.12.2
@@ -378,6 +384,12 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource-variable/jetbrains-mono@6.0.2':
+    resolution: {integrity: sha512-ZtMKYw/1Ls+hGmccjoLraPvM+sYCSMZx5A57ULC6aQJ+ppp1QWZGbas/7rz6a9FOJb6f/FvQBf3rKf/N90eWxw==}
+
+  '@fontsource-variable/onest@6.0.2':
+    resolution: {integrity: sha512-Nd8rXBzMcf6UeK+E5qDEqp+bFKdRtOkG7LTANnBTfZk+v+9/E22Wa40QWSOp8EwEyX3s12qZRwJ4DsBopnEQSA==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2487,6 +2499,10 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
 
   '@floating-ui/utils@0.2.13': {}
+
+  '@fontsource-variable/jetbrains-mono@6.0.2': {}
+
+  '@fontsource-variable/onest@6.0.2': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

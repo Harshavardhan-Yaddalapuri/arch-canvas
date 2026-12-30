@@ -1,4 +1,4 @@
-import type { Graph, Layout } from "./types.ts";
+import type { Graph, Layout, NodeKind } from "./types.ts";
 
 export type SceneElement = {
   id: string;
@@ -18,6 +18,19 @@ export type SceneElement = {
 };
 
 type Box = { x: number; y: number; width: number; height: number };
+
+/** Box colour by what the part is. The sidebar's key uses the same values. */
+export const KIND_FILL: Record<NodeKind, string> = {
+  module: "#cfeadd",
+  route: "#ffe08a",
+  store: "#ffc9b8",
+  external: "#c9dcff",
+  queue: "#e6d3f5",
+  package: "#eceeed",
+};
+const FRAME_FILL = "#f1f8f4";
+const INK = "#12332b";
+const LINE = "#6f8f85";
 
 const positionStores = new Map<string, Map<string, Box>>();
 let activeScope = "";
@@ -74,9 +87,9 @@ export function graphToScene(
       width: kept ? kept.width : box.w,
       height: kept ? kept.height : box.h,
       roughness: 1,
-      strokeColor: "#1e1e1e",
-      backgroundColor: isGroup ? "#fff3bf" : "#ffffff",
-      fillStyle: "hachure",
+      strokeColor: INK,
+      backgroundColor: id.startsWith("frame:") ? FRAME_FILL : KIND_FILL[node?.kind ?? "module"],
+      fillStyle: "solid",
       label: { text: node?.label ?? id.replace(/^group:/, "").replace(/^frame:/, "") },
       customData: { archId: id, archRole: isGroup ? "group" : "node" },
     };
@@ -88,7 +101,7 @@ export function graphToScene(
     const toId = layout.nodes[edge.to] ? edge.to : remapCollapsed(edge.to, layout);
     const from = placed.get(fromId);
     const to = placed.get(toId);
-    if (!from || !to) continue;
+    if (!from || !to || from === to) continue;
     const archId = sceneEdgeId(edge, layout);
     if (elements.some((el) => el.customData.archId === archId)) continue;
     const x = from.x + from.width;
@@ -101,7 +114,7 @@ export function graphToScene(
       width: to.x - x,
       height: to.y + to.height / 2 - y,
       roughness: 1,
-      strokeColor: "#1e1e1e",
+      strokeColor: LINE,
       backgroundColor: "transparent",
       fillStyle: "hachure",
       customData: { archId, archRole: "edge" },

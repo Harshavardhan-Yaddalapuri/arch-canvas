@@ -1,14 +1,15 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { convertToExcalidrawElements } from "@excalidraw/excalidraw";
 import { createRepoCache, type RepoCache } from "./cache.ts";
-import { githubBlobUrl } from "./github.ts";
 import { groupIds, layoutGraph } from "./layout.ts";
 import { loadBundledGraph, loadManifest } from "./loadBundled.ts";
 import { graphFromLoaded } from "./loadRemote.ts";
 import { createLoader, LoaderError, type LoadProgress } from "./loader.ts";
 import { parseRepoUrl } from "./parseRepoUrl.ts";
 import { rederiveBundledGraph, loadBundledSources } from "./rederive.ts";
-import { graphToScene, rememberPositions, sceneScope, type SceneElement } from "./scene.ts";
+import { graphToScene, KIND_FILL, rememberPositions, sceneScope, type SceneElement } from "./scene.ts";
+import { Evidence } from "./Evidence.tsx";
+import { loadBundledSource } from "./rederive.ts";
 import { browserKeyStore } from "./keyStore.ts";
 import { createProvider, ProviderError } from "./provider.ts";
 import { graphTools } from "./graphTools.ts";
@@ -17,7 +18,7 @@ import { exportScene, importScene, SceneFileError } from "./sceneFile.ts";
 import { defaultModel, SettingsPanel, type SettingsValue } from "./SettingsPanel.tsx";
 import { TracePanel } from "./TracePanel.tsx";
 import type { ProviderKind, SourceCache, UnverifiedHop } from "./traceTypes.ts";
-import type { BundledRepoId, Graph, GraphEdge, GraphNode, Layout, Manifest, ManifestRepo } from "./types.ts";
+import type { BundledRepoId, Graph, GraphEdge, GraphNode, Layout, Manifest, ManifestRepo, NodeKind } from "./types.ts";
 import { sceneEdgeId } from "./scene.ts";
 
 const Excalidraw = lazy(async () => {
@@ -93,10 +94,13 @@ export function App() {
       width: number;
       height: number;
     }[];
-    scrollToContent: () => void;
+    scrollToContent: (target?: undefined, opts?: { fitToContent: boolean }) => void;
   } | null>(null);
   const [viewport, setViewport] = useState({ scrollX: 0, scrollY: 0, zoom: 1 });
   const lastReady = useRef<LoadState | null>(null);
+  /** Set when the next layout should ignore old positions: they'd drop the new boxes on top of others. */
+  const relayout = useRef(false);
+  const needsFit = useRef(true);
   const layoutRef = useRef<Layout | null>(null);
   const importedScene = useRef(false);
   const traceAbort = useRef<AbortController | null>(null);
@@ -116,6 +120,8 @@ export function App() {
   const [animated, setAnimated] = useState<string[]>([]);
   const [canvasReady, setCanvasReady] = useState(false);
   const [importError, setImportError] = useState("");
+  const [hiddenKinds, setHiddenKinds] = useState<Set<NodeKind>>(new Set());
+  const [drawing, setDrawing] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -176,7 +182,7 @@ export function App() {
     apiRef.current.updateScene({
       elements: toExcalidraw(sceneEls),
     });
-    apiRef.current.scrollToContent();
+    apiRef.current.scrollToContent(undefined, { fitToContent: true });
   }, [sceneEls, canvasReady]);
 
   useEffect(() => {
@@ -189,7 +195,7 @@ export function App() {
       return;
     }
     let cancelled = false;
-    const graph = state.graph;
+    const graph = withoutKinds(state.graph, hiddenKinds);
     void layoutGraph(graph, collapsed)
       .then((next) => {
         if (cancelled) return;
@@ -207,7 +213,8 @@ export function App() {
           );
         }
         layoutRef.current = next;
-        const scene = graphToScene(graph, next, previousScene.current);
+        const scene = graphToScene(graph, next, relayout.current ? undefined : previousScene.current);
+        relayout.current = false;
         previousScene.current = scene;
         setSceneEls(scene);
         if (next.fallback) {
@@ -217,7 +224,24 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, [state, collapsed]);
+  }, [state, collapsed, hiddenKinds]);
+
+  /** Start on the busiest folder with a route or import to show, so the proof panel is never empty. */
+  function showMap(graph: Graph) {
+    const links = new Map<string, number>();
+    for (const edge of graph.edges) {
+      links.set(edge.from, (links.get(edge.from) ?? 0) + 1);
+      links.set(edge.to, (links.get(edge.to) ?? 0) + 1);
+    }
+    const first = [...graph.nodes]
+      .filter((node) => node.evidence.length > 0)
+      .sort((a, b) => Number(b.kind === "route") - Number(a.kind === "route") || (links.get(b.id) ?? 0) - (links.get(a.id) ?? 0))[0];
+    setSelected(first ?? null);
+    setSelectedEdge(null);
+    // Dozens of package boxes drown the map. They stay in the parts list and one tap brings them back.
+    const packages = graph.nodes.filter((node) => node.kind === "package").length;
+    setHiddenKinds(packages > 12 ? new Set<NodeKind>(["package"]) : new Set());
+  }
 
   async function openRepo(id: BundledRepoId) {
     abortRef.current?.abort();
@@ -232,6 +256,7 @@ export function App() {
       const graph = await loadBundledGraph(id);
       if (gen !== loadGen.current) return;
       setCollapsed(new Set(groupIds(graph)));
+      showMap(graph);
       const ready: LoadState = { status: "ready", label: id, graph, trimmed: [], files: {} };
       lastReady.current = ready;
       setState(ready);
@@ -290,6 +315,7 @@ export function App() {
         loaded.emptySource ? "no supported source files" : "",
       ].filter((item) => item !== "");
       setCollapsed(new Set(groupIds(graph)));
+      showMap(graph);
       const files: SourceCache = {};
       for (const file of loaded.files) files[file.path] = file.source;
       const ready: LoadState = {
@@ -347,7 +373,7 @@ export function App() {
       if (!hop) return el;
       return {
         ...el,
-        strokeColor: "#e03131",
+        strokeColor: "#c2410c",
         customData: { ...el.customData, traceHop: hop },
       };
     });
@@ -438,6 +464,7 @@ export function App() {
         return;
       }
       setVerifiedPath(result.verifiedPath);
+      if (result.verifiedPath.some((id) => id.includes("package:"))) setHiddenKinds(new Set());
       setUnverified(result.unverified);
       for (let i = 0; i < result.verifiedPath.length; i += 1) {
         if (controller.signal.aborted) break;
@@ -488,6 +515,7 @@ export function App() {
           files: {},
         };
         lastReady.current = ready;
+        showMap(restored.graph);
         setState(ready);
       }
     } catch (err) {
@@ -495,12 +523,41 @@ export function App() {
     }
   }
 
+  function select(node: GraphNode) {
+    setSelected(node);
+    setSelectedEdge(null);
+  }
+
+  function selectEdge(edge: GraphEdge) {
+    setSelectedEdge(edge);
+    setSelected(null);
+  }
+
+  const readSource = useCallback(
+    async (path: string): Promise<string | null> => {
+      if (state.status !== "ready") return null;
+      const loaded = state.files[path];
+      if (loaded !== undefined) return loaded;
+      const id = bundledIdForState(state, manifest);
+      return id ? loadBundledSource(id, path) : null;
+    },
+    [state, manifest],
+  );
+
+  const graph = state.status === "ready" ? state.graph : null;
+  const kinds = graph ? KINDS.filter(([kind]) => graph.nodes.some((node) => node.kind === kind)) : [];
+  const picked = selected ? selected.id : null;
+  const pickedBox =
+    selected && !sceneEls.some((el) => el.customData.archId === selected.id) && selected.id.startsWith("module:")
+      ? `group:${selected.id.slice("module:".length).split("/")[0]}`
+      : picked;
+
   return (
     <div className="app">
-      <div className="toolbar">
-        <strong>arch-canvas</strong>
-        <label>
-          Repo{" "}
+      <header className="top">
+        <h1>arch-canvas</h1>
+        <label className="field">
+          <span>Example</span>
           <select
             aria-label="bundled repo"
             value={state.status === "ready" || state.status === "loading" ? (isRepoId(state.label) ? state.label : "fastapi") : "fastapi"}
@@ -516,113 +573,126 @@ export function App() {
             ))}
           </select>
         </label>
-        <input
-          aria-label="repository url"
-          placeholder="owner/repo or GitHub URL"
-          value={urlValue}
-          onChange={(e) => setUrlValue(e.currentTarget.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") void openUrl(urlValue);
-          }}
-        />
-        <button type="button" data-testid="load-url" onClick={() => void openUrl(urlValue)}>
-          Load
-        </button>
-        <button type="button" data-testid="clear-cache" onClick={() => void clearCache()}>
-          Clear cache
-        </button>
-        <button type="button" data-testid="export-scene" onClick={downloadScene}>
-          Export
-        </button>
-        <label>
-          Open
-          <input
-            aria-label="open excalidraw"
-            data-testid="import-scene"
-            type="file"
-            accept=".excalidraw,application/json"
-            onChange={(e) => {
-              const file = e.currentTarget.files?.[0];
-              if (file) void openSceneFile(file);
-            }}
-          />
-        </label>
-        <button
-          type="button"
-          data-testid="rederive"
-          disabled={!activeRepo || rederive.status === "running"}
-          onClick={() => {
-            if (activeRepo) void runRederive(activeRepo);
+        <form
+          className="paste"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void openUrl(urlValue);
           }}
         >
-          Re-derive in browser
-        </button>
-        <span data-testid="load-status">{state.status}</span>
-        <span data-testid="import-error">{importError}</span>
-        <span data-testid="load-notice">{state.status === "ready" ? (state.notice ?? "") : ""}</span>
-        <span data-testid="node-count">
-          {state.status === "ready" ? String(state.graph.nodes.length) : "0"}
-        </span>
-        <span data-testid="progress">
-          {progress ? `${progress.phase} ${progress.done}/${progress.total}` : ""}
-        </span>
-        <span data-testid="rederive-status">
-          {rederive.status === "done"
-            ? `${rederive.equal ? "match" : "mismatch"} ${Math.round(rederive.parseMs)}ms`
-            : rederive.status === "error"
-              ? rederive.message
-              : rederive.status}
-        </span>
-      </div>
-      <SettingsPanel value={settings} onChange={setSettings} onSave={saveSettings} onForget={forgetKey} />
-      <TracePanel
-        question={question}
-        onQuestion={setQuestion}
-        onTrace={() => void runTraceAsk()}
-        onCancel={cancelTrace}
-        running={traceRunning}
-        error={traceError}
-        verifiedPath={verifiedPath}
-        unverified={unverified}
-        animated={animated}
-      />
-      {groups.length > 0 ? (
-        <div className="groups" data-testid="group-bar">
-          {groups.map((group) => {
-            const isCollapsed = collapsed.has(group);
-            return (
-              <button
-                key={group}
-                type="button"
-                data-testid={`group-${group}`}
-                onClick={() => {
-                  setCollapsed((prev) => {
-                    const next = new Set(prev);
-                    if (next.has(group)) next.delete(group);
-                    else next.add(group);
-                    previousScene.current = sceneEls;
-                    return next;
-                  });
-                }}
-              >
-                {isCollapsed ? `Expand ${group}` : `Collapse ${group}`}
-              </button>
-            );
-          })}
+          <input
+            aria-label="repository url"
+            placeholder="Paste a public GitHub repo, like owner/repo"
+            value={urlValue}
+            onChange={(e) => setUrlValue(e.currentTarget.value)}
+          />
+          <button type="submit" data-testid="load-url">
+            Map it
+          </button>
+        </form>
+        <div className="files">
+          <label className="button">
+            Open file
+            <input
+              aria-label="open excalidraw"
+              data-testid="import-scene"
+              type="file"
+              accept=".excalidraw,application/json"
+              onChange={(e) => {
+                const file = e.currentTarget.files?.[0];
+                if (file) void openSceneFile(file);
+              }}
+            />
+          </label>
+          <button type="button" data-testid="export-scene" onClick={downloadScene}>
+            Save as Excalidraw
+          </button>
         </div>
-      ) : null}
-      <div className="workspace">
-        <div className="canvas" data-testid="canvas" data-trace-edges={animated.join(",")}>
+        <span className="sr" role="status" data-testid="load-status">{state.status}</span>
+      </header>
+
+      <aside className="side" aria-label="Parts of the repo">
+        {graph ? (
+          <>
+            <section>
+              <h2>Show on the map</h2>
+              <div className="kinds">
+                {kinds.map(([kind, name]) => (
+                  <label key={kind}>
+                    <input
+                      type="checkbox"
+                      checked={!hiddenKinds.has(kind)}
+                      onChange={() => {
+                        relayout.current = true;
+                        setHiddenKinds((prev) => toggled(prev, kind));
+                      }}
+                    />
+                    <i style={{ background: KIND_FILL[kind] }} />
+                    {name}
+                    <b>{graph.nodes.filter((node) => node.kind === kind).length}</b>
+                  </label>
+                ))}
+              </div>
+            </section>
+            {groups.length > 0 ? (
+              <section>
+                <h2>Folders</h2>
+                <div className="groups" data-testid="group-bar">
+                  {groups.map((group) => (
+                    <button
+                      key={group}
+                      type="button"
+                      data-testid={`group-${group}`}
+                      aria-expanded={!collapsed.has(group)}
+                      onClick={() => {
+                        relayout.current = true;
+                        setCollapsed((prev) => toggled(prev, group));
+                      }}
+                    >
+                      {collapsed.has(group) ? "Expand" : "Collapse"} <strong>{group}</strong>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            <PartList graph={graph} trimmed={state.status === "ready" ? state.trimmed : []} selected={picked} selectedEdge={selectedEdge?.id ?? null} onSelect={select} onSelectEdge={selectEdge} />
+          </>
+        ) : null}
+      </aside>
+
+      <main className="map">
+        <TracePanel
+          question={question}
+          onQuestion={setQuestion}
+          onTrace={() => void runTraceAsk()}
+          onCancel={cancelTrace}
+          running={traceRunning}
+          error={traceError}
+          verifiedPath={verifiedPath}
+          unverified={unverified}
+          animated={animated}
+          settings={
+            <SettingsPanel value={settings} onChange={setSettings} onSave={saveSettings} onForget={forgetKey} onClearCache={() => void clearCache()} />
+          }
+        />
+        <div className="canvas" data-drawing={drawing} data-testid="canvas" data-trace-edges={animated.join(",")}>
           {state.status === "ready" && sceneEls.length > 0 && canvasReady ? (
-            <Suspense fallback={<p>Loading canvas…</p>}>
+            <Suspense fallback={<p className="wait">Drawing the map</p>}>
             <Excalidraw
               key={`${state.label}:${state.graph.meta.sha}`}
               initialData={{ elements: scene }}
               excalidrawAPI={(api) => {
                 apiRef.current = api as NonNullable<typeof apiRef.current>;
+                needsFit.current = true;
               }}
               zenModeEnabled
+              viewModeEnabled={!drawing}
+              UIOptions={{ canvasActions: { loadScene: false, saveToActiveFile: false, export: false } }}
               onChange={(elements, appState) => {
+                if (needsFit.current && elements.length > 0 && !appState.isLoading) {
+                  needsFit.current = false;
+                  requestAnimationFrame(() => apiRef.current?.scrollToContent(undefined, { fitToContent: true }));
+                }
                 setViewport((prev) =>
                   prev.scrollX === appState.scrollX &&
                   prev.scrollY === appState.scrollY &&
@@ -642,9 +712,9 @@ export function App() {
                   width: el.width,
                   height: el.height,
                   roughness: 1,
-                  strokeColor: "#1e1e1e",
-                  backgroundColor: "#ffffff",
-                  fillStyle: "hachure",
+                  strokeColor: el.strokeColor,
+                  backgroundColor: el.backgroundColor,
+                  fillStyle: el.fillStyle,
                   customData: {
                     archId: String(el.customData?.archId ?? ""),
                     archRole:
@@ -671,176 +741,207 @@ export function App() {
             />
             </Suspense>
           ) : (
-            <p data-testid="load-error">{state.status === "error" ? state.message : "Loading map…"}</p>
+            <div className="wait">
+              <p data-testid="load-error">{state.status === "error" ? state.message : state.status === "loading" ? `Mapping ${state.label}` : "Drawing the map"}</p>
+              {state.status === "error" ? (
+                <button type="button" onClick={() => void openRepo("fastapi")}>
+                  Open the fastapi example
+                </button>
+              ) : null}
+            </div>
           )}
-          {state.status === "ready"
+          {graph && !drawing
             ? sceneEls
                 .filter((el) => el.type === "rectangle")
                 .map((el) => {
-                const id = el.customData.archId;
-                return (
-                <button
-                  key={id}
-                  type="button"
-                  className="canvas-hit"
-                  data-testid={`canvas-hit-${id}`}
-                  aria-label={`inspect ${id}`}
-                  style={{
-                    left: (el.x + viewport.scrollX) * viewport.zoom,
-                    top: (el.y + viewport.scrollY) * viewport.zoom,
-                    width: el.width * viewport.zoom,
-                    height: el.height * viewport.zoom,
-                  }}
-                  onClick={() => {
-                    const node =
-                      state.graph.nodes.find((n) => n.id === id) ??
-                      (id.startsWith("group:")
-                        ? state.graph.nodes.find((n) => n.id.startsWith(`module:${id.slice("group:".length)}`))
-                        : undefined);
-                    if (node) {
-                      setSelected(node);
-                      setSelectedEdge(null);
-                    }
-                  }}
-                />
-                );
-              })
+                  const id = el.customData.archId;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className="canvas-hit"
+                      data-on={id === pickedBox}
+                      data-frame={id.startsWith("frame:")}
+                      data-testid={`canvas-hit-${id}`}
+                      aria-label={`inspect ${id}`}
+                      style={{
+                        left: (el.x + viewport.scrollX) * viewport.zoom,
+                        top: (el.y + viewport.scrollY) * viewport.zoom,
+                        width: el.width * viewport.zoom,
+                        height: el.height * viewport.zoom,
+                      }}
+                      onClick={() => {
+                        const folder = id.replace(/^(group|frame):/, "");
+                        const node =
+                          graph.nodes.find((n) => n.id === id) ??
+                          graph.nodes.find((n) => n.id === `module:${folder}`) ??
+                          graph.nodes.find((n) => n.id.startsWith(`module:${folder}/`));
+                        if (node) select(node);
+                      }}
+                    />
+                  );
+                })
             : null}
         </div>
-        <aside className="inspector" data-testid="inspector">
-          <h2>Inspector</h2>
-          {state.status === "ready" ? (
-            <NodeList
-              graph={state.graph}
-              trimmed={state.trimmed}
-              selected={selected}
-              selectedEdge={selectedEdge}
-              onSelect={(node) => {
-                setSelected(node);
-                setSelectedEdge(null);
-              }}
-              onSelectEdge={(edge) => {
-                setSelectedEdge(edge);
-                setSelected(null);
-              }}
-            />
-          ) : null}
-        </aside>
-      </div>
+        <footer className="status">
+          <p>
+            <span data-testid="progress">{progress ? `${progress.phase} ${progress.done}/${progress.total}` : ""}</span>
+            {graph ? (
+              <span>
+                <span data-testid="node-count">{graph.nodes.length}</span> parts and {graph.edges.length} links, read from commit{" "}
+                <code>{graph.meta.sha.slice(0, 7)}</code>
+              </span>
+            ) : (
+              <span data-testid="node-count" className="sr">0</span>
+            )}
+            <span data-testid="load-notice" className="notice">{state.status === "ready" ? (state.notice ?? "") : ""}</span>
+            <span data-testid="import-error" className="notice">{importError}</span>
+          </p>
+          <span data-testid="rederive-status" data-state={rederive.status} className={rederive.status === "idle" ? "sr" : "verdict"}>
+            {rederive.status === "done"
+              ? `${rederive.equal ? "match" : "mismatch"} ${Math.round(rederive.parseMs)}ms`
+              : rederive.status === "error"
+                ? rederive.message
+                : rederive.status}
+          </span>
+          <button
+            type="button"
+            data-testid="rederive"
+            disabled={!activeRepo || rederive.status === "running"}
+            title="Parse the source again in your browser and compare the result with this map"
+            onClick={() => {
+              if (activeRepo) void runRederive(activeRepo);
+            }}
+          >
+            Check this map
+          </button>
+          <button type="button" aria-pressed={drawing} onClick={() => setDrawing((on) => !on)}>
+            {drawing ? "Stop drawing" : "Draw on it"}
+          </button>
+        </footer>
+      </main>
+
+      <aside className="inspector" data-testid="inspector" aria-label="Proof">
+        {graph ? (
+          <Evidence graph={graph} node={selected} edge={selectedEdge} readSource={readSource} onSelect={select} />
+        ) : null}
+      </aside>
       {manifest ? <span hidden>{manifest.repos.length}</span> : null}
     </div>
   );
 }
 
-function NodeList(props: {
+const KINDS: [NodeKind, string][] = [
+  ["module", "Folders"],
+  ["route", "Routes"],
+  ["store", "Data stores"],
+  ["external", "Outside services"],
+  ["queue", "Queues"],
+  ["package", "Packages"],
+];
+
+function toggled<T>(prev: Set<T>, item: T): Set<T> {
+  const next = new Set(prev);
+  if (!next.delete(item)) next.add(item);
+  return next;
+}
+
+function withoutKinds(graph: Graph, hidden: Set<NodeKind>): Graph {
+  if (hidden.size === 0) return graph;
+  const nodes = graph.nodes.filter((node) => !hidden.has(node.kind));
+  const ids = new Set(nodes.map((node) => node.id));
+  return { ...graph, nodes, edges: graph.edges.filter((edge) => ids.has(edge.from) && ids.has(edge.to)) };
+}
+
+function PartList(props: {
   graph: Graph;
   trimmed: { path: string; reason: string }[];
-  selected: GraphNode | null;
-  selectedEdge: GraphEdge | null;
+  selected: string | null;
+  selectedEdge: string | null;
   onSelect: (node: GraphNode) => void;
   onSelectEdge: (edge: GraphEdge) => void;
 }) {
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
-  const nodes = props.graph.nodes.filter((node) => {
-    const hay = `${node.id} ${node.label} ${node.kind}`.toLowerCase();
-    return hay.includes(needle);
-  });
-  const edges = props.graph.edges.filter((edge) => {
-    const hay = `${edge.id} ${edge.from} ${edge.to} ${edge.kind}`.toLowerCase();
-    return hay.includes(needle);
-  });
+  const nodes = props.graph.nodes.filter((node) => `${node.id} ${node.label} ${node.kind}`.toLowerCase().includes(needle));
+  const edges = props.graph.edges.filter((edge) => `${edge.id} ${edge.kind}`.toLowerCase().includes(needle));
+  const names = new Map(props.graph.nodes.map((node) => [node.id, node.label]));
   const skipped = props.graph.meta.skipped ?? [];
   return (
-    <div>
-      <p>Click a node or edge to inspect evidence.</p>
-      {props.trimmed.length > 0 ? (
-        <p data-testid="trimmed-notice">trimmed {props.trimmed.length} files</p>
-      ) : null}
-      {skipped.length > 0 ? (
-        <p data-testid="skipped-notice">skipped {skipped.join(", ")}</p>
-      ) : null}
+    <section className="parts">
       <input
+        type="search"
         aria-label="filter nodes"
         data-testid="node-filter"
         value={query}
         onChange={(e) => setQuery(e.currentTarget.value)}
-        placeholder="Filter nodes"
+        placeholder="Find a part or link"
       />
+      {props.trimmed.length > 0 ? <p data-testid="trimmed-notice">trimmed {props.trimmed.length} files</p> : null}
+      {skipped.length > 0 ? <p data-testid="skipped-notice">skipped {skipped.join(", ")}</p> : null}
+      <h2>Parts</h2>
       <ul data-testid="node-list">
         {nodes.map((node) => (
           <li key={node.id}>
-            <button type="button" data-testid={`node-${node.id}`} onClick={() => props.onSelect(node)}>
+            <button type="button" aria-pressed={props.selected === node.id} data-testid={`node-${node.id}`} onClick={() => props.onSelect(node)}>
+              <i style={{ background: KIND_FILL[node.kind] }} />
               {node.label}
             </button>
           </li>
         ))}
       </ul>
+      {nodes.length === 0 ? <p>No part matches “{query}”.</p> : null}
+      <h2>Links</h2>
       <ul data-testid="edge-list">
         {edges.map((edge) => (
           <li key={edge.id}>
-            <button
-              type="button"
-              data-testid={`edge-${edge.id}`}
-              onClick={() => props.onSelectEdge(edge)}
-            >
-              {edge.kind}: {edge.from} {"->"} {edge.to}
+            <button type="button" aria-pressed={props.selectedEdge === edge.id} data-testid={`edge-${edge.id}`} onClick={() => props.onSelectEdge(edge)}>
+              <span>
+                {names.get(edge.from) ?? edge.from} <em>{edge.kind}</em> {names.get(edge.to) ?? edge.to}
+              </span>
             </button>
           </li>
         ))}
       </ul>
-      {props.selected ? (
-        <div data-testid="evidence-list">
-          <h3>
-            {props.selected.kind}: {props.selected.label}
-          </h3>
-          {props.selected.prefixUnresolved ? (
-            <p data-testid="prefix-unresolved">prefixUnresolved</p>
-          ) : null}
-          {props.selected.evidence.map((ev) => (
-            <a
-              key={`${ev.path}:${ev.startLine}:${ev.token}`}
-              href={githubBlobUrl(props.graph.meta, ev)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {ev.path}:{ev.startLine}-{ev.endLine}
-            </a>
-          ))}
-        </div>
-      ) : null}
-      {props.selectedEdge ? (
-        <div data-testid="evidence-list">
-          <h3>
-            {props.selectedEdge.kind}: {props.selectedEdge.from} {"->"} {props.selectedEdge.to}
-          </h3>
-          {props.selectedEdge.evidence.map((ev) => (
-            <a
-              key={`${ev.path}:${ev.startLine}:${ev.token}`}
-              href={githubBlobUrl(props.graph.meta, ev)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {ev.path}:{ev.startLine}-{ev.endLine}
-            </a>
-          ))}
-        </div>
-      ) : null}
-    </div>
+    </section>
   );
+}
+
+function layer(el: SceneElement): number {
+  if (el.customData.archId.startsWith("frame:")) return 0;
+  return el.type === "arrow" ? 1 : 2;
 }
 
 function toExcalidraw(sceneEls: SceneElement[]) {
   if (!convertElements) return [];
+  // Links go first so they sit under the boxes instead of striking through their names.
+  const ordered = [...sceneEls].sort((a, b) => layer(a) - layer(b));
   return convertElements(
-    sceneEls.map((el) => ({
+    ordered.map((el) => ({
       type: el.type,
       id: el.id,
       x: el.x,
       y: el.y,
       width: el.width,
       height: el.height,
-      label: el.label,
+      strokeColor: el.strokeColor,
+      backgroundColor: el.backgroundColor,
+      fillStyle: "solid" as const,
+      strokeWidth: el.customData.traceHop ? 4 : el.type === "arrow" ? 1 : 1.5,
+      roughness: 0,
+      ...(el.type === "arrow" ? {} : { roundness: { type: 3 as const } }),
+      ...(el.label
+        ? {
+            label: {
+              text: el.label.text,
+              // Three lines of a long path would outgrow the box.
+              fontSize: el.label.text.length > 36 ? 15 : el.label.text.length > 20 ? 17 : 20,
+              // Helvetica: the hand-drawn font loads late, so its labels were measured wrong and got cut off.
+              fontFamily: 2,
+              ...(el.customData.archId.startsWith("frame:") ? { verticalAlign: "top" as const } : {}),
+            },
+          }
+        : {}),
       customData: el.customData,
       ...(el.type === "arrow" && el.startId && el.endId
         ? { start: { id: el.startId }, end: { id: el.endId } }
