@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- New interface: the map in the middle, what is on it to the left, and the source lines behind the selected part to the right.
+- The proof panel shows the cited code itself, not only a link to it.
+- Turn folders, routes, stores and packages on or off. Packages start hidden when there are more than 12.
+- Long columns of boxes wrap, and boxes with no links are packed below, so a bundled map fits on one screen at a readable size.
+- The map opens view-only. "Draw on it" turns the Excalidraw tools on.
+- Links from a folder to itself are no longer drawn.
+
 ## C3.2
 
 - Bundled source loading reads the `.gz` copy and rejects an HTML 200 fallback, so `read_span` and re-derive see real source on preview and SPA hosts.

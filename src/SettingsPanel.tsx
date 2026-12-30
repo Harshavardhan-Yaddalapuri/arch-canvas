@@ -25,11 +25,13 @@ export function SettingsPanel(props: {
   onChange: (next: SettingsValue) => void;
   onSave: () => void;
   onForget: () => void;
+  onClearCache: () => void;
 }) {
   const value = props.value;
   return (
     <details className="settings" data-testid="settings-panel">
       <summary>Provider settings</summary>
+      <div className="sheet">
       <label>
         Provider{" "}
         <select
@@ -94,11 +96,15 @@ export function SettingsPanel(props: {
       <button type="button" data-testid="forget-key" onClick={props.onForget}>
         Forget key
       </button>
+      <button type="button" data-testid="clear-cache" onClick={props.onClearCache}>
+        Clear saved repos
+      </button>
       <span data-testid="key-status">{value.hasKey || value.kind === "ollama" ? "key ready" : "add your key to trace flows"}</span>
       <p data-testid="ollama-origins">
         Local Ollama must allow this page origin. Set OLLAMA_ORIGINS to this site origin, for example
         OLLAMA_ORIGINS=https://your-site.example. Browsers may also block http://localhost from an https page.
       </p>
+      </div>
     </details>
   );
 }

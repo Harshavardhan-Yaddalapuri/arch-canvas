@@ -14,7 +14,7 @@ async function createElk(): Promise<ElkInstance> {
   return new ELK();
 }
 
-const NODE_W = 200;
+const NODE_W = 220;
 const NODE_H = 72;
 const GROUP_PAD = 24;
 
@@ -139,6 +139,10 @@ async function elkLayout(
   for (const node of roots.sort((a, b) => cmp(a.id, b.id))) {
     children.push({ id: node.id, width: NODE_W, height: NODE_H });
   }
+  // Boxes with no link would each take a row of their own. Lay out what is linked, then pack the rest below it.
+  const linked = new Set(edges.flatMap((edge) => [edge.from, edge.to]));
+  const loose = children.filter((child) => !child.children && !linked.has(child.id));
+  const placed = children.filter((child) => child.children || linked.has(child.id));
   const elkEdges: ElkEdge[] = [...edges]
     .sort((a, b) => cmp(a.id, b.id))
     .map((edge) => ({ id: edge.id, sources: [edge.from], targets: [edge.to] }));
@@ -149,14 +153,83 @@ async function elkLayout(
       "elk.direction": "RIGHT",
       "elk.layered.crossingMinimization.semiInteractive": "true",
       "elk.randomSeed": "1",
+      // Without this ELK ignores links into an open folder and piles its routes on top of it.
+      "elk.hierarchyHandling": "INCLUDE_CHILDREN",
+      "elk.aspectRatio": "1.1",
     },
-    children,
+    children: placed,
     edges: elkEdges,
   });
 
   const boxes: Record<string, LayoutBox> = {};
   flatten(laid, 0, 0, boxes);
-  return { nodes: boxes };
+  const wrapped = wrapTallColumns(boxes, edges);
+  packBelow(
+    wrapped,
+    loose.map((child) => child.id),
+  );
+  return { nodes: wrapped };
+}
+
+const GAP_X = 24;
+const GAP_Y = 20;
+
+function packBelow(boxes: Record<string, LayoutBox>, ids: string[]): void {
+  const placed = Object.values(boxes);
+  const left = Math.min(...placed.map((box) => box.x), Number.POSITIVE_INFINITY);
+  const x0 = Number.isFinite(left) ? left : 12;
+  const y0 = placed.length > 0 ? Math.max(...placed.map((box) => box.y + box.h)) + 56 : 12;
+  const width = Math.max(4 * (NODE_W + GAP_X), ...placed.map((box) => box.x + box.w - x0 + GAP_X));
+  const perRow = Math.floor(width / (NODE_W + GAP_X));
+  ids.forEach((id, index) => {
+    boxes[id] = {
+      x: x0 + (index % perRow) * (NODE_W + GAP_X),
+      y: y0 + Math.floor(index / perRow) * (NODE_H + GAP_Y),
+      w: NODE_W,
+      h: NODE_H,
+    };
+  });
+}
+
+const COLUMN_MAX = 8;
+
+/**
+ * A folder with 23 routes becomes one column 23 boxes tall, which no screen can show at a readable size.
+ * Split each such column into several side by side, and move everything to its right along.
+ * Columns that contain or overlap an open folder frame are left as they are.
+ */
+function wrapTallColumns(boxes: Record<string, LayoutBox>, edges: GraphEdge[]): Record<string, LayoutBox> {
+  const out: Record<string, LayoutBox> = {};
+  for (const [id, box] of Object.entries(boxes)) out[id] = { ...box };
+  const frames = Object.entries(out)
+    .filter(([id]) => id.startsWith("frame:"))
+    .map(([, box]) => box);
+  const inFrame = (box: LayoutBox) => frames.some((f) => box.x >= f.x && box.x <= f.x + f.w);
+  const columns = [...new Set(Object.values(out).map((box) => box.x))].sort((a, b) => b - a);
+  for (const x of columns) {
+    const ids = Object.keys(out)
+      .filter((id) => out[id]?.x === x)
+      .sort((a, b) => (out[a]?.y ?? 0) - (out[b]?.y ?? 0) || cmp(a, b));
+    if (ids.length <= COLUMN_MAX || ids.some((id) => inFrame(out[id] as LayoutBox))) continue;
+    const cols = Math.ceil(ids.length / COLUMN_MAX);
+    const rows = Math.ceil(ids.length / cols);
+    const extra = (cols - 1) * (NODE_W + GAP_X);
+    // Keep the block level with whatever links to it, or its arrows cross the whole map.
+    const members = new Set(ids);
+    const partners = edges
+      .flatMap((e) => (members.has(e.from) ? [e.to] : members.has(e.to) ? [e.from] : []))
+      .filter((id) => !members.has(id))
+      .flatMap((id) => (out[id] ? [out[id]] : []));
+    const middle = partners.reduce((sum, box) => sum + box.y + box.h / 2, 0) / (partners.length || 1);
+    const top = Math.round(middle - (rows * (NODE_H + GAP_Y) - GAP_Y) / 2);
+    for (const box of Object.values(out)) if (box.x > x) box.x += extra;
+    ids.forEach((id, index) => {
+      const box = out[id] as LayoutBox;
+      box.x = x + Math.floor(index / rows) * (NODE_W + GAP_X);
+      box.y = top + (index % rows) * (NODE_H + GAP_Y);
+    });
+  }
+  return out;
 }
 
 function flatten(node: ElkNode, ox: number, oy: number, boxes: Record<string, LayoutBox>): void {

@@ -22,12 +22,12 @@ export async function loadBundledSources(id: BundledRepoId): Promise<{ path: str
   }
   const files: { path: string; source: string }[] = [];
   for (const path of paths as string[]) {
-    files.push({ path, source: await fetchBundledSource(id, path) });
+    files.push({ path, source: await loadBundledSource(id, path) });
   }
   return files;
 }
 
-async function fetchBundledSource(id: BundledRepoId, path: string): Promise<string> {
+export async function loadBundledSource(id: BundledRepoId, path: string): Promise<string> {
   const gz = await fetch(`/bundled/${id}/src/${path}.gz`);
   if (gz.ok) {
     const bytes = new Uint8Array(await gz.arrayBuffer());
